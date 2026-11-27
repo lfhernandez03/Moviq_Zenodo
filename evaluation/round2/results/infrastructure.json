@@ -1,0 +1,40 @@
+{
+  "collected_at": "2026-11-24T16:00:12.484156+00:00",
+  "cpu": {
+    "model": "AMD Ryzen 9 7900X 12-Core Processor",
+    "physical_cores": 12,
+    "logical_cores": 24
+  },
+  "ram_gb": 31.1,
+  "os": "Windows 11 (10.0.26200)",
+  "python": "3.14.6",
+  "packages": {
+    "groq": "1.5.0",
+    "rdflib": "7.6.0",
+    "networkx": "3.6.1",
+    "pydantic": "2.13.4",
+    "fastapi": "0.139.0",
+    "openpyxl": "3.1.5"
+  },
+  "host_disks": "{\n    \"FriendlyName\":  \"Samsung SSD 990 EVO Plus 1TB\",\n    \"MediaType\":  \"SSD\",\n    \"BusType\":  \"NVMe\"\n}",
+  "docker": "29.6.1",
+  "fuseki": {
+    "url": "http://localhost:3030",
+    "dataset": "Cine",
+    "version": "5.1.0",
+    "datasets": [
+      "/Cine"
+    ],
+    "container": "stain/jena-fuseki:latest created 2026-07-16T02:53:44.444818612Z",
+    "storage": "PREFIX tdb2:   <http://jena.apache.org/2016/tdb#>\n        rdf:type       tdb2:DatasetTDB2;\n        tdb2:location  \"/fuseki/databases/Cine\" .",
+    "jvm_args": ""
+  },
+  "groq": {
+    "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+    "model": "openai/gpt-oss-120b",
+    "http_status": 200,
+    "region_header": "dls",
+    "via": "1.1 google",
+    "server": "cloudflare"
+  }
+}

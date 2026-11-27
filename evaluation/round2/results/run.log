@@ -1,0 +1,127 @@
+resuming with 0 records done, 0 Groq calls already used
+Q1 rep1 MOVIQ ok | calls 3 (total 3) | ['Logan', 'Girl Who Played with Fire, The (Flickan som lekte med elden)', 'Dead Snow (Død snø)', 'Tekkonkinkreet (Tekkon kinkurîto)', 'The Raid: Redemption']
+Q1 rep1 LLM-only ok | match 1.0 (total calls 4)
+Q1 rep2 MOVIQ ok | calls 3 (total 7) | ['Logan', 'Girl Who Played with Fire, The (Flickan som lekte med elden)', 'Dead Snow (Død snø)', 'Tekkonkinkreet (Tekkon kinkurîto)', 'The Raid: Redemption']
+Q1 rep2 LLM-only ok | match 1.0 (total calls 8)
+Q1 rep3 MOVIQ ok | calls 3 (total 11) | ['Logan', 'Girl Who Played with Fire, The (Flickan som lekte med elden)', 'Dead Snow (Død snø)', 'Tekkonkinkreet (Tekkon kinkurîto)', 'The Raid: Redemption']
+Q1 rep3 LLM-only ok | match 1.0 (total calls 12)
+Q2 rep1 MOVIQ ok | calls 3 (total 15) | ['Brothers Bloom, The', '3-Iron (Bin-jip)', 'To Catch a Thief', 'What We Do in the Shadows', 'Son of Rambow']
+Q2 rep1 LLM-only ok | match 0.8 (total calls 16)
+Q2 rep2 MOVIQ ok | calls 3 (total 19) | ['Brothers Bloom, The', '3-Iron (Bin-jip)', 'To Catch a Thief', 'What We Do in the Shadows', 'Son of Rambow']
+Q2 rep2 LLM-only ok | match 0.8 (total calls 20)
+Q2 rep3 MOVIQ ok | calls 3 (total 23) | ['Brothers Bloom, The', '3-Iron (Bin-jip)', 'To Catch a Thief', 'What We Do in the Shadows', 'Son of Rambow']
+Q2 rep3 LLM-only ok | match 0.8 (total calls 24)
+Q3 rep1 MOVIQ ok | calls 5 (total 29) | ['What We Do in the Shadows', 'Black Mirror: White Christmas', '28 Days Later', 'Conjuring, The', 'Thirst (Bakjwi)']
+Q3 rep1 LLM-only ok | match 0.6 (total calls 30)
+Q3 rep2 MOVIQ ok | calls 5 (total 35) | ['What We Do in the Shadows', 'Black Mirror: White Christmas', '28 Days Later', 'Conjuring, The', 'Thirst (Bakjwi)']
+Q3 rep2 LLM-only ok | match 0.6 (total calls 36)
+Q3 rep3 MOVIQ ok | calls 5 (total 41) | ['Baby Driver', 'What We Do in the Shadows', 'Black Mirror: White Christmas', 'Wild Tales', 'Notorious']
+Q3 rep3 LLM-only ok | match 0.6 (total calls 42)
+Q4 rep1 MOVIQ ok | calls 4 (total 46) | ['Logan', 'WALL·E', 'Cabin in the Woods, The', 'Mr. Nobody', 'Prestige, The']
+Q4 rep1 LLM-only ok | match 1.0 (total calls 47)
+Q4 rep2 MOVIQ ok | calls 4 (total 51) | ['Logan', 'WALL·E', 'Cabin in the Woods, The', 'Mr. Nobody', 'Prestige, The']
+Q4 rep2 LLM-only ok | match 1.0 (total calls 52)
+Q4 rep3 MOVIQ ok | calls 4 (total 56) | ['Logan', 'WALL·E', 'Cabin in the Woods, The', 'Mr. Nobody', 'Prestige, The']
+Q4 rep3 LLM-only ok | match 1.0 (total calls 57)
+Q5 rep1 MOVIQ ok | calls 3 (total 60) | ['WALL·E', 'Paddington', 'Spirited Away (Sen to Chihiro no kamikakushi)', "It's a Wonderful Life", 'Fantastic Mr. Fox']
+Q5 rep1 LLM-only ok | match 1.0 (total calls 61)
+Q5 rep2 MOVIQ INVALID: LlmUnavailableError: extraction failed: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kf18x17metstnmmgazcnd4qn` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6165, Requested 1843. Please try again in 60ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Q5 rep3 MOVIQ ok | calls 3 (total 64) | ['WALL·E', 'Paddington', 'Spirited Away (Sen to Chihiro no kamikakushi)', "It's a Wonderful Life", 'Fantastic Mr. Fox']
+Q5 rep3 LLM-only ok | match 1.0 (total calls 65)
+Q6 rep1 MOVIQ ok | calls 5 (total 70) | ['Fight Club', 'Arizona Dream', "Schindler's List", 'Neon Genesis Evangelion: The End of Evangelion (Shin seiki Evangelion Gekijô-ban: Air/Magokoro wo, kimi ni)', 'Lamerica']
+Q6 rep1 LLM-only ok | match 1.0 (total calls 71)
+Q6 rep2 MOVIQ ok | calls 5 (total 76) | ['Fight Club', 'Arizona Dream', "Schindler's List", 'Neon Genesis Evangelion: The End of Evangelion (Shin seiki Evangelion Gekijô-ban: Air/Magokoro wo, kimi ni)', 'Lamerica']
+Q6 rep2 LLM-only ok | match 1.0 (total calls 77)
+Q6 rep3 MOVIQ ok | calls 5 (total 82) | ['Fight Club', 'Arizona Dream', "Schindler's List", 'Neon Genesis Evangelion: The End of Evangelion (Shin seiki Evangelion Gekijô-ban: Air/Magokoro wo, kimi ni)', 'Lamerica']
+Q6 rep3 LLM-only ok | match 1.0 (total calls 83)
+Q7 rep1 MOVIQ ok | calls 3 (total 86) | ['What We Do in the Shadows', 'Fantastic Mr. Fox', 'Harold and Maude', 'Exit Through the Gift Shop', 'South Park: Imaginationland']
+Q7 rep1 LLM-only ok | match 1.0 (total calls 87)
+Q7 rep2 MOVIQ ok | calls 3 (total 90) | ['What We Do in the Shadows', 'Fantastic Mr. Fox', 'Harold and Maude', 'Exit Through the Gift Shop', 'South Park: Imaginationland']
+Q7 rep2 LLM-only ok | match 1.0 (total calls 91)
+Q7 rep3 MOVIQ ok | calls 3 (total 94) | ['What We Do in the Shadows', 'Fantastic Mr. Fox', 'Flipped', 'Idiocracy', 'Ice Harvest, The']
+Q7 rep3 LLM-only ok | match 1.0 (total calls 95)
+Q8 rep1 MOVIQ ok | calls 3 (total 98) | ['Cabin in the Woods, The', 'Orphanage, The (Orfanato, El)', 'Silence of the Lambs, The', 'Sweeney Todd: The Demon Barber of Fleet Street', 'Phantom of the Paradise']
+Q8 rep1 LLM-only ok | match 1.0 (total calls 99)
+Q8 rep2 MOVIQ ok | calls 3 (total 102) | ['Cabin in the Woods, The', 'Orphanage, The (Orfanato, El)', 'Silence of the Lambs, The', 'Sweeney Todd: The Demon Barber of Fleet Street', 'Phantom of the Paradise']
+Q8 rep2 LLM-only ok | match 1.0 (total calls 103)
+Q8 rep3 MOVIQ ok | calls 3 (total 106) | ['Cabin in the Woods, The', 'Orphanage, The (Orfanato, El)', 'Silence of the Lambs, The', 'Sweeney Todd: The Demon Barber of Fleet Street', 'Phantom of the Paradise']
+Q8 rep3 LLM-only ok | match 1.0 (total calls 107)
+Q9 rep1 MOVIQ ok | calls 3 (total 110) | ['Toy Story 3', 'Conjuring, The', '3-Iron (Bin-jip)', 'Dead Snow (Død snø)', 'Son of Rambow']
+Q9 rep1 LLM-only ok | match 1.0 (total calls 111)
+Q9 rep2 MOVIQ ok | calls 4 (total 115) | ['Toy Story 3', 'Conjuring, The', '3-Iron (Bin-jip)', 'Dead Snow (Død snø)', 'Son of Rambow']
+Q9 rep2 LLM-only ok | match 1.0 (total calls 116)
+Q9 rep3 MOVIQ ok | calls 3 (total 119) | ['Toy Story 3', 'Conjuring, The', '3-Iron (Bin-jip)', 'Dead Snow (Død snø)', 'Son of Rambow']
+Q9 rep3 LLM-only ok | match 1.0 (total calls 120)
+Q10 rep1 MOVIQ ok | calls 3 (total 123) | ['WALL·E', 'Paddington', 'Spirited Away (Sen to Chihiro no kamikakushi)', "It's a Wonderful Life", 'Fantastic Mr. Fox']
+Q10 rep1 LLM-only ok | match 1.0 (total calls 124)
+Q10 rep2 MOVIQ ok | calls 3 (total 127) | ['WALL·E', 'Paddington', 'Spirited Away (Sen to Chihiro no kamikakushi)', "It's a Wonderful Life", 'Fantastic Mr. Fox']
+Q10 rep2 LLM-only ok | match 1.0 (total calls 128)
+Q10 rep3 MOVIQ ok | calls 3 (total 131) | ['WALL·E', 'Paddington', 'Ratatouille', 'Wizard of Oz, The', 'Fantastic Mr. Fox']
+Q10 rep3 LLM-only ok | match 1.0 (total calls 132)
+done | Groq calls used: 132
+exit 0
+resuming with 233 records done, 132 Groq calls already used
+Q1 rep1 MOVIQ ok | calls 3 (total 135) | ['Logan', 'Girl Who Played with Fire, The (Flickan som lekte med elden)', 'Dead Snow (Død snø)', 'Tekkonkinkreet (Tekkon kinkurîto)', 'The Raid: Redemption']
+Q1 rep2 MOVIQ ok | calls 3 (total 138) | ['Logan', 'Girl Who Played with Fire, The (Flickan som lekte med elden)', 'Dead Snow (Død snø)', 'Tekkonkinkreet (Tekkon kinkurîto)', 'The Raid: Redemption']
+Q1 rep3 MOVIQ ok | calls 3 (total 141) | ['Logan', 'Girl Who Played with Fire, The (Flickan som lekte med elden)', 'Dead Snow (Død snø)', 'Tekkonkinkreet (Tekkon kinkurîto)', 'The Raid: Redemption']
+Q2 rep1 MOVIQ ok | calls 3 (total 144) | ['Brothers Bloom, The', '3-Iron (Bin-jip)', 'To Catch a Thief', 'What We Do in the Shadows', 'Son of Rambow']
+Q2 rep2 MOVIQ ok | calls 3 (total 147) | ['Brothers Bloom, The', '3-Iron (Bin-jip)', 'To Catch a Thief', 'What We Do in the Shadows', 'Son of Rambow']
+Q2 rep3 MOVIQ ok | calls 3 (total 150) | ['Brothers Bloom, The', '3-Iron (Bin-jip)', 'To Catch a Thief', 'What We Do in the Shadows', 'Son of Rambow']
+Q3 rep1 MOVIQ ok | calls 5 (total 155) | ['Baby Driver', 'What We Do in the Shadows', 'Black Mirror: White Christmas', 'Wild Tales', 'Notorious']
+Q3 rep2 MOVIQ ok | calls 4 (total 159) | ['What We Do in the Shadows', 'Baby Driver', '[REC]', 'Dog Soldiers', 'Cabin in the Woods, The']
+Q3 rep3 MOVIQ ok | calls 3 (total 162) | ['What We Do in the Shadows', 'Battle Royale (Batoru rowaiaru)', 'Perfect Blue', '28 Days Later', 'Cabin in the Woods, The']
+Q4 rep1 MOVIQ ok | calls 3 (total 165) | ['Logan', 'WALL·E', 'Cabin in the Woods, The', 'Mr. Nobody', 'Prestige, The']
+Q4 rep2 MOVIQ ok | calls 3 (total 168) | ['Logan', 'WALL·E', 'Cabin in the Woods, The', 'Mr. Nobody', 'Prestige, The']
+Q4 rep3 MOVIQ ok | calls 3 (total 171) | ['Logan', 'WALL·E', 'Cabin in the Woods, The', 'Mr. Nobody', 'Prestige, The']
+Q5 rep1 MOVIQ ok | calls 3 (total 174) | ['WALL·E', 'Paddington', 'Spirited Away (Sen to Chihiro no kamikakushi)', "It's a Wonderful Life", 'Fantastic Mr. Fox']
+Q5 rep3 MOVIQ ok | calls 3 (total 177) | ['WALL·E', 'Paddington', 'Spirited Away (Sen to Chihiro no kamikakushi)', "It's a Wonderful Life", 'Fantastic Mr. Fox']
+STOPPED: Groq call budget 180 would be exceeded (177 used)
+exit 3
+=== 2026-11-24T16:57:14Z checkpoint-3 run: Q3 x3 + Q5 rep2 (commit 7547596) ===
+resuming with 208 records done, 177 Groq calls already used
+Q3 rep1 MOVIQ ok | calls 5 (total 182) | ['What We Do in the Shadows', '[REC]', 'Dog Soldiers', 'Cabin in the Woods, The', 'It Follows']
+Q3 rep1 LLM-only ok | match 0.6 (total calls 183)
+Q3 rep2 MOVIQ ok | calls 5 (total 188) | ['What We Do in the Shadows', '[REC]', 'Dog Soldiers', 'Cabin in the Woods, The', 'It Follows']
+Q3 rep2 LLM-only ok | match 0.6 (total calls 189)
+Q3 rep3 MOVIQ ok | calls 4 (total 193) | ['What We Do in the Shadows', 'Battle Royale (Batoru rowaiaru)', 'Perfect Blue', '28 Days Later', 'Cabin in the Woods, The']
+Q3 rep3 LLM-only ok | match 0.6 (total calls 194)
+Q5 rep2 MOVIQ ok | calls 3 (total 197) | ['WALL·E', 'Paddington', 'Spirited Away (Sen to Chihiro no kamikakushi)', "It's a Wonderful Life", 'Fantastic Mr. Fox']
+Q5 rep2 LLM-only ok | match 1.0 (total calls 198)
+done | Groq calls used: 198
+exit 0
+=== judge inspection Q6 rep1 ===
+{
+ "scenario": "Q6",
+ "repetition": 1,
+ "original_judge_score": 0.2,
+ "rejudge_score": 0.2,
+ "judge_raw": "{\"score\":2,\"reason\":\"The explanation does not mention the requested movie 'Fight Club' and thus fails to clearly justify the recommendation.\"}"
+}
+exit 0
+=== 2026-11-24T17:05:57Z latency run ===
+resuming with 240 records done, 199 Groq calls already used
+Q1 latency ok | calls 3 (429: 0) (total 202) | 3298 ms
+Q2 latency ok | calls 3 (429: 0) (total 205) | 3550 ms
+Q3 latency ok | calls 3 (429: 0) (total 208) | 3200 ms
+Q4 latency ok | calls 4 (429: 0) (total 212) | 6759 ms
+Q5 latency ok | calls 3 (429: 0) (total 215) | 3785 ms
+Q6 latency ok | calls 5 (429: 0) (total 220) | 5373 ms
+Q7 latency ok | calls 3 (429: 0) (total 223) | 5475 ms
+Q8 latency ok | calls 3 (429: 0) (total 226) | 2977 ms
+Groq narrative attempt 1 failed (RateLimitError); retrying in 65.0s
+Groq narrative attempt 1 failed (RateLimitError); retrying in 65.0s
+Groq narrative attempt 2 failed (RateLimitError); retrying in 65.0s
+Groq narrative attempt 3 failed (RateLimitError); retrying in 65.0s
+Q9 latency INVALID | calls 7 (429: 5) (total 233) | None ms
+Groq extraction attempt 1 failed (RateLimitError); retrying in 65.0s
+Groq extraction attempt 2 failed (RateLimitError); retrying in 65.0s
+Groq extraction attempt 3 failed (RateLimitError); retrying in 65.0s
+Q10 latency INVALID | calls 4 (429: 4) (total 237) | None ms
+done | Groq calls used: 237
+exit 0
+ALL DONE
+=== 2026-11-26T21:58:16Z latency Q9,Q10 (section E) ===
+resuming with 248 records done, 237 Groq calls already used
+Q9 latency ok | calls 3 (429: 0) (total 240) | 3772 ms
+Q10 latency ok | calls 3 (429: 0) (total 243) | 3365 ms
+done | Groq calls used: 243

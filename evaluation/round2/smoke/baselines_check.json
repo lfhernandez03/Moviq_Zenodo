@@ -1,0 +1,1294 @@
+{
+  "git_commit": "6a7fd3d267783b55afe48985d10afcb047bb39ec",
+  "prior": {
+    "C": 3.5196395759759156,
+    "m": 8.0
+  },
+  "scenarios": [
+    {
+      "query": "An animated movie to watch with young children",
+      "context": {
+        "mood": null,
+        "companion": "family",
+        "has_children": true,
+        "children_age_hint": "young",
+        "energy": null,
+        "genres": [
+          "Animation",
+          "Family"
+        ],
+        "runtime_max": null,
+        "exclusions": [],
+        "confidence": 0.9,
+        "time_of_day": "afternoon",
+        "time_of_day_query": null,
+        "year_range": null,
+        "extraction_source": "llm"
+      },
+      "constraints": {
+        "runtime_max": null,
+        "kid_friendly": true,
+        "excluded_genres": [],
+        "requested_genres": [
+          "animation",
+          "children"
+        ],
+        "year_range": null
+      },
+      "systems": {
+        "moviq": {
+          "uris": [
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_60069_WALLE",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_117887_Paddington",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_953_Its_a_Wonderful_Life",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_5618_Spirited_Away_Sen_to_Chihiro_no_kamikakushi",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_72226_Fantastic_Mr_Fox"
+          ],
+          "movies": [
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_60069_WALLE",
+              "title": "WALL·E",
+              "year": 2008,
+              "runtime": 97,
+              "genres": [
+                "Adventure",
+                "Animation",
+                "Children",
+                "Romance",
+                "Sci-Fi"
+              ],
+              "certification": "G",
+              "kidFriendly": true,
+              "rating": 4.0576925,
+              "voteCount": 104
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_117887_Paddington",
+              "title": "Paddington",
+              "year": 2014,
+              "runtime": 95,
+              "genres": [
+                "Children",
+                "Comedy"
+              ],
+              "certification": "PG",
+              "kidFriendly": true,
+              "rating": 4.0,
+              "voteCount": 4
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_953_Its_a_Wonderful_Life",
+              "title": "It's a Wonderful Life",
+              "year": 1946,
+              "runtime": 129,
+              "genres": [
+                "Children",
+                "Drama",
+                "Fantasy",
+                "Romance"
+              ],
+              "certification": "PG",
+              "kidFriendly": true,
+              "rating": 4.034483,
+              "voteCount": 58
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_5618_Spirited_Away_Sen_to_Chihiro_no_kamikakushi",
+              "title": "Spirited Away (Sen to Chihiro no kamikakushi)",
+              "year": 2001,
+              "runtime": 122,
+              "genres": [
+                "Adventure",
+                "Animation",
+                "Fantasy"
+              ],
+              "certification": "PG",
+              "kidFriendly": true,
+              "rating": 4.1551723,
+              "voteCount": 87
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_72226_Fantastic_Mr_Fox",
+              "title": "Fantastic Mr. Fox",
+              "year": 2009,
+              "runtime": 87,
+              "genres": [
+                "Adventure",
+                "Animation",
+                "Children",
+                "Comedy",
+                "Crime"
+              ],
+              "certification": "PG",
+              "kidFriendly": true,
+              "rating": 4.0833335,
+              "voteCount": 18
+            }
+          ],
+          "metrics": {
+            "n": 5,
+            "ild": 0.7560714285714286,
+            "novelty_bits": 4.218407590338307,
+            "novelty_normalized": 0.4559126903631279,
+            "gds": 0.3333333333333333,
+            "gds_pairs": 10,
+            "gds_pairs_by_convention": 0,
+            "gds_pct_convention": 0.0,
+            "gds_hops": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "constraints_present": [
+              "kid_friendly",
+              "requested_genre"
+            ],
+            "compliance": {
+              "per_constraint": {
+                "kid_friendly": 1.0,
+                "requested_genre": 1.0
+              },
+              "aggregate": 1.0,
+              "hard": {
+                "kid_friendly": 1.0
+              },
+              "not_hard": {
+                "requested_genre": 1.0
+              },
+              "n_movies": 5
+            }
+          }
+        },
+        "popularity": {
+          "uris": [
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_1_Toy_Story",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_588_Aladdin",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_364_Lion_King_The",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_4306_Shrek",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_595_Beauty_and_the_Beast"
+          ],
+          "movies": [
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_1_Toy_Story",
+              "title": "Toy Story",
+              "year": 1995,
+              "runtime": 77,
+              "genres": [
+                "Adventure",
+                "Animation",
+                "Children",
+                "Comedy",
+                "Fantasy"
+              ],
+              "certification": "G",
+              "kidFriendly": true,
+              "rating": 3.9209301,
+              "voteCount": 215
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_588_Aladdin",
+              "title": "Aladdin",
+              "year": 1992,
+              "runtime": 87,
+              "genres": [
+                "Adventure",
+                "Animation",
+                "Children",
+                "Comedy",
+                "Musical"
+              ],
+              "certification": "G",
+              "kidFriendly": true,
+              "rating": 3.7923498,
+              "voteCount": 183
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_364_Lion_King_The",
+              "title": "Lion King, The",
+              "year": 1994,
+              "runtime": 85,
+              "genres": [
+                "Adventure",
+                "Animation",
+                "Children",
+                "Drama",
+                "IMAX",
+                "Musical"
+              ],
+              "certification": "G",
+              "kidFriendly": true,
+              "rating": 3.9418604,
+              "voteCount": 172
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_4306_Shrek",
+              "title": "Shrek",
+              "year": 2001,
+              "runtime": 92,
+              "genres": [
+                "Adventure",
+                "Animation",
+                "Children",
+                "Comedy",
+                "Fantasy",
+                "Romance"
+              ],
+              "certification": "PG",
+              "kidFriendly": true,
+              "rating": 3.8676472,
+              "voteCount": 170
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_595_Beauty_and_the_Beast",
+              "title": "Beauty and the Beast",
+              "year": 1991,
+              "runtime": 84,
+              "genres": [
+                "Animation",
+                "Children",
+                "Fantasy",
+                "IMAX",
+                "Musical",
+                "Romance"
+              ],
+              "certification": "G",
+              "kidFriendly": true,
+              "rating": 3.7705479,
+              "voteCount": 146
+            }
+          ],
+          "metrics": {
+            "n": 5,
+            "ild": 0.48988095238095236,
+            "novelty_bits": 1.7947908449315846,
+            "novelty_normalized": 0.19397554769861555,
+            "gds": 0.3333333333333333,
+            "gds_pairs": 10,
+            "gds_pairs_by_convention": 0,
+            "gds_pct_convention": 0.0,
+            "gds_hops": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "constraints_present": [
+              "kid_friendly",
+              "requested_genre"
+            ],
+            "compliance": {
+              "per_constraint": {
+                "kid_friendly": 1.0,
+                "requested_genre": 1.0
+              },
+              "aggregate": 1.0,
+              "hard": {
+                "kid_friendly": 1.0
+              },
+              "not_hard": {
+                "requested_genre": 1.0
+              },
+              "n_movies": 5
+            }
+          }
+        },
+        "content_no_ontology": {
+          "uris": [
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_5618_Spirited_Away_Sen_to_Chihiro_no_kamikakushi",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_78499_Toy_Story_3",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_60069_WALLE",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_31658_Howls_Moving_Castle_Hauru_no_ugoku_shiro",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_953_Its_a_Wonderful_Life"
+          ],
+          "movies": [
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_5618_Spirited_Away_Sen_to_Chihiro_no_kamikakushi",
+              "title": "Spirited Away (Sen to Chihiro no kamikakushi)",
+              "year": 2001,
+              "runtime": 122,
+              "genres": [
+                "Adventure",
+                "Animation",
+                "Fantasy"
+              ],
+              "certification": "PG",
+              "kidFriendly": true,
+              "rating": 4.1551723,
+              "voteCount": 87
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_78499_Toy_Story_3",
+              "title": "Toy Story 3",
+              "year": 2010,
+              "runtime": 100,
+              "genres": [
+                "Adventure",
+                "Animation",
+                "Children",
+                "Comedy",
+                "Fantasy",
+                "IMAX"
+              ],
+              "certification": "G",
+              "kidFriendly": true,
+              "rating": 4.109091,
+              "voteCount": 55
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_60069_WALLE",
+              "title": "WALL·E",
+              "year": 2008,
+              "runtime": 97,
+              "genres": [
+                "Adventure",
+                "Animation",
+                "Children",
+                "Romance",
+                "Sci-Fi"
+              ],
+              "certification": "G",
+              "kidFriendly": true,
+              "rating": 4.0576925,
+              "voteCount": 104
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_31658_Howls_Moving_Castle_Hauru_no_ugoku_shiro",
+              "title": "Howl's Moving Castle (Hauru no ugoku shiro)",
+              "year": 2004,
+              "runtime": 120,
+              "genres": [
+                "Adventure",
+                "Animation",
+                "Fantasy",
+                "Romance"
+              ],
+              "certification": "PG",
+              "kidFriendly": true,
+              "rating": 4.075,
+              "voteCount": 40
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_953_Its_a_Wonderful_Life",
+              "title": "It's a Wonderful Life",
+              "year": 1946,
+              "runtime": 129,
+              "genres": [
+                "Children",
+                "Drama",
+                "Fantasy",
+                "Romance"
+              ],
+              "certification": "PG",
+              "kidFriendly": true,
+              "rating": 4.034483,
+              "voteCount": 58
+            }
+          ],
+          "metrics": {
+            "n": 5,
+            "ild": 0.6077380952380953,
+            "novelty_bits": 3.231735028944366,
+            "novelty_normalized": 0.3492761142762462,
+            "gds": 0.3333333333333333,
+            "gds_pairs": 10,
+            "gds_pairs_by_convention": 0,
+            "gds_pct_convention": 0.0,
+            "gds_hops": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "constraints_present": [
+              "kid_friendly",
+              "requested_genre"
+            ],
+            "compliance": {
+              "per_constraint": {
+                "kid_friendly": 1.0,
+                "requested_genre": 1.0
+              },
+              "aggregate": 1.0,
+              "hard": {
+                "kid_friendly": 1.0,
+                "requested_genre": 1.0
+              },
+              "not_hard": {},
+              "n_movies": 5
+            }
+          }
+        },
+        "llm_only": {
+          "uris": [
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_6377_Finding_Nemo",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_1_Toy_Story",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_166461_Moana",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_364_Lion_King_The",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_106696_Frozen"
+          ],
+          "llm": {
+            "llm_titles": [
+              {
+                "title": "Finding Nemo",
+                "year": 2003
+              },
+              {
+                "title": "Toy Story",
+                "year": 1995
+              },
+              {
+                "title": "Moana",
+                "year": 2016
+              },
+              {
+                "title": "The Lion King",
+                "year": 1994
+              },
+              {
+                "title": "Frozen",
+                "year": 2013
+              }
+            ],
+            "matched": [
+              {
+                "title": "Finding Nemo",
+                "year": 2003,
+                "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_6377_Finding_Nemo",
+                "catalogue_title": "Finding Nemo",
+                "catalogue_year": 2003
+              },
+              {
+                "title": "Toy Story",
+                "year": 1995,
+                "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_1_Toy_Story",
+                "catalogue_title": "Toy Story",
+                "catalogue_year": 1995
+              },
+              {
+                "title": "Moana",
+                "year": 2016,
+                "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_166461_Moana",
+                "catalogue_title": "Moana",
+                "catalogue_year": 2016
+              },
+              {
+                "title": "The Lion King",
+                "year": 1994,
+                "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_364_Lion_King_The",
+                "catalogue_title": "Lion King, The",
+                "catalogue_year": 1994
+              },
+              {
+                "title": "Frozen",
+                "year": 2013,
+                "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_106696_Frozen",
+                "catalogue_title": "Frozen",
+                "catalogue_year": 2013
+              }
+            ],
+            "matched_uris": [
+              "http://www.semanticweb.org/movierecommendation/data/movie/movie_6377_Finding_Nemo",
+              "http://www.semanticweb.org/movierecommendation/data/movie/movie_1_Toy_Story",
+              "http://www.semanticweb.org/movierecommendation/data/movie/movie_166461_Moana",
+              "http://www.semanticweb.org/movierecommendation/data/movie/movie_364_Lion_King_The",
+              "http://www.semanticweb.org/movierecommendation/data/movie/movie_106696_Frozen"
+            ],
+            "match_rate": 1.0
+          },
+          "llm_calls": {
+            "model": "openai/gpt-oss-120b",
+            "seed": 42,
+            "reasoningEffort": "low",
+            "temperatures": {
+              "baseline_llm_only": 0.2
+            },
+            "calls": 1,
+            "failedCalls": 0,
+            "callLog": [
+              {
+                "stage": "baseline_llm_only",
+                "model": "openai/gpt-oss-120b",
+                "temperature": 0.2,
+                "seed": 42,
+                "reasoning_effort": "low",
+                "max_tokens": 1324,
+                "ok": true,
+                "latency_ms": 754,
+                "error": null,
+                "finish_reason": "stop",
+                "prompt_tokens": 164,
+                "completion_tokens": 79
+              }
+            ]
+          },
+          "movies": [
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_6377_Finding_Nemo",
+              "title": "Finding Nemo",
+              "year": 2003,
+              "runtime": 100,
+              "genres": [
+                "Adventure",
+                "Animation",
+                "Children",
+                "Comedy"
+              ],
+              "certification": "G",
+              "kidFriendly": true,
+              "rating": 3.9609928,
+              "voteCount": 141
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_1_Toy_Story",
+              "title": "Toy Story",
+              "year": 1995,
+              "runtime": 77,
+              "genres": [
+                "Adventure",
+                "Animation",
+                "Children",
+                "Comedy",
+                "Fantasy"
+              ],
+              "certification": "G",
+              "kidFriendly": true,
+              "rating": 3.9209301,
+              "voteCount": 215
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_166461_Moana",
+              "title": "Moana",
+              "year": 2016,
+              "runtime": 107,
+              "genres": [
+                "Adventure",
+                "Animation",
+                "Children",
+                "Comedy",
+                "Fantasy"
+              ],
+              "certification": "PG",
+              "kidFriendly": true,
+              "rating": 3.45,
+              "voteCount": 10
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_364_Lion_King_The",
+              "title": "Lion King, The",
+              "year": 1994,
+              "runtime": 85,
+              "genres": [
+                "Adventure",
+                "Animation",
+                "Children",
+                "Drama",
+                "IMAX",
+                "Musical"
+              ],
+              "certification": "G",
+              "kidFriendly": true,
+              "rating": 3.9418604,
+              "voteCount": 172
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_106696_Frozen",
+              "title": "Frozen",
+              "year": 2013,
+              "runtime": 102,
+              "genres": [
+                "Adventure",
+                "Animation",
+                "Comedy",
+                "Fantasy",
+                "Musical",
+                "Romance"
+              ],
+              "certification": "PG",
+              "kidFriendly": true,
+              "rating": 3.6206896,
+              "voteCount": 29
+            }
+          ],
+          "metrics": {
+            "n": 5,
+            "ild": 0.43166666666666664,
+            "novelty_bits": 3.153881823109191,
+            "novelty_normalized": 0.3408619760580703,
+            "gds": 0.3333333333333333,
+            "gds_pairs": 10,
+            "gds_pairs_by_convention": 0,
+            "gds_pct_convention": 0.0,
+            "gds_hops": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "constraints_present": [
+              "kid_friendly",
+              "requested_genre"
+            ],
+            "compliance": {
+              "per_constraint": {
+                "kid_friendly": 1.0,
+                "requested_genre": 1.0
+              },
+              "aggregate": 1.0,
+              "hard": {},
+              "not_hard": {
+                "kid_friendly": 1.0,
+                "requested_genre": 1.0
+              },
+              "n_movies": 5
+            }
+          },
+          "rematched_offline": true
+        }
+      }
+    },
+    {
+      "query": "A suspense thriller to watch alone late at night",
+      "context": {
+        "mood": "nervous",
+        "companion": "alone",
+        "has_children": false,
+        "children_age_hint": null,
+        "energy": null,
+        "genres": [
+          "Thriller"
+        ],
+        "runtime_max": null,
+        "exclusions": [],
+        "confidence": 0.9,
+        "time_of_day": "afternoon",
+        "time_of_day_query": "night",
+        "year_range": null,
+        "extraction_source": "llm"
+      },
+      "constraints": {
+        "runtime_max": null,
+        "kid_friendly": false,
+        "excluded_genres": [],
+        "requested_genres": [
+          "thriller"
+        ],
+        "year_range": null
+      },
+      "systems": {
+        "moviq": {
+          "uris": [
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_93840_Cabin_in_the_Woods_The",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_27317_Audition_%C3%94dishon",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_593_Silence_of_the_Lambs_The",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_56757_Sweeney_Todd_The_Demon_Barber_of_Fleet_Street",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_2810_Perfect_Blue"
+          ],
+          "movies": [
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_93840_Cabin_in_the_Woods_The",
+              "title": "Cabin in the Woods, The",
+              "year": 2012,
+              "runtime": 95,
+              "genres": [
+                "Comedy",
+                "Horror",
+                "Sci-Fi",
+                "Thriller"
+              ],
+              "certification": "R",
+              "kidFriendly": false,
+              "rating": 4.0227275,
+              "voteCount": 22
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_27317_Audition_%C3%94dishon",
+              "title": "Audition (Ôdishon)",
+              "year": 2000,
+              "runtime": 115,
+              "genres": [
+                "Drama",
+                "Horror",
+                "Mystery",
+                "Romance",
+                "Thriller"
+              ],
+              "certification": "R",
+              "kidFriendly": false,
+              "rating": 3.75,
+              "voteCount": 6
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_593_Silence_of_the_Lambs_The",
+              "title": "Silence of the Lambs, The",
+              "year": 1991,
+              "runtime": 118,
+              "genres": [
+                "Crime",
+                "Horror",
+                "Thriller"
+              ],
+              "certification": "R",
+              "kidFriendly": false,
+              "rating": 4.16129,
+              "voteCount": 279
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_56757_Sweeney_Todd_The_Demon_Barber_of_Fleet_Street",
+              "title": "Sweeney Todd: The Demon Barber of Fleet Street",
+              "year": 2007,
+              "runtime": 117,
+              "genres": [
+                "Drama",
+                "Horror",
+                "Musical",
+                "Thriller"
+              ],
+              "certification": "R",
+              "kidFriendly": false,
+              "rating": 3.7166667,
+              "voteCount": 30
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_2810_Perfect_Blue",
+              "title": "Perfect Blue",
+              "year": 1998,
+              "runtime": 81,
+              "genres": [
+                "Animation",
+                "Horror",
+                "Mystery",
+                "Thriller"
+              ],
+              "certification": "R",
+              "kidFriendly": false,
+              "rating": 4.2,
+              "voteCount": 5
+            }
+          ],
+          "metrics": {
+            "n": 5,
+            "ild": 0.6180952380952381,
+            "novelty_bits": 4.773198608113544,
+            "novelty_normalized": 0.5158728198874827,
+            "gds": 0.3333333333333333,
+            "gds_pairs": 10,
+            "gds_pairs_by_convention": 0,
+            "gds_pct_convention": 0.0,
+            "gds_hops": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "constraints_present": [
+              "requested_genre"
+            ],
+            "compliance": {
+              "per_constraint": {
+                "requested_genre": 1.0
+              },
+              "aggregate": 1.0,
+              "hard": {},
+              "not_hard": {
+                "requested_genre": 1.0
+              },
+              "n_movies": 5
+            }
+          }
+        },
+        "popularity": {
+          "uris": [
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_356_Forrest_Gump",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_318_Shawshank_Redemption_The",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_296_Pulp_Fiction",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_593_Silence_of_the_Lambs_The",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_2571_Matrix_The"
+          ],
+          "movies": [
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_356_Forrest_Gump",
+              "title": "Forrest Gump",
+              "year": 1994,
+              "runtime": 142,
+              "genres": [
+                "Comedy",
+                "Drama",
+                "Romance",
+                "War"
+              ],
+              "certification": "PG-13",
+              "kidFriendly": false,
+              "rating": 4.1641335,
+              "voteCount": 329
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_318_Shawshank_Redemption_The",
+              "title": "Shawshank Redemption, The",
+              "year": 1994,
+              "runtime": 143,
+              "genres": [
+                "Crime",
+                "Drama"
+              ],
+              "certification": "R",
+              "kidFriendly": false,
+              "rating": 4.4290223,
+              "voteCount": 317
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_296_Pulp_Fiction",
+              "title": "Pulp Fiction",
+              "year": 1994,
+              "runtime": 154,
+              "genres": [
+                "Comedy",
+                "Crime",
+                "Drama",
+                "Thriller"
+              ],
+              "certification": "R",
+              "kidFriendly": false,
+              "rating": 4.197068,
+              "voteCount": 307
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_593_Silence_of_the_Lambs_The",
+              "title": "Silence of the Lambs, The",
+              "year": 1991,
+              "runtime": 118,
+              "genres": [
+                "Crime",
+                "Horror",
+                "Thriller"
+              ],
+              "certification": "R",
+              "kidFriendly": false,
+              "rating": 4.16129,
+              "voteCount": 279
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_2571_Matrix_The",
+              "title": "Matrix, The",
+              "year": 1999,
+              "runtime": 138,
+              "genres": [
+                "Action",
+                "Sci-Fi",
+                "Thriller"
+              ],
+              "certification": "R",
+              "kidFriendly": false,
+              "rating": 4.192446,
+              "voteCount": 278
+            }
+          ],
+          "metrics": {
+            "n": 5,
+            "ild": 0.795,
+            "novelty_bits": 1.0175774256907442,
+            "novelty_normalized": 0.10997668003016445,
+            "gds": 0.3333333333333333,
+            "gds_pairs": 10,
+            "gds_pairs_by_convention": 0,
+            "gds_pct_convention": 0.0,
+            "gds_hops": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "constraints_present": [
+              "requested_genre"
+            ],
+            "compliance": {
+              "per_constraint": {
+                "requested_genre": 0.6
+              },
+              "aggregate": 0.6,
+              "hard": {},
+              "not_hard": {
+                "requested_genre": 0.6
+              },
+              "n_movies": 5
+            }
+          }
+        },
+        "content_no_ontology": {
+          "uris": [
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_2959_Fight_Club",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_50_Usual_Suspects_The",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_48516_Departed_The",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_904_Rear_Window",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_296_Pulp_Fiction"
+          ],
+          "movies": [
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_2959_Fight_Club",
+              "title": "Fight Club",
+              "year": 1999,
+              "runtime": 139,
+              "genres": [
+                "Action",
+                "Crime",
+                "Drama",
+                "Thriller"
+              ],
+              "certification": "R",
+              "kidFriendly": false,
+              "rating": 4.272936,
+              "voteCount": 218
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_50_Usual_Suspects_The",
+              "title": "Usual Suspects, The",
+              "year": 1995,
+              "runtime": 106,
+              "genres": [
+                "Crime",
+                "Mystery",
+                "Thriller"
+              ],
+              "certification": "R",
+              "kidFriendly": false,
+              "rating": 4.2377453,
+              "voteCount": 204
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_48516_Departed_The",
+              "title": "Departed, The",
+              "year": 2006,
+              "runtime": 149,
+              "genres": [
+                "Crime",
+                "Drama",
+                "Thriller"
+              ],
+              "certification": "R",
+              "kidFriendly": false,
+              "rating": 4.2523365,
+              "voteCount": 107
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_904_Rear_Window",
+              "title": "Rear Window",
+              "year": 1954,
+              "runtime": 112,
+              "genres": [
+                "Mystery",
+                "Thriller"
+              ],
+              "certification": "PG",
+              "kidFriendly": false,
+              "rating": 4.2619047,
+              "voteCount": 84
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_296_Pulp_Fiction",
+              "title": "Pulp Fiction",
+              "year": 1994,
+              "runtime": 154,
+              "genres": [
+                "Comedy",
+                "Crime",
+                "Drama",
+                "Thriller"
+              ],
+              "certification": "R",
+              "kidFriendly": false,
+              "rating": 4.197068,
+              "voteCount": 307
+            }
+          ],
+          "metrics": {
+            "n": 5,
+            "ild": 0.5283333333333333,
+            "novelty_bits": 1.8853676481905466,
+            "novelty_normalized": 0.20376481371284946,
+            "gds": 0.3333333333333333,
+            "gds_pairs": 10,
+            "gds_pairs_by_convention": 0,
+            "gds_pct_convention": 0.0,
+            "gds_hops": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "constraints_present": [
+              "requested_genre"
+            ],
+            "compliance": {
+              "per_constraint": {
+                "requested_genre": 1.0
+              },
+              "aggregate": 1.0,
+              "hard": {
+                "requested_genre": 1.0
+              },
+              "not_hard": {},
+              "n_movies": 5
+            }
+          }
+        },
+        "llm_only": {
+          "uris": [
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_47_Seven_aka_Se7en",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_51540_Zodiac",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_112556_Gone_Girl",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_104879_Prisoners",
+            "http://www.semanticweb.org/movierecommendation/data/movie/movie_91658_Girl_with_the_Dragon_Tattoo_The"
+          ],
+          "llm": {
+            "llm_titles": [
+              {
+                "title": "Se7en",
+                "year": 1995
+              },
+              {
+                "title": "Zodiac",
+                "year": 2007
+              },
+              {
+                "title": "Gone Girl",
+                "year": 2014
+              },
+              {
+                "title": "Prisoners",
+                "year": 2013
+              },
+              {
+                "title": "The Girl with the Dragon Tattoo",
+                "year": 2011
+              }
+            ],
+            "matched": [
+              {
+                "title": "Se7en",
+                "year": 1995,
+                "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_47_Seven_aka_Se7en",
+                "catalogue_title": "Seven (a.k.a. Se7en)",
+                "catalogue_year": 1995
+              },
+              {
+                "title": "Zodiac",
+                "year": 2007,
+                "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_51540_Zodiac",
+                "catalogue_title": "Zodiac",
+                "catalogue_year": 2007
+              },
+              {
+                "title": "Gone Girl",
+                "year": 2014,
+                "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_112556_Gone_Girl",
+                "catalogue_title": "Gone Girl",
+                "catalogue_year": 2014
+              },
+              {
+                "title": "Prisoners",
+                "year": 2013,
+                "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_104879_Prisoners",
+                "catalogue_title": "Prisoners",
+                "catalogue_year": 2013
+              },
+              {
+                "title": "The Girl with the Dragon Tattoo",
+                "year": 2011,
+                "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_91658_Girl_with_the_Dragon_Tattoo_The",
+                "catalogue_title": "Girl with the Dragon Tattoo, The",
+                "catalogue_year": 2011
+              }
+            ],
+            "matched_uris": [
+              "http://www.semanticweb.org/movierecommendation/data/movie/movie_47_Seven_aka_Se7en",
+              "http://www.semanticweb.org/movierecommendation/data/movie/movie_51540_Zodiac",
+              "http://www.semanticweb.org/movierecommendation/data/movie/movie_112556_Gone_Girl",
+              "http://www.semanticweb.org/movierecommendation/data/movie/movie_104879_Prisoners",
+              "http://www.semanticweb.org/movierecommendation/data/movie/movie_91658_Girl_with_the_Dragon_Tattoo_The"
+            ],
+            "match_rate": 1.0
+          },
+          "llm_calls": {
+            "model": "openai/gpt-oss-120b",
+            "seed": 42,
+            "reasoningEffort": "low",
+            "temperatures": {
+              "baseline_llm_only": 0.2
+            },
+            "calls": 1,
+            "failedCalls": 0,
+            "callLog": [
+              {
+                "stage": "baseline_llm_only",
+                "model": "openai/gpt-oss-120b",
+                "temperature": 0.2,
+                "seed": 42,
+                "reasoning_effort": "low",
+                "max_tokens": 1324,
+                "ok": true,
+                "latency_ms": 698,
+                "error": null,
+                "finish_reason": "stop",
+                "prompt_tokens": 165,
+                "completion_tokens": 83
+              }
+            ]
+          },
+          "movies": [
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_47_Seven_aka_Se7en",
+              "title": "Seven (a.k.a. Se7en)",
+              "year": 1995,
+              "runtime": 127,
+              "genres": [
+                "Mystery",
+                "Thriller"
+              ],
+              "certification": "R",
+              "kidFriendly": false,
+              "rating": 3.9753695,
+              "voteCount": 203
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_51540_Zodiac",
+              "title": "Zodiac",
+              "year": 2007,
+              "runtime": 158,
+              "genres": [
+                "Crime",
+                "Drama",
+                "Thriller"
+              ],
+              "certification": "R",
+              "kidFriendly": false,
+              "rating": 3.7105262,
+              "voteCount": 38
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_112556_Gone_Girl",
+              "title": "Gone Girl",
+              "year": 2014,
+              "runtime": 149,
+              "genres": [
+                "Drama",
+                "Thriller"
+              ],
+              "certification": "R",
+              "kidFriendly": false,
+              "rating": 3.7162163,
+              "voteCount": 37
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_104879_Prisoners",
+              "title": "Prisoners",
+              "year": 2013,
+              "runtime": 153,
+              "genres": [
+                "Drama",
+                "Mystery",
+                "Thriller"
+              ],
+              "certification": "R",
+              "kidFriendly": false,
+              "rating": 4.15625,
+              "voteCount": 16
+            },
+            {
+              "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_91658_Girl_with_the_Dragon_Tattoo_The",
+              "title": "Girl with the Dragon Tattoo, The",
+              "year": 2011,
+              "runtime": 158,
+              "genres": [
+                "Drama",
+                "Thriller"
+              ],
+              "certification": "R",
+              "kidFriendly": false,
+              "rating": 3.4880953,
+              "voteCount": 42
+            }
+          ],
+          "metrics": {
+            "n": 5,
+            "ild": 0.425,
+            "novelty_bits": 3.749658588642954,
+            "novelty_normalized": 0.40525172081683997,
+            "gds": 0.3333333333333333,
+            "gds_pairs": 10,
+            "gds_pairs_by_convention": 0,
+            "gds_pct_convention": 0.0,
+            "gds_hops": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "constraints_present": [
+              "requested_genre"
+            ],
+            "compliance": {
+              "per_constraint": {
+                "requested_genre": 1.0
+              },
+              "aggregate": 1.0,
+              "hard": {},
+              "not_hard": {
+                "requested_genre": 1.0
+              },
+              "n_movies": 5
+            }
+          },
+          "rematched_offline": true
+        }
+      }
+    }
+  ]
+}

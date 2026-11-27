@@ -1,0 +1,1271 @@
+{
+  "run": "phase2_smoke",
+  "timestamp": "2026-11-23T22:49:41.247105+00:00",
+  "git_commit": "1b4277b5428a38b13888a8fbea62cc5740a5801a",
+  "git_dirty": true,
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "low",
+  "seed": 42,
+  "temperatures": {
+    "extraction": 0.1,
+    "narrative": 0.2,
+    "judge": 0.1
+  },
+  "strict": true,
+  "results": [
+    {
+      "query": "An animated movie to watch with young children",
+      "user_id": "__round2_smoke_ff57687549",
+      "valid": true,
+      "response": {
+        "query": "An animated movie to watch with young children",
+        "isColdStart": true,
+        "contextExtracted": {
+          "mood": null,
+          "companion": "family",
+          "has_children": true,
+          "children_age_hint": "young",
+          "energy": null,
+          "genres": [
+            "Animation",
+            "Family"
+          ],
+          "runtime_max": null,
+          "exclusions": [],
+          "confidence": 0.9,
+          "time_of_day": "evening",
+          "time_of_day_query": null,
+          "year_range": null,
+          "extraction_source": "llm"
+        },
+        "kidFilterApplied": true,
+        "strategyUsed": "ontology_companion_only+genre_filter",
+        "strategyAttempts": [
+          {
+            "name": "ontology_companion_only",
+            "rows": 40,
+            "uniqueMovies": 27,
+            "error": null
+          },
+          {
+            "name": "genre_filter",
+            "rows": 40,
+            "uniqueMovies": 27,
+            "error": null
+          }
+        ],
+        "rdfGenerated": "",
+        "sparqlQuery": "PREFIX movie: <http://www.semanticweb.org/movierecommendation/ontologies/2025/movie-ontology#>\nPREFIX bridge: <http://www.semanticweb.org/movierecommendation/ontologies/2025/bridge-ontology#>\nPREFIX schema1: <http://schema.org/>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\n\nSELECT DISTINCT ?movie ?title ?genreName ?runtime ?rating ?posterUrl\n                ?releaseDate ?compatibilityScore ?moodMatchScore ?socialMatchScore\n                ?energyMatchScore ?timeMatchScore ?kidFriendly\nWHERE {\n  ?movie rdf:type movie:FeatureFilm ;\n         movie:hasTitle ?title .\n  ?movie movie:hasMainGenre/movie:genreName ?genreName .\n  OPTIONAL { ?movie movie:runtime ?runtime }\n  OPTIONAL { ?movie movie:hasRating ?rating }\n  OPTIONAL { ?movie schema1:image ?posterUrl }\n  OPTIONAL { ?movie movie:releaseDate ?releaseDate }\n  OPTIONAL { ?movie bridge:compatibilityScore ?compatibilityScore }\n  OPTIONAL { ?movie bridge:moodMatchScore ?moodMatchScore }\n  OPTIONAL { ?movie bridge:socialMatchScore ?socialMatchScore }\n  OPTIONAL { ?movie bridge:energyMatchScore ?energyMatchScore }\n  OPTIONAL { ?movie bridge:timeMatchScore ?timeMatchScore }\n  OPTIONAL { ?movie bridge:isKidFriendly ?kidFriendly }\n  ?movie bridge:compatibleCompanion \"family_with_kids\" .\n  FILTER(?genreName IN (\"Animation\", \"Children\"))\n  ?movie bridge:isKidFriendly true .\n}\nORDER BY DESC(?compatibilityScore) DESC(?rating)\nLIMIT 40",
+        "moviesFound": 40,
+        "poolSize": 27,
+        "mmrLambda": 0.45,
+        "moviesWithScores": [
+          {
+            "title": "Paperman",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 7,
+            "genreName": "Animation",
+            "releaseDate": "2012",
+            "averageRating": 4.375,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 1.0,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": true,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_98491_Paperman",
+            "genres": [
+              "Animation",
+              "Comedy",
+              "Romance"
+            ],
+            "directors": [
+              "John Kahrs"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "contextScore": 1.0,
+            "contextMatched": [
+              "companion"
+            ],
+            "contextPresent": [
+              "companion"
+            ],
+            "score": 0.8736111111111111,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.875,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.611111,
+              "novelty": 0.5,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          },
+          {
+            "title": "Anne of Green Gables",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 199,
+            "genreName": "Children",
+            "releaseDate": "1985",
+            "averageRating": 4.5,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 1.0,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": true,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_26528_Anne_of_Green_Gables",
+            "genres": [
+              "Children",
+              "Drama"
+            ],
+            "directors": [
+              "Kevin Sullivan"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "contextScore": 1.0,
+            "contextMatched": [
+              "companion"
+            ],
+            "contextPresent": [
+              "companion"
+            ],
+            "score": 0.8200000000000001,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.9,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.0,
+              "novelty": 0.5,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          },
+          {
+            "title": "BURN-E",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 10,
+            "genreName": "Animation",
+            "releaseDate": "2008",
+            "averageRating": 4.5,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 1.0,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": true,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_85736_BURN-E",
+            "genres": [
+              "Adventure",
+              "Animation",
+              "Children",
+              "Sci-Fi"
+            ],
+            "directors": [
+              "Angus MacLane"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "contextScore": 1.0,
+            "contextMatched": [
+              "companion"
+            ],
+            "contextPresent": [
+              "companion"
+            ],
+            "score": 0.87,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.9,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.5,
+              "novelty": 0.5,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          },
+          {
+            "title": "Grave of the Fireflies (Hotaru no haka)",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 95,
+            "genreName": "Animation",
+            "releaseDate": "1988",
+            "averageRating": 4.15625,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 1.0,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": true,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_5690_Grave_of_the_Fireflies_Hotaru_no_haka",
+            "genres": [
+              "Animation",
+              "Drama",
+              "War"
+            ],
+            "directors": [
+              "Isao Takahata"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "contextScore": 1.0,
+            "contextMatched": [
+              "companion"
+            ],
+            "contextPresent": [
+              "companion"
+            ],
+            "score": 0.7993750000000001,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.83125,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.0,
+              "novelty": 0.5,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          },
+          {
+            "title": "Neon Genesis Evangelion: The End of Evangelion (Shin seiki Evangelion Gekijô-ban: Air/Magokoro wo, kimi ni)",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 90,
+            "genreName": "Animation",
+            "releaseDate": "1997",
+            "averageRating": 4.3,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 1.0,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": true,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_27156_Neon_Genesis_Evangelion_The_End_of_Evangelion_Shin_seiki_Evangelion_Gekij%C3%B4-ban_AirMagokoro_wo_kimi_ni",
+            "genres": [
+              "Action",
+              "Animation",
+              "Drama",
+              "Fantasy",
+              "Sci-Fi"
+            ],
+            "directors": [
+              "Hideaki Anno"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "contextScore": 1.0,
+            "contextMatched": [
+              "companion"
+            ],
+            "contextPresent": [
+              "companion"
+            ],
+            "score": 0.8274444444444444,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.86,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.194444,
+              "novelty": 0.5,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          }
+        ],
+        "explanation": "**Paperman** (2012) is a short 7‑minute animation that blends comedy and romance, making it a light, easily digestible story for young children. Its simple visual style and gentle humor keep the viewing experience pleasant for a family setting. **BURN‑E** (2008) offers a 10‑minute adventure‑filled animated tale with sci‑fi elements, providing a fun and imaginative scenario that appeals to kids’ curiosity. The short runtime ensures it holds children’s attention without overwhelming them. **Grave of the Fireflies** (1988) is a 95‑minute animated drama that, while more serious, introduces a different genre—war drama—showcasing the breadth of storytelling possible in animation. Together these three films demonstrate a variety of genres—comedy/romance, adventure/sci‑fi, and drama—while all being kid‑friendly animated choices suitable for watching with young children.",
+        "narrativeQuality": {
+          "source": "llm",
+          "judgeScore": 0.6,
+          "judgeStatus": "ok",
+          "approved": true,
+          "staticIssues": [],
+          "regenerations": []
+        },
+        "narrativeVerification": {
+          "supported": true,
+          "unsupportedClaims": [],
+          "titlesMentioned": [
+            "Paperman",
+            "BURN-E",
+            "Grave of the Fireflies (Hotaru no haka)"
+          ],
+          "nSentences": 6,
+          "reverified": true
+        },
+        "llm": {
+          "model": "openai/gpt-oss-120b",
+          "seed": 42,
+          "reasoningEffort": "low",
+          "temperatures": {
+            "extraction": 0.1,
+            "narrative": 0.2,
+            "judge": 0.1
+          },
+          "calls": 3,
+          "failedCalls": 0,
+          "callLog": [
+            {
+              "stage": "extraction",
+              "model": "openai/gpt-oss-120b",
+              "temperature": 0.1,
+              "seed": 42,
+              "reasoning_effort": "low",
+              "max_tokens": 1324,
+              "ok": true,
+              "latency_ms": 722,
+              "error": null,
+              "finish_reason": "stop",
+              "prompt_tokens": 1431,
+              "completion_tokens": 144
+            },
+            {
+              "stage": "narrative",
+              "model": "openai/gpt-oss-120b",
+              "temperature": 0.2,
+              "seed": 42,
+              "reasoning_effort": "low",
+              "max_tokens": 1724,
+              "ok": true,
+              "latency_ms": 1241,
+              "error": null,
+              "finish_reason": "stop",
+              "prompt_tokens": 1055,
+              "completion_tokens": 311
+            },
+            {
+              "stage": "judge",
+              "model": "openai/gpt-oss-120b",
+              "temperature": 0.1,
+              "seed": 42,
+              "reasoning_effort": "low",
+              "max_tokens": 1124,
+              "ok": true,
+              "latency_ms": 538,
+              "error": null,
+              "finish_reason": "stop",
+              "prompt_tokens": 430,
+              "completion_tokens": 96
+            }
+          ]
+        },
+        "executionTimeMs": 3134,
+        "timingsMs": {
+          "extraction": 748,
+          "profile": 23,
+          "sparql": 355,
+          "scoring": 81,
+          "metrics": 0,
+          "narrative": 1794,
+          "verification": 131,
+          "total": 3134
+        },
+        "metrics": {
+          "ild": 0.4,
+          "graphDiversityScore": 0.0,
+          "semanticPrecision": 1.0,
+          "coldStartThreshold": 5,
+          "movieCount": 5,
+          "novelty": 0.5,
+          "ontoRecall": 0.18518518518518517
+        },
+        "narrativeVerification_initial": {
+          "supported": false,
+          "unsupportedClaims": [
+            {
+              "type": "title_not_in_top5",
+              "claim": "Kids",
+              "sentence": "**BURN‑E** (2008) offers a 10‑minute adventure‑filled animated tale with sci‑fi elements, providing a fun and imaginative scenario that appeals to kids’ curiosity."
+            },
+            {
+              "type": "title_not_in_top5",
+              "claim": "Storytelling",
+              "sentence": "**Grave of the Fireflies** (1988) is a 95‑minute animated drama that, while more serious, introduces a different genre—war drama—showcasing the breadth of storytelling possible in animation."
+            },
+            {
+              "type": "title_not_in_top5",
+              "claim": "Together (Tillsammans)",
+              "sentence": "Together these three films demonstrate a variety of genres—comedy/romance, adventure/sci‑fi, and drama—while all being kid‑friendly animated choices suitable for watching with young children."
+            },
+            {
+              "type": "unrecognized_title",
+              "claim": "BURN‑E",
+              "sentence": "**BURN‑E** (2008) offers a 10‑minute adventure‑filled animated tale with sci‑fi elements, providing a fun and imaginative scenario that appeals to kids’ curiosity."
+            },
+            {
+              "type": "year_mismatch",
+              "claim": "2008",
+              "sentence": "**BURN‑E** (2008) offers a 10‑minute adventure‑filled animated tale with sci‑fi elements, providing a fun and imaginative scenario that appeals to kids’ curiosity."
+            }
+          ],
+          "titlesMentioned": [
+            "Paperman",
+            "Grave of the Fireflies (Hotaru no haka)"
+          ],
+          "nSentences": 6
+        }
+      }
+    },
+    {
+      "query": "A historical drama from the 90s, something deep",
+      "user_id": "__round2_smoke_3843131204",
+      "valid": true,
+      "response": {
+        "query": "A historical drama from the 90s, something deep",
+        "isColdStart": true,
+        "contextExtracted": {
+          "mood": "sad",
+          "companion": null,
+          "has_children": false,
+          "children_age_hint": null,
+          "energy": null,
+          "genres": [
+            "Drama"
+          ],
+          "runtime_max": null,
+          "exclusions": [],
+          "confidence": 0.9,
+          "time_of_day": "evening",
+          "time_of_day_query": null,
+          "year_range": [
+            1990,
+            1999
+          ],
+          "extraction_source": "llm"
+        },
+        "kidFilterApplied": false,
+        "strategyUsed": "ontology_mood_only",
+        "strategyAttempts": [
+          {
+            "name": "ontology_mood_only",
+            "rows": 40,
+            "uniqueMovies": 40,
+            "error": null
+          }
+        ],
+        "rdfGenerated": "",
+        "sparqlQuery": "PREFIX movie: <http://www.semanticweb.org/movierecommendation/ontologies/2025/movie-ontology#>\nPREFIX bridge: <http://www.semanticweb.org/movierecommendation/ontologies/2025/bridge-ontology#>\nPREFIX schema1: <http://schema.org/>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\n\nSELECT DISTINCT ?movie ?title ?genreName ?runtime ?rating ?posterUrl\n                ?releaseDate ?compatibilityScore ?moodMatchScore ?socialMatchScore\n                ?energyMatchScore ?timeMatchScore ?kidFriendly\nWHERE {\n  ?movie rdf:type movie:FeatureFilm ;\n         movie:hasTitle ?title .\n  ?movie movie:hasMainGenre/movie:genreName ?genreName .\n  OPTIONAL { ?movie movie:runtime ?runtime }\n  OPTIONAL { ?movie movie:hasRating ?rating }\n  OPTIONAL { ?movie schema1:image ?posterUrl }\n  OPTIONAL { ?movie movie:releaseDate ?releaseDate }\n  OPTIONAL { ?movie bridge:compatibilityScore ?compatibilityScore }\n  OPTIONAL { ?movie bridge:moodMatchScore ?moodMatchScore }\n  OPTIONAL { ?movie bridge:socialMatchScore ?socialMatchScore }\n  OPTIONAL { ?movie bridge:energyMatchScore ?energyMatchScore }\n  OPTIONAL { ?movie bridge:timeMatchScore ?timeMatchScore }\n  OPTIONAL { ?movie bridge:isKidFriendly ?kidFriendly }\n  ?movie bridge:compatibleMood \"sad\" .\n  FILTER(?genreName IN (\"Drama\"))\n  FILTER(BOUND(?releaseDate) && YEAR(?releaseDate) >= 1990 && YEAR(?releaseDate) <= 1999)\n}\nORDER BY DESC(?compatibilityScore) DESC(?rating)\nLIMIT 40",
+        "moviesFound": 40,
+        "poolSize": 40,
+        "mmrLambda": 0.45,
+        "moviesWithScores": [
+          {
+            "title": "Lamerica",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 120,
+            "genreName": "Drama",
+            "releaseDate": "1994",
+            "averageRating": 5.0,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 1.0,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": false,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_53_Lamerica",
+            "genres": [
+              "Adventure",
+              "Drama"
+            ],
+            "directors": [
+              "Gianni Amelio"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "contextScore": 1.0,
+            "contextMatched": [
+              "mood"
+            ],
+            "contextPresent": [
+              "mood"
+            ],
+            "score": 0.861111111111111,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 1.0,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.111111,
+              "novelty": 0.5,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          },
+          {
+            "title": "Neon Genesis Evangelion: The End of Evangelion (Shin seiki Evangelion Gekijô-ban: Air/Magokoro wo, kimi ni)",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 90,
+            "genreName": "Drama",
+            "releaseDate": "1997",
+            "averageRating": 4.3,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 1.0,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": true,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_27156_Neon_Genesis_Evangelion_The_End_of_Evangelion_Shin_seiki_Evangelion_Gekij%C3%B4-ban_AirMagokoro_wo_kimi_ni",
+            "genres": [
+              "Action",
+              "Animation",
+              "Drama",
+              "Fantasy",
+              "Sci-Fi"
+            ],
+            "directors": [
+              "Hideaki Anno"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "contextScore": 1.0,
+            "contextMatched": [
+              "mood"
+            ],
+            "contextPresent": [
+              "mood"
+            ],
+            "score": 0.8274444444444444,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.86,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.194444,
+              "novelty": 0.5,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          },
+          {
+            "title": "Man Bites Dog (C'est arrivé près de chez vous)",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 105,
+            "genreName": "Drama",
+            "releaseDate": "1992",
+            "averageRating": 4.5,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 1.0,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": false,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_3266_Man_Bites_Dog_Cest_arriv%C3%A9_pr%C3%A8s_de_chez_vous",
+            "genres": [
+              "Comedy",
+              "Crime",
+              "Drama",
+              "Thriller"
+            ],
+            "directors": [
+              "Rémy Belvaux"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "contextScore": 1.0,
+            "contextMatched": [
+              "mood"
+            ],
+            "contextPresent": [
+              "mood"
+            ],
+            "score": 0.8255555555555556,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.9,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.055556,
+              "novelty": 0.5,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          },
+          {
+            "title": "Afterglow",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 114,
+            "genreName": "Drama",
+            "releaseDate": "1997",
+            "averageRating": 4.5,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 1.0,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": false,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_1733_Afterglow",
+            "genres": [
+              "Drama",
+              "Romance"
+            ],
+            "directors": [
+              "Alan Rudolph"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "contextScore": 1.0,
+            "contextMatched": [
+              "mood"
+            ],
+            "contextPresent": [
+              "mood"
+            ],
+            "score": 0.8394444444444444,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.9,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.194444,
+              "novelty": 0.5,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          },
+          {
+            "title": "Schindler's List",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 195,
+            "genreName": "Drama",
+            "releaseDate": "1993",
+            "averageRating": 4.225,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 0.75,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": false,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_527_Schindlers_List",
+            "genres": [
+              "Drama",
+              "War"
+            ],
+            "directors": [
+              "Steven Spielberg"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "contextScore": 1.0,
+            "contextMatched": [
+              "mood"
+            ],
+            "contextPresent": [
+              "mood"
+            ],
+            "score": 0.8118333333333333,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.845,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.083333,
+              "novelty": 0.5,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          }
+        ],
+        "explanation": "**Lamerica** (1994) is set in the aftermath of communism and follows Italian businessmen who become entangled with Albanian immigrants, giving it a strong historical backdrop that aligns with your interest in a 1990s drama. Its focus on the harsh realities of immigration and economic exploitation makes it a deep, emotionally resonant film. **Schindler's List** (1993) portrays the real‑life story of Oskar Schindler during World War II, offering a powerful historical drama that is both profoundly moving and historically significant. The film’s intense moral questions and tragic setting provide the depth you’re looking for. Together these two titles cover a range of genres—**Lamerica** blends adventure with drama, while **Schindler's List** combines drama with war—showcasing the variety of storytelling styles available from the 1990s. Both movies match the sad mood you requested and deliver the thoughtful, serious tone you described.",
+        "narrativeQuality": {
+          "source": "llm",
+          "judgeScore": 0.7,
+          "judgeStatus": "ok",
+          "approved": true,
+          "staticIssues": [],
+          "regenerations": []
+        },
+        "narrativeVerification": {
+          "supported": true,
+          "unsupportedClaims": [],
+          "titlesMentioned": [
+            "Lamerica",
+            "Schindler's List"
+          ],
+          "nSentences": 6,
+          "reverified": true
+        },
+        "llm": {
+          "model": "openai/gpt-oss-120b",
+          "seed": 42,
+          "reasoningEffort": "low",
+          "temperatures": {
+            "extraction": 0.1,
+            "narrative": 0.2,
+            "judge": 0.1
+          },
+          "calls": 3,
+          "failedCalls": 0,
+          "callLog": [
+            {
+              "stage": "extraction",
+              "model": "openai/gpt-oss-120b",
+              "temperature": 0.1,
+              "seed": 42,
+              "reasoning_effort": "low",
+              "max_tokens": 1324,
+              "ok": true,
+              "latency_ms": 907,
+              "error": null,
+              "finish_reason": "stop",
+              "prompt_tokens": 1434,
+              "completion_tokens": 151
+            },
+            {
+              "stage": "narrative",
+              "model": "openai/gpt-oss-120b",
+              "temperature": 0.2,
+              "seed": 42,
+              "reasoning_effort": "low",
+              "max_tokens": 1724,
+              "ok": true,
+              "latency_ms": 1235,
+              "error": null,
+              "finish_reason": "stop",
+              "prompt_tokens": 1112,
+              "completion_tokens": 285
+            },
+            {
+              "stage": "judge",
+              "model": "openai/gpt-oss-120b",
+              "temperature": 0.1,
+              "seed": 42,
+              "reasoning_effort": "low",
+              "max_tokens": 1124,
+              "ok": true,
+              "latency_ms": 700,
+              "error": null,
+              "finish_reason": "stop",
+              "prompt_tokens": 439,
+              "completion_tokens": 128
+            }
+          ]
+        },
+        "executionTimeMs": 3041,
+        "timingsMs": {
+          "extraction": 911,
+          "profile": 17,
+          "sparql": 94,
+          "scoring": 55,
+          "metrics": 0,
+          "narrative": 1945,
+          "verification": 16,
+          "total": 3041
+        },
+        "metrics": {
+          "ild": 0.0,
+          "graphDiversityScore": 0.0,
+          "semanticPrecision": 1.0,
+          "coldStartThreshold": 5,
+          "movieCount": 5,
+          "novelty": 0.5,
+          "ontoRecall": 0.125
+        },
+        "narrativeVerification_initial": {
+          "supported": false,
+          "unsupportedClaims": [
+            {
+              "type": "title_not_in_top5",
+              "claim": "Focus",
+              "sentence": "Its focus on the harsh realities of immigration and economic exploitation makes it a deep, emotionally resonant film."
+            },
+            {
+              "type": "title_not_in_top5",
+              "claim": "Life",
+              "sentence": "**Schindler's List** (1993) portrays the real‑life story of Oskar Schindler during World War II, offering a powerful historical drama that is both profoundly moving and historically significant."
+            },
+            {
+              "type": "title_not_in_top5",
+              "claim": "Storytelling",
+              "sentence": "Together these two titles cover a range of genres—**Lamerica** blends adventure with drama, while **Schindler's List** combines drama with war—showcasing the variety of storytelling styles available from the 1990s."
+            },
+            {
+              "type": "title_not_in_top5",
+              "claim": "Together (Tillsammans)",
+              "sentence": "Together these two titles cover a range of genres—**Lamerica** blends adventure with drama, while **Schindler's List** combines drama with war—showcasing the variety of storytelling styles available from the 1990s."
+            }
+          ],
+          "titlesMentioned": [
+            "Lamerica",
+            "Schindler's List"
+          ],
+          "nSentences": 6
+        }
+      }
+    },
+    {
+      "query": "A suspense thriller to watch alone late at night",
+      "user_id": "__round2_smoke_21ecf6d6eb",
+      "valid": true,
+      "response": {
+        "query": "A suspense thriller to watch alone late at night",
+        "isColdStart": true,
+        "contextExtracted": {
+          "mood": "nervous",
+          "companion": "alone",
+          "has_children": false,
+          "children_age_hint": null,
+          "energy": null,
+          "genres": [
+            "Thriller"
+          ],
+          "runtime_max": null,
+          "exclusions": [],
+          "confidence": 0.9,
+          "time_of_day": "evening",
+          "time_of_day_query": "night",
+          "year_range": null,
+          "extraction_source": "llm"
+        },
+        "kidFilterApplied": false,
+        "strategyUsed": "ontology_full+ontology_mood_companion",
+        "strategyAttempts": [
+          {
+            "name": "ontology_full",
+            "rows": 30,
+            "uniqueMovies": 30,
+            "error": null
+          },
+          {
+            "name": "ontology_mood_companion",
+            "rows": 40,
+            "uniqueMovies": 40,
+            "error": null
+          }
+        ],
+        "rdfGenerated": "",
+        "sparqlQuery": "PREFIX movie: <http://www.semanticweb.org/movierecommendation/ontologies/2025/movie-ontology#>\nPREFIX bridge: <http://www.semanticweb.org/movierecommendation/ontologies/2025/bridge-ontology#>\nPREFIX schema1: <http://schema.org/>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\n\nSELECT DISTINCT ?movie ?title ?genreName ?runtime ?rating ?posterUrl\n                ?releaseDate ?compatibilityScore ?moodMatchScore ?socialMatchScore\n                ?energyMatchScore ?timeMatchScore ?kidFriendly\nWHERE {\n  ?movie rdf:type movie:FeatureFilm ;\n         movie:hasTitle ?title .\n  ?movie movie:hasMainGenre/movie:genreName ?genreName .\n  OPTIONAL { ?movie movie:runtime ?runtime }\n  OPTIONAL { ?movie movie:hasRating ?rating }\n  OPTIONAL { ?movie schema1:image ?posterUrl }\n  OPTIONAL { ?movie movie:releaseDate ?releaseDate }\n  OPTIONAL { ?movie bridge:compatibilityScore ?compatibilityScore }\n  OPTIONAL { ?movie bridge:moodMatchScore ?moodMatchScore }\n  OPTIONAL { ?movie bridge:socialMatchScore ?socialMatchScore }\n  OPTIONAL { ?movie bridge:energyMatchScore ?energyMatchScore }\n  OPTIONAL { ?movie bridge:timeMatchScore ?timeMatchScore }\n  OPTIONAL { ?movie bridge:isKidFriendly ?kidFriendly }\n  ?movie bridge:compatibleMood \"nervous\" .\n  ?movie bridge:compatibleCompanion \"alone\" .\n  FILTER(?genreName IN (\"Thriller\"))\n}\nORDER BY DESC(?compatibilityScore) DESC(?rating)\nLIMIT 30",
+        "moviesFound": 40,
+        "poolSize": 40,
+        "mmrLambda": 0.45,
+        "moviesWithScores": [
+          {
+            "title": "Cabin in the Woods, The",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 95,
+            "genreName": "Thriller",
+            "releaseDate": "2012",
+            "averageRating": 4.0227275,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 1.0,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": false,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_93840_Cabin_in_the_Woods_The",
+            "genres": [
+              "Comedy",
+              "Horror",
+              "Sci-Fi",
+              "Thriller"
+            ],
+            "directors": [
+              "Drew Goddard"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "contextScore": 1.0,
+            "contextMatched": [
+              "mood",
+              "companion",
+              "time"
+            ],
+            "contextPresent": [
+              "mood",
+              "companion",
+              "time"
+            ],
+            "score": 0.8524747611111111,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.804546,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.611111,
+              "novelty": 0.5,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          },
+          {
+            "title": "Audition (Ôdishon)",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 115,
+            "genreName": "Thriller",
+            "releaseDate": "2000",
+            "averageRating": 3.75,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 1.0,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": false,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_27317_Audition_%C3%94dishon",
+            "genres": [
+              "Drama",
+              "Horror",
+              "Mystery",
+              "Romance",
+              "Thriller"
+            ],
+            "directors": [
+              "Takashi Miike"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "contextScore": 1.0,
+            "contextMatched": [
+              "mood",
+              "companion",
+              "time"
+            ],
+            "contextPresent": [
+              "mood",
+              "companion",
+              "time"
+            ],
+            "score": 0.8027777777777778,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.75,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.277778,
+              "novelty": 0.5,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          },
+          {
+            "title": "Silence of the Lambs, The",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 118,
+            "genreName": "Thriller",
+            "releaseDate": "1991",
+            "averageRating": 4.16129,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 0.75,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": false,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_593_Silence_of_the_Lambs_The",
+            "genres": [
+              "Crime",
+              "Horror",
+              "Thriller"
+            ],
+            "directors": [
+              "Jonathan Demme"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "contextScore": 1.0,
+            "contextMatched": [
+              "mood",
+              "companion",
+              "time"
+            ],
+            "contextPresent": [
+              "mood",
+              "companion",
+              "time"
+            ],
+            "score": 0.8024551777777778,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.832258,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.027778,
+              "novelty": 0.5,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          },
+          {
+            "title": "Perfect Blue",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 81,
+            "genreName": "Thriller",
+            "releaseDate": "1998",
+            "averageRating": 4.2,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 1.0,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": false,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_2810_Perfect_Blue",
+            "genres": [
+              "Animation",
+              "Horror",
+              "Mystery",
+              "Thriller"
+            ],
+            "directors": [
+              "Satoshi Kon"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "contextScore": 1.0,
+            "contextMatched": [
+              "mood",
+              "companion",
+              "time"
+            ],
+            "contextPresent": [
+              "mood",
+              "companion",
+              "time"
+            ],
+            "score": 0.8242222222222222,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.84,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.222222,
+              "novelty": 0.5,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          },
+          {
+            "title": "Dawn of the Dead",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 101,
+            "genreName": "Thriller",
+            "releaseDate": "2004",
+            "averageRating": 3.90625,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 0.75,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": false,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_7360_Dawn_of_the_Dead",
+            "genres": [
+              "Action",
+              "Drama",
+              "Horror",
+              "Thriller"
+            ],
+            "directors": [
+              "Zack Snyder"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "contextScore": 1.0,
+            "contextMatched": [
+              "mood",
+              "companion",
+              "time"
+            ],
+            "contextPresent": [
+              "mood",
+              "companion",
+              "time"
+            ],
+            "score": 0.8232638888888889,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.78125,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.388889,
+              "novelty": 0.5,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          }
+        ],
+        "explanation": "All five titles match the core request for a suspense‑thriller that works best when watched alone at night, as each one is flagged with the mood “nervous,” companion “alone,” and time “night.” **The Cabin in the Woods** (2012, 95 min) blends comedy, horror, sci‑fi and thriller elements, giving a playful yet tense twist on the classic isolated‑cabin scenario. **Audition (Ôdishon)** (2000, 115 min) adds drama, horror, mystery and romance to its thriller core, creating a slow‑burning dread that intensifies in a solitary night setting. **The Silence of the Lambs** (1991, 118 min) offers crime, horror and thriller genres, delivering a tightly plotted psychological chase that feels especially chilling when viewed alone. **Perfect Blue** (1998, 81 min) mixes animation, horror, mystery and thriller, providing a surreal, mind‑bending experience that heightens nighttime tension. Finally, **Dawn of the Dead** (2004, 101 min) combines action, drama, horror and thriller, delivering fast‑paced survival suspense that keeps the viewer on edge in the dark. Together these films showcase a wide variety of genre blends—comedy, sci‑fi, drama, romance, animation, action and crime—while all staying firmly within the thriller framework you’re looking for.",
+        "narrativeQuality": {
+          "source": "llm",
+          "judgeScore": 0.8,
+          "judgeStatus": "ok",
+          "approved": true,
+          "staticIssues": [],
+          "regenerations": []
+        },
+        "narrativeVerification": {
+          "supported": true,
+          "unsupportedClaims": [],
+          "titlesMentioned": [
+            "Cabin in the Woods, The",
+            "Audition (Ôdishon)",
+            "Silence of the Lambs, The",
+            "Perfect Blue",
+            "Dawn of the Dead"
+          ],
+          "nSentences": 6,
+          "reverified": true
+        },
+        "llm": {
+          "model": "openai/gpt-oss-120b",
+          "seed": 42,
+          "reasoningEffort": "low",
+          "temperatures": {
+            "extraction": 0.1,
+            "narrative": 0.2,
+            "judge": 0.1
+          },
+          "calls": 3,
+          "failedCalls": 0,
+          "callLog": [
+            {
+              "stage": "extraction",
+              "model": "openai/gpt-oss-120b",
+              "temperature": 0.1,
+              "seed": 42,
+              "reasoning_effort": "low",
+              "max_tokens": 1324,
+              "ok": true,
+              "latency_ms": 977,
+              "error": null,
+              "finish_reason": "stop",
+              "prompt_tokens": 1432,
+              "completion_tokens": 203
+            },
+            {
+              "stage": "narrative",
+              "model": "openai/gpt-oss-120b",
+              "temperature": 0.2,
+              "seed": 42,
+              "reasoning_effort": "low",
+              "max_tokens": 1724,
+              "ok": true,
+              "latency_ms": 7488,
+              "error": null,
+              "finish_reason": "stop",
+              "prompt_tokens": 1149,
+              "completion_tokens": 337
+            },
+            {
+              "stage": "judge",
+              "model": "openai/gpt-oss-120b",
+              "temperature": 0.1,
+              "seed": 42,
+              "reasoning_effort": "low",
+              "max_tokens": 1124,
+              "ok": true,
+              "latency_ms": 5601,
+              "error": null,
+              "finish_reason": "stop",
+              "prompt_tokens": 543,
+              "completion_tokens": 74
+            }
+          ]
+        },
+        "executionTimeMs": 14303,
+        "timingsMs": {
+          "extraction": 982,
+          "profile": 16,
+          "sparql": 91,
+          "scoring": 93,
+          "metrics": 0,
+          "narrative": 13099,
+          "verification": 19,
+          "total": 14303
+        },
+        "metrics": {
+          "ild": 0.0,
+          "graphDiversityScore": 0.0,
+          "semanticPrecision": 1.0,
+          "coldStartThreshold": 5,
+          "movieCount": 5,
+          "novelty": 0.5,
+          "ontoRecall": 0.125
+        },
+        "narrativeVerification_initial": {
+          "supported": false,
+          "unsupportedClaims": [
+            {
+              "type": "title_not_in_top5",
+              "claim": "The Core",
+              "sentence": "All five titles match the core request for a suspense‑thriller that works best when watched alone at night, as each one is flagged with the mood “nervous,” companion “alone,” and time “night.” **The Cabin in the Woods** (2012, 95 min) blends comedy, horror, sci‑fi and thriller elements, giving a playful yet tense twist on the classic isolated‑cabin scenario."
+            },
+            {
+              "type": "title_not_in_top5",
+              "claim": "Together (Tillsammans)",
+              "sentence": "Together these films showcase a wide variety of genre blends—comedy, sci‑fi, drama, romance, animation, action and crime—while all staying firmly within the thriller framework you’re looking for."
+            }
+          ],
+          "titlesMentioned": [
+            "Cabin in the Woods, The",
+            "Audition (Ôdishon)",
+            "Silence of the Lambs, The",
+            "Perfect Blue",
+            "Dawn of the Dead"
+          ],
+          "nSentences": 6
+        }
+      }
+    }
+  ]
+}

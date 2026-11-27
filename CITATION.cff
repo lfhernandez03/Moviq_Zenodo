@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite the article (preferred-citation) and this archive."
+type: software
+title: "MOVIQ: recomendación cinematográfica contextual con ontologías, GraphRAG y LLM (código, ontologías y resultados de evaluación)"
+version: "1.0.0"
+authors:
+  - family-names: "Hernández Solís"
+    given-names: "Luis Fernando"
+    orcid: "https://orcid.org/0009-0003-1040-5247"
+    affiliation: "Universidad del Valle, Cali, Colombia"
+  - family-names: "Triana Madrid"
+    given-names: "Joshua David"
+    orcid: "https://orcid.org/0000-0002-3558-4056"
+    affiliation: "Universidad del Valle, Cali, Colombia"
+# repository-code: "[URL del repositorio nuevo]"
+# doi: "[PENDIENTE: DOI de Zenodo]"
+# date-released: "[PENDIENTE]"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - recommender systems
+  - GraphRAG
+  - OWL ontologies
+  - knowledge graph
+  - SPARQL
+  - large language models
+  - explainable recommendation
+  - context-aware recommendation
+preferred-citation:
+  type: article
+  title: "[PENDIENTE: título del artículo]"
+  authors:
+    - family-names: "Hernández Solís"
+      given-names: "Luis Fernando"
+      orcid: "https://orcid.org/0009-0003-1040-5247"
+      affiliation: "Universidad del Valle, Cali, Colombia"
+    - family-names: "Triana Madrid"
+      given-names: "Joshua David"
+      orcid: "https://orcid.org/0000-0002-3558-4056"
+      affiliation: "Universidad del Valle, Cali, Colombia"
+  journal: "Investigación e Innovación en Ingenierías"
+  # doi: "[PENDIENTE]"
+  # year, volume, issue, start, end: [PENDIENTE]

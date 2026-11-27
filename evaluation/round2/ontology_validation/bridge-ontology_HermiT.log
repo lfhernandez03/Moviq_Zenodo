@@ -1,0 +1,2 @@
+$ robot --catalog bridge/catalog-v001.xml reason --reasoner HermiT --input bridge/bridge-ontology.ttl --dump-unsatisfiable ../../../evaluation/round2/ontology_validation/bridge-ontology_unsat.txt --output ../../../evaluation/round2/ontology_validation/bridge-ontology_reasoned.ttl
+exit=0

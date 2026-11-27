@@ -1,0 +1,24 @@
+[too_short:0<50]
+
+CRITICAL — rewrite to fix these issues:
+- Your response was too short — add more of the facts given for each movie (genres, year, runtime, director, synopsis, matched context).
+
+[too_long:400>350]
+
+CRITICAL — rewrite to fix these issues:
+- Your response was too long — cut generic filler and keep only the most vivid, concrete details.
+
+[title_not_mentioned]
+
+CRITICAL — rewrite to fix these issues:
+- You MUST mention the movie title explicitly at least once in your response.
+
+[forbidden:a unique experience]
+
+CRITICAL — rewrite to fix these issues:
+- Do NOT use the phrase 'a unique experience' or similar generic statements.
+
+[low_quality]
+
+CRITICAL — rewrite to fix these issues:
+- Be more specific about why each movie fits the request, using only the facts given for it (genres, year, runtime, director, synopsis, matched context). Do not invent scenes or plot details.

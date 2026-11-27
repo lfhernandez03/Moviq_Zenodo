@@ -1,0 +1,20 @@
+{
+  "default_graph_triples": "700562",
+  "feature_films": "4973",
+  "short_films": "27",
+  "feature_films_with_runtime_lt_40": "0",
+  "short_films_with_runtime_ge_40": "0",
+  "kid_friendly_with_certification": "478",
+  "movies_with_bridge": "5000",
+  "movies_with_more_than_one_title": "0",
+  "hasTitle_total": "5000",
+  "rating_min": "0.75",
+  "rating_max": "5.0",
+  "releaseDate_not_dateTime": "0",
+  "releaseDate_total": "4974",
+  "kid_friendly_true": "489",
+  "bridge_predicate_triples": "101385",
+  "named_graphs": "39",
+  "expected_union_triples": 700562,
+  "failures": []
+}

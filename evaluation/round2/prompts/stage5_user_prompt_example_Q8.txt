@@ -1,0 +1,26 @@
+This is the user's first interaction with the system, so these recommendations are based only on their query. Explain in 5-7 sentences why these movies fit the request, and point out the variety of genres among them.
+
+User query: A suspense thriller to watch alone late at night
+Extracted context: mood=nervous; companion=alone; time_of_day=night; genres=Thriller
+
+FACT SHEETS (the only information you may use):
+1. **The Cabin in the Woods**
+   - Year: 2012 | Runtime: 95 min | Genres: Comedy, Horror, Sci-Fi, Thriller | Director: Drew Goddard | Kid-friendly: no
+   - Matched context: mood=nervous, companion=alone, time=night (3 of 3 requested dimensions)
+   - Synopsis: [omitted: TMDb synopsis, not redistributed]
+2. **The Orphanage (Orfanato, El)**
+   - Year: 2007 | Runtime: 102 min | Genres: Drama, Horror, Mystery, Thriller | Director: J. A. Bayona | Kid-friendly: no
+   - Matched context: mood=nervous, companion=alone, time=night (3 of 3 requested dimensions)
+   - Synopsis: [omitted: TMDb synopsis, not redistributed]
+3. **The Silence of the Lambs**
+   - Year: 1991 | Runtime: 118 min | Genres: Crime, Horror, Thriller | Director: Jonathan Demme | Kid-friendly: no
+   - Matched context: mood=nervous, companion=alone, time=night (3 of 3 requested dimensions)
+   - Synopsis: [omitted: TMDb synopsis, not redistributed]
+4. **Sweeney Todd: The Demon Barber of Fleet Street**
+   - Year: 2007 | Runtime: 117 min | Genres: Drama, Horror, Musical, Thriller | Director: Tim Burton | Kid-friendly: no
+   - Matched context: mood=nervous, companion=alone, time=night (3 of 3 requested dimensions)
+   - Synopsis: [omitted: TMDb synopsis, not redistributed]
+5. **Phantom of the Paradise**
+   - Year: 1974 | Runtime: 92 min | Genres: Comedy, Fantasy, Horror, Musical, Thriller | Director: Brian De Palma | Kid-friendly: no
+   - Matched context: mood=nervous, companion=alone, time=night (3 of 3 requested dimensions)
+   - Synopsis: [omitted: TMDb synopsis, not redistributed]

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <uri id="movie-ontology" name="http://www.semanticweb.org/movierecommendation/ontologies/2025/movie-ontology" uri="../base/movie-ontology.ttl"/>
+    <uri id="context-ontology" name="http://www.semanticweb.org/movierecommendation/ontologies/2025/context-ontology" uri="../base/context-ontology.ttl"/>
+    <uri id="bridge-ontology" name="http://www.semanticweb.org/movierecommendation/ontologies/2025/bridge-ontology" uri="bridge-ontology.ttl"/>
+</catalog>

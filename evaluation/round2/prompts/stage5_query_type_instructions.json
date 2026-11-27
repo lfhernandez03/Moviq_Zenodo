@@ -1,0 +1,7 @@
+{
+  "general": "Explain in 5-7 sentences why these movies match what the user is looking for, relating the facts of each movie to the request.",
+  "activity": "Write a 2-3 sentence pitch (max 90 words) for the first movie, using only its fact sheet. End with what kind of viewer or mood it suits. No score data.",
+  "cold_start": "This is the user's first interaction with the system, so these recommendations are based only on their query. Explain in 5-7 sentences why these movies fit the request, and point out the variety of genres among them.",
+  "mood_driven": "The user's mood was the main signal for this selection. Explain in 5-7 sentences how each movie connects with that mood, using its genres, synopsis and matched context.",
+  "social": "The viewing company was the main signal for this selection. Explain in 5-7 sentences why these movies suit that company. If children will watch, say which movies are marked kid-friendly in their fact sheet."
+}

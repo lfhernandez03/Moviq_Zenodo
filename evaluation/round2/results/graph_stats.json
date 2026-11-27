@@ -1,0 +1,56 @@
+{
+  "fuseki": {
+    "Tripletas del grafo por defecto": "700562",
+    "Grafos nombrados (historial de usuarios)": "39",
+    "Tripletas en grafos nombrados": "460",
+    "Películas en el catálogo (FeatureFilm + ShortFilm)": "5000",
+    "Largometrajes (movie:FeatureFilm)": "4973",
+    "Cortometrajes (movie:ShortFilm)": "27",
+    "Películas con datos del puente": "5000",
+    "Individuos tipados movie:Movie por el puente": "5000",
+    "Mapeos bridge:compatibleMood": "26508",
+    "Mapeos bridge:compatibleCompanion": "16050",
+    "Mapeos bridge:compatibleEnergyLevel": "10712",
+    "Mapeos bridge:compatibleTimeOfDay": "18115",
+    "Películas con bridge:isKidFriendly true": "489",
+    "Tripletas con predicado del puente (bridge:)": "101385",
+    "Películas con más de un movie:hasTitle": "0",
+    "Películas con sinopsis (movie:hasPlotSummary)": "4909",
+    "Directores distintos (movie:hasDirector)": "1950",
+    "Géneros distintos (movie:hasMainGenre)": "20",
+    "Asignaciones película–género": "12231"
+  },
+  "files": [
+    [
+      "Ontología de películas (TBox)",
+      "movie-graph-rag-ontologies/data/ontologies/base/movie-ontology.ttl",
+      1580
+    ],
+    [
+      "Ontología de contexto (TBox)",
+      "movie-graph-rag-ontologies/data/ontologies/base/context-ontology.ttl",
+      399
+    ],
+    [
+      "Ontología puente (TBox)",
+      "movie-graph-rag-ontologies/data/ontologies/bridge/bridge-ontology.ttl",
+      244
+    ],
+    [
+      "Datos de películas (ABox)",
+      "movie-graph-rag-ontologies/data/ontologies/instances/movies_data.ttl",
+      561953
+    ],
+    [
+      "Datos del puente (ABox)",
+      "movie-graph-rag-ontologies/data/ontologies/instances/bridge_data.ttl",
+      106385
+    ],
+    [
+      "Métricas de red de julio de 2026 (ABox)",
+      "movie-graph-rag-ontologies/data/ontologies/instances/network_metrics.nt",
+      30001
+    ]
+  ],
+  "union": 700562
+}

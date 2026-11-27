@@ -1,0 +1,156 @@
+{
+  "label": "after",
+  "git_commit": "d5c8863e62d2acab1dd20b505bdf82b029559e47",
+  "cases": {
+    "Q5": {
+      "query": "An animated movie to watch with young children",
+      "context": {
+        "companion": "family",
+        "has_children": true,
+        "children_age_hint": "young",
+        "genres": [
+          "Animation",
+          "Family"
+        ]
+      },
+      "strategy": "ontology_companion_only+genre_filter",
+      "pool": 27,
+      "top5": [
+        {
+          "title": "WALL·E",
+          "year": "2008",
+          "runtime": 97,
+          "genres": [
+            "Adventure",
+            "Animation",
+            "Children",
+            "Romance",
+            "Sci-Fi"
+          ],
+          "kidFriendly": true
+        },
+        {
+          "title": "Paddington",
+          "year": "2014",
+          "runtime": 95,
+          "genres": [
+            "Children",
+            "Comedy"
+          ],
+          "kidFriendly": true
+        },
+        {
+          "title": "It's a Wonderful Life",
+          "year": "1946",
+          "runtime": 129,
+          "genres": [
+            "Children",
+            "Drama",
+            "Fantasy",
+            "Romance"
+          ],
+          "kidFriendly": true
+        },
+        {
+          "title": "Spirited Away (Sen to Chihiro no kamikakushi)",
+          "year": "2001",
+          "runtime": 122,
+          "genres": [
+            "Adventure",
+            "Animation",
+            "Fantasy"
+          ],
+          "kidFriendly": true
+        },
+        {
+          "title": "Fantastic Mr. Fox",
+          "year": "2009",
+          "runtime": 87,
+          "genres": [
+            "Adventure",
+            "Animation",
+            "Children",
+            "Comedy",
+            "Crime"
+          ],
+          "kidFriendly": true
+        }
+      ]
+    },
+    "Q10": {
+      "query": "An adventure movie for the whole family this weekend",
+      "context": {
+        "companion": "family",
+        "has_children": true,
+        "genres": [
+          "Adventure"
+        ]
+      },
+      "strategy": "ontology_companion_only",
+      "pool": 40,
+      "top5": [
+        {
+          "title": "WALL·E",
+          "year": "2008",
+          "runtime": 97,
+          "genres": [
+            "Adventure",
+            "Animation",
+            "Children",
+            "Romance",
+            "Sci-Fi"
+          ],
+          "kidFriendly": true
+        },
+        {
+          "title": "Wizard of Oz, The",
+          "year": "1939",
+          "runtime": 103,
+          "genres": [
+            "Adventure",
+            "Children",
+            "Fantasy",
+            "Musical"
+          ],
+          "kidFriendly": true
+        },
+        {
+          "title": "Adventures of Milo and Otis, The (Koneko monogatari)",
+          "year": "1986",
+          "runtime": 81,
+          "genres": [
+            "Adventure",
+            "Children",
+            "Comedy",
+            "Drama"
+          ],
+          "kidFriendly": true
+        },
+        {
+          "title": "Spirited Away (Sen to Chihiro no kamikakushi)",
+          "year": "2001",
+          "runtime": 122,
+          "genres": [
+            "Adventure",
+            "Animation",
+            "Fantasy"
+          ],
+          "kidFriendly": true
+        },
+        {
+          "title": "Fantastic Mr. Fox",
+          "year": "2009",
+          "runtime": 87,
+          "genres": [
+            "Adventure",
+            "Animation",
+            "Children",
+            "Comedy",
+            "Crime"
+          ],
+          "kidFriendly": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "commit": "7547596",
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "low",
+  "seed": 42,
+  "reasoning_token_budget": 1024,
+  "stages": {
+    "stage1_extraction": {
+      "temperature": 0.1,
+      "max_completion_tokens": 1324,
+      "response_format": "json_object",
+      "timeout_s": 30,
+      "user_message": "the raw query, no template"
+    },
+    "stage5_narrative": {
+      "temperature": 0.2,
+      "max_completion_tokens": 1724,
+      "timeout_s": 90,
+      "user_message": "QUERY_TYPE_INSTRUCTIONS[query_type] + query + context + fact sheets (see stage5_user_prompt_example_Q8.txt); evaluation runs use query_type=cold_start"
+    },
+    "judge": {
+      "temperature": 0.1,
+      "max_completion_tokens": 1124,
+      "response_format": "json_object",
+      "timeout_s": 30,
+      "threshold": 0.6
+    },
+    "baseline_llm_only": {
+      "temperature": 0.2,
+      "max_completion_tokens": 1324,
+      "response_format": "json_object"
+    }
+  },
+  "retries": {
+    "max_retries": 3,
+    "sdk_retries": 0
+  }
+}

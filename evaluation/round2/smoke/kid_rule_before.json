@@ -1,0 +1,152 @@
+{
+  "label": "before",
+  "git_commit": "d5c8863e62d2acab1dd20b505bdf82b029559e47",
+  "cases": {
+    "Q5": {
+      "query": "An animated movie to watch with young children",
+      "context": {
+        "companion": "family",
+        "has_children": true,
+        "children_age_hint": "young",
+        "genres": [
+          "Animation",
+          "Family"
+        ]
+      },
+      "strategy": "ontology_companion_only+genre_filter",
+      "pool": 27,
+      "top5": [
+        {
+          "title": "Paperman",
+          "year": "2012",
+          "runtime": 7,
+          "genres": [
+            "Animation",
+            "Comedy",
+            "Romance"
+          ],
+          "kidFriendly": true
+        },
+        {
+          "title": "Anne of Green Gables",
+          "year": "1985",
+          "runtime": 199,
+          "genres": [
+            "Children",
+            "Drama"
+          ],
+          "kidFriendly": true
+        },
+        {
+          "title": "BURN-E",
+          "year": "2008",
+          "runtime": 10,
+          "genres": [
+            "Adventure",
+            "Animation",
+            "Children",
+            "Sci-Fi"
+          ],
+          "kidFriendly": true
+        },
+        {
+          "title": "Grave of the Fireflies (Hotaru no haka)",
+          "year": "1988",
+          "runtime": 95,
+          "genres": [
+            "Animation",
+            "Drama",
+            "War"
+          ],
+          "kidFriendly": true
+        },
+        {
+          "title": "Neon Genesis Evangelion: The End of Evangelion (Shin seiki Evangelion Gekijô-ban: Air/Magokoro wo, kimi ni)",
+          "year": "1997",
+          "runtime": 90,
+          "genres": [
+            "Action",
+            "Animation",
+            "Drama",
+            "Fantasy",
+            "Sci-Fi"
+          ],
+          "kidFriendly": true
+        }
+      ]
+    },
+    "Q10": {
+      "query": "An adventure movie for the whole family this weekend",
+      "context": {
+        "companion": "family",
+        "has_children": true,
+        "genres": [
+          "Adventure"
+        ]
+      },
+      "strategy": "ontology_companion_only",
+      "pool": 40,
+      "top5": [
+        {
+          "title": "BURN-E",
+          "year": "2008",
+          "runtime": 10,
+          "genres": [
+            "Adventure",
+            "Animation",
+            "Children",
+            "Sci-Fi"
+          ],
+          "kidFriendly": true
+        },
+        {
+          "title": "Howl's Moving Castle (Hauru no ugoku shiro)",
+          "year": "2004",
+          "runtime": 120,
+          "genres": [
+            "Adventure",
+            "Animation",
+            "Fantasy",
+            "Romance"
+          ],
+          "kidFriendly": true
+        },
+        {
+          "title": "Wizard of Oz, The",
+          "year": "1939",
+          "runtime": 103,
+          "genres": [
+            "Adventure",
+            "Children",
+            "Fantasy",
+            "Musical"
+          ],
+          "kidFriendly": true
+        },
+        {
+          "title": "Adventures of Milo and Otis, The (Koneko monogatari)",
+          "year": "1986",
+          "runtime": 81,
+          "genres": [
+            "Adventure",
+            "Children",
+            "Comedy",
+            "Drama"
+          ],
+          "kidFriendly": true
+        },
+        {
+          "title": "Wallace & Gromit: The Best of Aardman Animation",
+          "year": "1996",
+          "runtime": 75,
+          "genres": [
+            "Adventure",
+            "Animation",
+            "Comedy"
+          ],
+          "kidFriendly": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,668 @@
+@prefix : <http://www.semanticweb.org/movierecommendation/ontologies/2025/context-ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://www.semanticweb.org/movierecommendation/ontologies/2025/context-ontology> rdf:type owl:Ontology ;
+    rdfs:label "Interaction-Driven Context Ontology for GraphRAG"@en ,
+               "Ontología de Contexto Centrada en Interacción para GraphRAG"@es ;
+    rdfs:comment "Simplified ontology for GraphRAG that extracts context from natural language. Data is NOT requested through forms; it is automatically inferred from the user dialogue using an LLM."@en ;
+    owl:versionInfo "1.0" .
+
+#################################################################
+#    TABLE OF CONTENTS
+#################################################################
+# 1. Classes (5 essential classes only)
+#    1.1 User
+#    1.2 ContextSnapshot
+#    1.3 SocialContext
+#    1.4 EmotionalContext
+#    1.5 RequirementContext
+#
+# 2. Object Properties (Bidirectional navigation)
+#    2.1 User ↔ ContextSnapshot
+#    2.2 ContextSnapshot ↔ SocialContext
+#    2.3 ContextSnapshot ↔ EmotionalContext
+#    2.4 ContextSnapshot ↔ RequirementContext
+#
+# 3. Data Properties (Data extracted from chat)
+#    3.1 User
+#    3.2 ContextSnapshot (includes neutral temporal enrichment)
+#    3.3 SocialContext (includes quantitative dimension)
+#    3.4 EmotionalContext (includes desired energy level)
+#    3.5 RequirementContext (includes negative preferences)
+#
+# 4. Axioms and Constraints
+#################################################################
+
+#################################################################
+#    Classes - Simplified Hierarchy (Interaction-Driven)
+#################################################################
+
+###  User
+:User rdf:type owl:Class ;
+    rdfs:label "User"@en ,
+               "Usuario"@es ;
+    rdfs:comment "Represents the system user. Basic information that persists across sessions. Data is automatically extracted from the profile or history, NOT through forms."@en .
+
+###  ContextSnapshot
+:ContextSnapshot rdf:type owl:Class ;
+    rdfs:label "Context Snapshot"@en ,
+               "Snapshot de Contexto"@es ;
+    rdfs:comment "Central node that captures the current moment of interaction. Represents the user's 'now': who they are with, how they feel, what they need. The LLM infers this data from the natural language of the conversation, NOT through explicit questions."@en .
+
+###  SocialContext
+:SocialContext rdf:type owl:Class ;
+    rdfs:label "Social Context"@en ,
+               "Contexto Social"@es ;
+    rdfs:comment "Information about who is watching with the user. CRITICAL for age and genre filters. The LLM detects phrases like 'with my family', 'with the kids', 'alone', etc. and extracts it automatically."@en .
+
+###  EmotionalContext
+:EmotionalContext rdf:type owl:Class ;
+    rdfs:label "Emotional Context"@en ,
+               "Contexto Emocional"@es ;
+    rdfs:comment "Current emotional state or mood of the user. The LLM identifies the emotional tone of messages like 'I'm stressed', 'I need something light', 'I want to laugh'. NOT asked directly."@en .
+
+###  RequirementContext
+:RequirementContext rdf:type owl:Class ;
+    rdfs:label "Requirement Context"@en ,
+               "Contexto de Requisitos"@es ;
+    rdfs:comment "Logistical or practical constraints for the current session. The LLM extracts information like 'I have an hour', 'something short', 'nothing scary' from natural language."@en .
+
+#################################################################
+#    Object Properties - Bidirectional Navigation
+#################################################################
+
+#================================================================
+# User ↔ ContextSnapshot
+#================================================================
+
+:hasCurrentContext rdf:type owl:ObjectProperty ,
+                            owl:FunctionalProperty ;
+    rdfs:domain :User ;
+    rdfs:range :ContextSnapshot ;
+    owl:inverseOf :isContextOfUser ;
+    rdfs:label "has current context"@en ,
+               "tiene contexto actual"@es ;
+    rdfs:comment "Links the user with their current context. Functional because a user has only ONE active context at a time."@en .
+
+:isContextOfUser rdf:type owl:ObjectProperty ;
+    rdfs:domain :ContextSnapshot ;
+    rdfs:range :User ;
+    rdfs:label "is context of user"@en ,
+               "es contexto de usuario"@es ;
+    rdfs:comment "Inverse of hasCurrentContext. Allows navigating from the context back to the user."@en .
+
+#================================================================
+# ContextSnapshot ↔ SocialContext
+#================================================================
+
+:withCompanion rdf:type owl:ObjectProperty ;
+    rdfs:domain :ContextSnapshot ;
+    rdfs:range :SocialContext ;
+    owl:inverseOf :isCompanionIn ;
+    rdfs:label "with companion"@en ,
+               "con compañía"@es ;
+    rdfs:comment "Connects the snapshot with social information (who the user is watching with)."@en .
+
+:isCompanionIn rdf:type owl:ObjectProperty ;
+    rdfs:domain :SocialContext ;
+    rdfs:range :ContextSnapshot ;
+    rdfs:label "is companion in"@en ,
+               "es compañía en"@es ;
+    rdfs:comment "Inverse of withCompanion. Allows querying which contexts use this social configuration."@en .
+
+#================================================================
+# ContextSnapshot ↔ EmotionalContext
+#================================================================
+
+:feelsMood rdf:type owl:ObjectProperty ;
+    rdfs:domain :ContextSnapshot ;
+    rdfs:range :EmotionalContext ;
+    owl:inverseOf :isMoodOfSnapshot ;
+    rdfs:label "feels mood"@en ,
+               "siente estado de ánimo"@es ;
+    rdfs:comment "Connects the snapshot with the user's current emotional state."@en .
+
+:isMoodOfSnapshot rdf:type owl:ObjectProperty ;
+    rdfs:domain :EmotionalContext ;
+    rdfs:range :ContextSnapshot ;
+    rdfs:label "is mood of snapshot"@en ,
+               "es estado de ánimo de snapshot"@es ;
+    rdfs:comment "Inverse of feelsMood."@en .
+
+#================================================================
+# ContextSnapshot ↔ RequirementContext
+#================================================================
+
+:hasRequirement rdf:type owl:ObjectProperty ;
+    rdfs:domain :ContextSnapshot ;
+    rdfs:range :RequirementContext ;
+    owl:inverseOf :isRequirementOf ;
+    rdfs:label "has requirement"@en ,
+               "tiene requisito"@es ;
+    rdfs:comment "Connects the snapshot with practical constraints (time, content)."@en .
+
+:isRequirementOf rdf:type owl:ObjectProperty ;
+    rdfs:domain :RequirementContext ;
+    rdfs:range :ContextSnapshot ;
+    rdfs:label "is requirement of"@en ,
+               "es requisito de"@es ;
+    rdfs:comment "Inverse of hasRequirement."@en .
+
+#################################################################
+#    Data Properties - Data Extracted from Chat
+#################################################################
+
+#================================================================
+# User
+#================================================================
+
+:userID rdf:type owl:DatatypeProperty ,
+                 owl:FunctionalProperty ;
+    rdfs:domain :User ;
+    rdfs:range xsd:string ;
+    rdfs:label "user ID"@en ,
+               "ID de usuario"@es ;
+    rdfs:comment "Unique identifier for the user in the system."@en .
+
+:userName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :User ;
+    rdfs:range xsd:string ;
+    rdfs:label "user name"@en ,
+               "nombre de usuario"@es ;
+    rdfs:comment "User name (optional). Can be extracted from the profile or conversation."@en .
+
+#================================================================
+# ContextSnapshot
+#================================================================
+
+:snapshotID rdf:type owl:DatatypeProperty ,
+                     owl:FunctionalProperty ;
+    rdfs:domain :ContextSnapshot ;
+    rdfs:range xsd:string ;
+    rdfs:label "snapshot ID"@en ,
+               "ID de snapshot"@es ;
+    rdfs:comment "Unique identifier for the context snapshot."@en .
+
+:requestTimestamp rdf:type owl:DatatypeProperty ,
+                           owl:FunctionalProperty ;
+    rdfs:domain :ContextSnapshot ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "request timestamp"@en ,
+               "marca de tiempo de solicitud"@es ;
+    rdfs:comment "Exact moment this context was captured. Automatically generated by the system."@en .
+
+:userIntent rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ContextSnapshot ;
+    rdfs:range xsd:string ;
+    rdfs:label "user intent"@en ,
+               "intención del usuario"@es ;
+    rdfs:comment "Free text capturing the intent expressed by the user. Example: 'looking for a comedy to relax', 'something family-friendly for the weekend'. Extracted from natural language."@en .
+
+:dayOfWeek rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ContextSnapshot ;
+    rdfs:range xsd:string ;
+    rdfs:label "day of week"@en ,
+               "día de la semana"@es ;
+    rdfs:comment "Day of the week when the request is made (Monday, Tuesday, etc.). Neutral temporal information that allows the LLM to make contextual inferences without inducing bias. For example, detecting 'it's Tuesday night' without forcing categories like 'weekday'."@en .
+
+:hourOfDay rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ContextSnapshot ;
+    rdfs:range xsd:integer ;
+    rdfs:label "hour of day"@en ,
+               "hora del día"@es ;
+    rdfs:comment "Hour of the day in 24h format (valid range: 0-23, where 0=midnight, 23=11 PM). IMPORTANT: The LLM must always return values in this standard range to ensure consistency. Captures temporal information without bias. Example: '3 AM on Tuesday' is encoded as hourOfDay=3. The system can use this for context without forcing predefined categories like 'early morning'."@en .
+
+#================================================================
+# SocialContext
+#================================================================
+
+:companionType rdf:type owl:DatatypeProperty ;
+    rdfs:domain :SocialContext ;
+    rdfs:range xsd:string ;
+    rdfs:label "companion type"@en ,
+               "tipo de compañía"@es ;
+    rdfs:comment "Description of who the user is watching with. Typical values: 'alone', 'family', 'kids', 'partner', 'friends'. The LLM extracts this from phrases like 'I'm going to watch with my family'."@en .
+
+:hasChildren rdf:type owl:DatatypeProperty ;
+    rdfs:domain :SocialContext ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "has children"@en ,
+               "tiene niños"@es ;
+    rdfs:comment "Indicates whether children are present (critical for content rating filters). Inferred from phrases like 'with the kids', 'my children'."@en .
+
+:groupSize rdf:type owl:DatatypeProperty ;
+    rdfs:domain :SocialContext ;
+    rdfs:range xsd:integer ;
+    rdfs:label "group size"@en ,
+               "tamaño de grupo"@es ;
+    rdfs:comment "Number of people watching. CRITICAL for quantitative social context: watching with a partner (2) vs. large group (5+) changes selection dynamics. Large groups need 'crowd-pleasers' with broader consensus. Can be inferred from 'there are 5 of us', 'we're 3 friends', etc."@en .
+
+#================================================================
+# EmotionalContext
+#================================================================
+
+:moodDescription rdf:type owl:DatatypeProperty ;
+    rdfs:domain :EmotionalContext ;
+    rdfs:range xsd:string ;
+    rdfs:label "mood description"@en ,
+               "descripción de estado de ánimo"@es ;
+    rdfs:comment "Textual description of the emotional state. Examples: 'relaxed', 'stressed', 'happy', 'needs distraction'. Extracted from the user's tone and words."@en .
+
+:emotionalNeed rdf:type owl:DatatypeProperty ;
+    rdfs:domain :EmotionalContext ;
+    rdfs:range xsd:string ;
+    rdfs:label "emotional need"@en ,
+               "necesidad emocional"@es ;
+    rdfs:comment "What the user is seeking emotionally. Examples: 'escape stress', 'laugh', 'reflect', 'get excited'. Inferred from phrases like 'I want something that makes me laugh'."@en .
+
+:moodIntensity rdf:type owl:DatatypeProperty ;
+    rdfs:domain :EmotionalContext ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "mood intensity"@en ,
+               "intensidad de estado"@es ;
+    rdfs:comment "Intensity of the emotional state (0.0-1.0). Optional. The LLM can estimate this from the user's emphasis."@en .
+
+:desiredEnergyLevel rdf:type owl:DatatypeProperty ;
+    rdfs:domain :EmotionalContext ;
+    rdfs:range xsd:string ;
+    rdfs:label "desired energy level"@en ,
+               "nivel de energía deseado"@es ;
+    rdfs:comment "Desired energy or intensity level for the movie, separate from the current emotional state. Typical values: 'high', 'medium', 'low', 'relaxing', 'intense'. Allows expressing: 'I'm sad but want something energetic to cheer me up' vs 'I'm sad and want something calm'. Separates how I feel (mood) from the dynamic I want (energy)."@en .
+
+#================================================================
+# RequirementContext
+#================================================================
+
+:availableTime rdf:type owl:DatatypeProperty ;
+    rdfs:domain :RequirementContext ;
+    rdfs:range xsd:integer ;
+    rdfs:label "available time"@en ,
+               "tiempo disponible"@es ;
+    rdfs:comment "Available time in minutes. Extracted from phrases like 'I have an hour', 'something short', 'I have the whole afternoon'. The LLM converts text to a number."@en .
+
+:contentRestrictions rdf:type owl:DatatypeProperty ;
+    rdfs:domain :RequirementContext ;
+    rdfs:range xsd:string ;
+    rdfs:label "content restrictions"@en ,
+               "restricciones de contenido"@es ;
+    rdfs:comment "Expressed restrictions on content. Examples: 'no horror', 'no violence', 'suitable for kids'. Free text extracted from the conversation."@en .
+
+:preferredLanguage rdf:type owl:DatatypeProperty ;
+    rdfs:domain :RequirementContext ;
+    rdfs:range xsd:language ;
+    rdfs:label "preferred language"@en ,
+               "idioma preferido"@es ;
+    rdfs:comment "Preferred language for the session (ISO code). Can be inferred from 'in English', 'movies in Spanish', etc."@en .
+
+:excludedGenre rdf:type owl:DatatypeProperty ;
+    rdfs:domain :RequirementContext ;
+    rdfs:range xsd:string ;
+    rdfs:label "excluded genre"@en ,
+               "género excluido"@es ;
+    rdfs:comment "Genres the user explicitly does NOT want to see. Values like 'horror', 'romance', 'science fiction', 'documentary'. Negative preferences are critical: what we DON'T want is as important as what we want. Multiple genres can be specified separated by commas. Extracted from phrases like 'no horror', 'no romantic movies', 'I don't want action'. CONSISTENCY: This property is used specifically for genres; for other exclusions use negativeConstraint."@en .
+
+:negativeConstraint rdf:type owl:DatatypeProperty ;
+    rdfs:domain :RequirementContext ;
+    rdfs:range xsd:string ;
+    rdfs:label "negative constraint"@en ,
+               "restricción negativa"@es ;
+    rdfs:comment "General negative constraints beyond genre. Examples: 'no Marvel', 'no sequels', 'nothing old', 'no subtitles', 'no Tarantino', 'no animation'. Allows specifying structured exclusions that GraphRAG must respect when filtering graph nodes. Free text extracted from explicit user negations. DIFFERENCE from excludedGenre: use this for actors, directors, franchises, formats, eras, etc., NOT for genres."@en .
+
+#################################################################
+#    Axioms and Constraints
+#################################################################
+
+#================================================================
+# CARDINALITY CONSTRAINTS
+#================================================================
+
+# A User MUST have exactly one userID
+:User rdfs:subClassOf [ rdf:type owl:Restriction ;
+                        owl:onProperty :userID ;
+                        owl:cardinality "1"^^xsd:nonNegativeInteger
+                      ] .
+
+# A ContextSnapshot MUST have exactly one snapshotID
+:ContextSnapshot rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                   owl:onProperty :snapshotID ;
+                                   owl:cardinality "1"^^xsd:nonNegativeInteger
+                                 ] .
+
+# A ContextSnapshot MUST have exactly one requestTimestamp
+:ContextSnapshot rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                   owl:onProperty :requestTimestamp ;
+                                   owl:cardinality "1"^^xsd:nonNegativeInteger
+                                 ] .
+
+# A ContextSnapshot can have at most one hourOfDay
+:ContextSnapshot rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                   owl:onProperty :hourOfDay ;
+                                   owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                                 ] .
+
+# A User can have only ONE active current context
+:User rdfs:subClassOf [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasCurrentContext ;
+                        owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                      ] .
+
+#================================================================
+# VALUE RANGE CONSTRAINTS
+#================================================================
+
+# availableTime must be positive (minutes)
+:RequirementContext rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                      owl:onProperty :availableTime ;
+                                      owl:allValuesFrom [ rdf:type rdfs:Datatype ;
+                                                        owl:onDatatype xsd:integer ;
+                                                        owl:withRestrictions ( [ xsd:minInclusive "1"^^xsd:integer ]
+                                                                              [ xsd:maxInclusive "1000"^^xsd:integer ]
+                                                                            )
+                                                      ]
+                                    ] .
+
+# moodIntensity must be between 0.0 and 1.0
+:EmotionalContext rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                    owl:onProperty :moodIntensity ;
+                                    owl:allValuesFrom [ rdf:type rdfs:Datatype ;
+                                                      owl:onDatatype xsd:decimal ;
+                                                      owl:withRestrictions ( [ xsd:minInclusive "0.0"^^xsd:decimal ]
+                                                                            [ xsd:maxInclusive "1.0"^^xsd:decimal ]
+                                                                          )
+                                                    ]
+                                  ] .
+
+# groupSize must be positive
+:SocialContext rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                 owl:onProperty :groupSize ;
+                                 owl:allValuesFrom [ rdf:type rdfs:Datatype ;
+                                                   owl:onDatatype xsd:integer ;
+                                                   owl:withRestrictions ( [ xsd:minInclusive "1"^^xsd:integer ]
+                                                                         [ xsd:maxInclusive "50"^^xsd:integer ]
+                                                                       )
+                                                 ]
+                               ] .
+
+# hourOfDay must be between 0 and 23 (standard 24h format)
+# TECHNICAL CONSTRAINT: Valid values [0-23] where 0=00:00 (midnight), 23=23:00 (11 PM)
+# This constraint ensures the LLM always returns data in a consistent format
+:ContextSnapshot rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                   owl:onProperty :hourOfDay ;
+                                   owl:allValuesFrom [ rdf:type rdfs:Datatype ;
+                                                     owl:onDatatype xsd:integer ;
+                                                     owl:withRestrictions ( [ xsd:minInclusive "0"^^xsd:integer ]
+                                                                           [ xsd:maxInclusive "23"^^xsd:integer ]
+                                                                         )
+                                                   ]
+                                 ] .
+
+#================================================================
+# FUNCTIONAL PROPERTIES (UNIQUE VALUES)
+#================================================================
+
+# A user has exactly one ID
+:userID rdf:type owl:FunctionalProperty .
+
+# A snapshot has exactly one ID
+:snapshotID rdf:type owl:FunctionalProperty .
+
+# A snapshot has exactly one timestamp
+:requestTimestamp rdf:type owl:FunctionalProperty .
+
+# A user has at most one current context
+:hasCurrentContext rdf:type owl:FunctionalProperty .
+
+# A snapshot has at most one hour of day
+:hourOfDay rdf:type owl:FunctionalProperty .
+
+# Companion type is functional (single value per SocialContext)
+:companionType rdf:type owl:FunctionalProperty .
+
+# Presence of children is functional
+:hasChildren rdf:type owl:FunctionalProperty .
+
+# Mood description is functional (single dominant state)
+:moodDescription rdf:type owl:FunctionalProperty .
+
+# Desired energy level is functional
+:desiredEnergyLevel rdf:type owl:FunctionalProperty .
+
+# Available time is functional
+:availableTime rdf:type owl:FunctionalProperty .
+
+# Preferred language is functional
+:preferredLanguage rdf:type owl:FunctionalProperty .
+
+# Day of week is functional
+:dayOfWeek rdf:type owl:FunctionalProperty .
+
+#================================================================
+# DISJOINT CLASSES (MUTUALLY EXCLUSIVE)
+#================================================================
+
+# The 5 main classes of the ontology are mutually disjoint
+[] rdf:type owl:AllDisjointClasses ;
+   owl:members ( :User :ContextSnapshot :SocialContext
+                 :EmotionalContext :RequirementContext ) .
+
+#================================================================
+# CARDINALITY CONSTRAINTS FOR OBJECT PROPERTIES
+#================================================================
+
+# A ContextSnapshot has at most one SocialContext
+:ContextSnapshot rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                   owl:onProperty :withCompanion ;
+                                   owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                                 ] .
+
+# A ContextSnapshot has at most one EmotionalContext
+:ContextSnapshot rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                   owl:onProperty :feelsMood ;
+                                   owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                                 ] .
+
+# A ContextSnapshot has at most one RequirementContext
+:ContextSnapshot rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                   owl:onProperty :hasRequirement ;
+                                   owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                                 ] .
+
+# A SocialContext MUST have exactly one companionType
+:SocialContext rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                 owl:onProperty :companionType ;
+                                 owl:cardinality "1"^^xsd:nonNegativeInteger
+                               ] .
+
+# A SocialContext has at most one hasChildren value
+:SocialContext rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                 owl:onProperty :hasChildren ;
+                                 owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                               ] .
+
+# An EmotionalContext MUST have exactly one mood description
+:EmotionalContext rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                    owl:onProperty :moodDescription ;
+                                    owl:cardinality "1"^^xsd:nonNegativeInteger
+                                  ] .
+
+# An EmotionalContext has at most one desired energy level
+:EmotionalContext rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                    owl:onProperty :desiredEnergyLevel ;
+                                    owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                                  ] .
+
+# An EmotionalContext has at most one mood intensity
+:EmotionalContext rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                    owl:onProperty :moodIntensity ;
+                                    owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                                  ] .
+
+# A RequirementContext has at most one available time
+:RequirementContext rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                      owl:onProperty :availableTime ;
+                                      owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                                    ] .
+
+# A RequirementContext has at most one preferred language
+:RequirementContext rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                      owl:onProperty :preferredLanguage ;
+                                      owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                                    ] .
+
+#================================================================
+# allValuesFrom CONSTRAINTS (STRICT TYPING)
+#================================================================
+
+# withCompanion values MUST be instances of SocialContext
+:ContextSnapshot rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                   owl:onProperty :withCompanion ;
+                                   owl:allValuesFrom :SocialContext
+                                 ] .
+
+# feelsMood values MUST be instances of EmotionalContext
+:ContextSnapshot rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                   owl:onProperty :feelsMood ;
+                                   owl:allValuesFrom :EmotionalContext
+                                 ] .
+
+# hasRequirement values MUST be instances of RequirementContext
+:ContextSnapshot rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                   owl:onProperty :hasRequirement ;
+                                   owl:allValuesFrom :RequirementContext
+                                 ] .
+
+# hasCurrentContext values MUST be instances of ContextSnapshot
+:User rdfs:subClassOf [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasCurrentContext ;
+                        owl:allValuesFrom :ContextSnapshot
+                      ] .
+
+#################################################################
+#    Example Instances for Testing
+#################################################################
+
+# Test user
+:TestUser1 rdf:type :User ;
+    :userID "user-001"^^xsd:string ;
+    :userName "Luis Hernández"^^xsd:string ;
+    rdfs:comment "Test user for validation"@en .
+
+# Example context: User alone, relaxed, with limited time
+:Context_TestSession1 rdf:type :ContextSnapshot ;
+    :snapshotID "ctx-001"^^xsd:string ;
+    :requestTimestamp "2026-01-09T20:30:00"^^xsd:dateTime ;
+    :dayOfWeek "Thursday"^^xsd:string ;
+    :hourOfDay "20"^^xsd:integer ;
+    :userIntent "Looking for something light to relax after work"^^xsd:string ;
+    rdfs:comment "Context inferred from the message: 'I want to watch something light to relax, I have an hour'. Temporal: Thursday 8:30 PM."@en .
+
+:Social_Alone rdf:type :SocialContext ;
+    :companionType "alone"^^xsd:string ;
+    :hasChildren "false"^^xsd:boolean ;
+    rdfs:comment "User watching alone"@en .
+
+:Mood_Relaxed rdf:type :EmotionalContext ;
+    :moodDescription "relaxed"^^xsd:string ;
+    :emotionalNeed "disconnect from work stress"^^xsd:string ;
+    :moodIntensity "0.7"^^xsd:decimal ;
+    :desiredEnergyLevel "low"^^xsd:string ;
+    rdfs:comment "State inferred from 'I want to relax'. Low energy: looking for a calm movie that doesn't demand much attention."@en .
+
+:Req_ShortTime rdf:type :RequirementContext ;
+    :availableTime "60"^^xsd:integer ;
+    :contentRestrictions "nothing too intense"^^xsd:string ;
+    rdfs:comment "Constraints inferred from 'I have an hour' and 'something light'"@en .
+
+# Example context relationships
+:TestUser1 :hasCurrentContext :Context_TestSession1 .
+:Context_TestSession1 :isContextOfUser :TestUser1 ;
+                      :withCompanion :Social_Alone ;
+                      :feelsMood :Mood_Relaxed ;
+                      :hasRequirement :Req_ShortTime .
+
+# Example context 2: User with family, looking for something kid-friendly
+:Context_TestSession2 rdf:type :ContextSnapshot ;
+    :snapshotID "ctx-002"^^xsd:string ;
+    :requestTimestamp "2026-01-09T18:00:00"^^xsd:dateTime ;
+    :dayOfWeek "Saturday"^^xsd:string ;
+    :hourOfDay "18"^^xsd:integer ;
+    :userIntent "Family movie for the weekend with the kids"^^xsd:string ;
+    rdfs:comment "Context inferred from: 'We're looking for something to watch with the kids this weekend'. Temporal: Saturday 6:00 PM."@en .
+
+:Social_Family rdf:type :SocialContext ;
+    :companionType "family with children"^^xsd:string ;
+    :hasChildren "true"^^xsd:boolean ;
+    :groupSize "4"^^xsd:integer ;
+    rdfs:comment "Family with children"@en .
+
+:Mood_Joyful rdf:type :EmotionalContext ;
+    :moodDescription "joyful, family-friendly"^^xsd:string ;
+    :emotionalNeed "entertainment for everyone"^^xsd:string ;
+    :desiredEnergyLevel "medium"^^xsd:string ;
+    rdfs:comment "Joyful tone for a family atmosphere. Medium energy: dynamic entertainment but not overwhelming."@en .
+
+:Req_KidFriendly rdf:type :RequirementContext ;
+    :contentRestrictions "suitable for kids, no violence, no horror"^^xsd:string ;
+    :excludedGenre "horror, psychological thriller"^^xsd:string ;
+    :negativeConstraint "no intense scenes, no adult language"^^xsd:string ;
+    rdfs:comment "Critical constraints for family context. Includes explicit exclusions of genres and inappropriate content."@en .
+
+:Context_TestSession2 :withCompanion :Social_Family ;
+                      :feelsMood :Mood_Joyful ;
+                      :hasRequirement :Req_KidFriendly .
+
+#################################################################
+#    Additional Annotations
+#################################################################
+
+<http://www.semanticweb.org/movierecommendation/ontologies/2025/context-ontology>
+    rdfs:comment """
+    Simplified Context Ontology - Interaction-Driven for GraphRAG
+
+    DESIGN PHILOSOPHY:
+    - Only 5 essential classes (User, ContextSnapshot, SocialContext, EmotionalContext, RequirementContext)
+    - Data is INFERRED from natural language, NOT asked explicitly
+    - The LLM acts as extractor: converts user phrases into RDF triples
+    - Complete bidirectional navigability (owl:inverseOf on all relations)
+    - Strict XSD typing for data validation
+    - Neutral temporal enrichment (dayOfWeek, hourOfDay) without predefined biases
+    - Quantitative social dimension (groupSize) for group dynamics
+    - Explicit negative preferences (excludedGenre, negativeConstraint)
+    - Separation between emotional state and desired energy (desiredEnergyLevel)
+
+    INFERENCE EXAMPLES:
+    User says: "I want to watch something light, I have an hour"
+    → LLM infers: EmotionalContext(moodDescription="relaxed"), RequirementContext(availableTime=60)
+
+    User says: "We're looking for something to watch with the kids"
+    → LLM infers: SocialContext(companionType="family", hasChildren=true),
+                   RequirementContext(contentRestrictions="suitable for kids")
+
+    User says: "I'm stressed, I need to disconnect"
+    → LLM infers: EmotionalContext(moodDescription="stressed", emotionalNeed="escape stress")
+
+    User says: "It's 3 AM, I want something epic but no horror"
+    → LLM infers: ContextSnapshot(dayOfWeek="Tuesday", hourOfDay=3),
+                   EmotionalContext(desiredEnergyLevel="high"),
+                   RequirementContext(excludedGenre="horror")
+
+    User says: "We're 6 friends, we want something everyone will enjoy"
+    → LLM infers: SocialContext(companionType="friends", groupSize=6),
+                   EmotionalContext(emotionalNeed="group consensus")
+
+    GRAPHRAG INTEGRATION:
+    - ContextSnapshot is the central query node
+    - Connected to movie-ontology via bridge properties
+    - The context graph + movie graph = complete search space
+    - The LLM uses both graphs for hybrid reasoning
+
+    Author: Luis Fernando Hernández Solís
+    Institution: Universidad del Valle - Escuela de Ingeniería de Sistemas y Computación
+    Version: 3.0 - Interaction-Driven
+    Year: 2026
+
+    """@en .

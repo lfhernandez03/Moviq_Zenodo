@@ -1,0 +1,2052 @@
+@prefix : <http://www.semanticweb.org/movierecommendation/ontologies/2025/movie-ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix movie: <http://data.linkedmdb.org/resource/movie/> .
+
+<http://www.semanticweb.org/movierecommendation/ontologies/2025/movie-ontology> rdf:type owl:Ontology ;
+    rdfs:label "Movie Domain Ontology for GraphRAG"@en ,
+               "Ontología de Dominio Cinematográfico para GraphRAG"@es ;
+    rdfs:comment "Cinematographic domain ontology optimized for recommendation systems with GraphRAG and LLM"@en ;
+    owl:versionInfo "1.0" .
+
+#################################################################
+#    TABLE OF CONTENTS
+#################################################################
+# 1. Classes - Main Hierarchy
+#    1.1 Entity (Root)
+#    1.2 Movie and subclasses
+#    1.3 Person and roles
+#    1.4 Attributes (Genre, Keyword, NarrativeElement, etc.)
+#    1.5 CulturalContext
+#    1.6 Rating and AgeRating
+#    1.7 ProductionCompany, Certification, Award
+#    1.8 MovieCluster (GraphRAG)
+#
+# 2. Object Properties
+#    2.1 Movie ↔ Person (full-duplex navigation)
+#    2.2 Movie ↔ Attribute
+#    2.3 Movie ↔ Movie (similarity)
+#    2.4 Movie ↔ MovieCluster (GraphRAG)
+#    2.5 Person ↔ Role
+#    2.6 Role ↔ Movie
+#    2.7 Award
+#    2.8 Context Bridge
+#
+# 3. Data Properties
+#    3.1 Movie (basic metadata, GraphRAG, ratings)
+#    3.2 Person
+#    3.3 Rating
+#    3.4 Attributes (Genre, Keyword, Theme, Tone, etc.)
+#    3.5 CulturalContext
+#    3.6 AgeRating, Award, Role
+#    3.7 MovieCluster (GraphRAG)
+#
+# 4. Axioms and Constraints
+# 5. Example Instances
+# 6. Annotations
+#################################################################
+
+#################################################################
+#    Classes - Jerarquía Principal
+#################################################################
+
+###  Entity (Root Class)
+:Entity rdf:type owl:Class ;
+    rdfs:label "Entity"@en ,
+               "Entidad"@es ;
+    rdfs:comment "Root class grouping all entities in the cinematographic domain"@en .
+
+
+#################################################################
+#    External classes (Linked Open Data alignment)
+#    Declared explicitly so the ontology stays in OWL 2 DL.
+#################################################################
+
+schema:Movie rdf:type owl:Class .
+schema:Person rdf:type owl:Class .
+schema:Actor rdf:type owl:Class .
+schema:MovieDirector rdf:type owl:Class .
+schema:Genre rdf:type owl:Class .
+schema:Rating rdf:type owl:Class .
+dbo:Film rdf:type owl:Class .
+dbo:Person rdf:type owl:Class .
+dbo:Actor rdf:type owl:Class .
+dbo:Director rdf:type owl:Class .
+dbo:Award rdf:type owl:Class .
+foaf:Person rdf:type owl:Class .
+movie:Genre rdf:type owl:Class .
+
+###  Movie
+:Movie rdf:type owl:Class ;
+    rdfs:subClassOf :Entity ;
+    owl:equivalentClass schema:Movie ,
+                       dbo:Film ;
+    rdfs:label "Movie"@en ,
+               "Película"@es ;
+    rdfs:comment "Cinematographic or audiovisual work"@en .
+
+:FeatureFilm rdf:type owl:Class ;
+    rdfs:subClassOf :Movie ;
+    rdfs:label "Feature Film"@en ,
+               "Largometraje"@es .
+
+:Documentary rdf:type owl:Class ;
+    rdfs:subClassOf :Movie ;
+    rdfs:label "Documentary"@en ,
+               "Documental"@es .
+
+:ShortFilm rdf:type owl:Class ;
+    rdfs:subClassOf :Movie ;
+    rdfs:label "Short Film"@en ,
+               "Cortometraje"@es .
+
+:AnimatedFilm rdf:type owl:Class ;
+    rdfs:subClassOf :Movie ;
+    rdfs:label "Animated Film"@en ,
+               "Película Animada"@es .
+
+###  Person
+:Person rdf:type owl:Class ;
+    rdfs:subClassOf :Entity ;
+    owl:equivalentClass schema:Person ,
+                       dbo:Person ,
+                       foaf:Person ;
+    rdfs:label "Person"@en ,
+               "Persona"@es ;
+    rdfs:comment "Individual involved in film production"@en .
+
+:Director rdf:type owl:Class ;
+    rdfs:subClassOf :Person ;
+    owl:equivalentClass schema:MovieDirector ,
+                       dbo:Director ;
+    rdfs:label "Director"@en ,
+               "Director"@es .
+
+:Actor rdf:type owl:Class ;
+    rdfs:subClassOf :Person ;
+    owl:equivalentClass schema:Actor ,
+                       dbo:Actor ;
+    rdfs:label "Actor"@en ,
+               "Actor"@es .
+
+:Producer rdf:type owl:Class ;
+    rdfs:subClassOf :Person ;
+    rdfs:label "Producer"@en ,
+               "Productor"@es .
+
+:Screenwriter rdf:type owl:Class ;
+    rdfs:subClassOf :Person ;
+    rdfs:label "Screenwriter"@en ,
+               "Guionista"@es .
+
+:Cinematographer rdf:type owl:Class ;
+    rdfs:subClassOf :Person ;
+    rdfs:label "Cinematographer"@en ,
+               "Director de Fotografía"@es .
+
+:Composer rdf:type owl:Class ;
+    rdfs:subClassOf :Person ;
+    rdfs:label "Composer"@en ,
+               "Compositor"@es .
+
+:Editor rdf:type owl:Class ;
+    rdfs:subClassOf :Person ;
+    rdfs:label "Editor"@en ,
+               "Editor"@es .
+
+###  Attribute
+:Attribute rdf:type owl:Class ;
+    rdfs:subClassOf :Entity ;
+    rdfs:label "Attribute"@en ,
+               "Atributo"@es ;
+    rdfs:comment "Descriptive characteristics of movies"@en .
+
+###  Genre
+:Genre rdf:type owl:Class ;
+    rdfs:subClassOf :Attribute ;
+    owl:equivalentClass schema:Genre ,
+                       movie:Genre ;
+    rdfs:label "Genre"@en ,
+               "Género"@es .
+
+:MainGenre rdf:type owl:Class ;
+    rdfs:subClassOf :Genre ;
+    rdfs:label "Main Genre"@en ,
+               "Género Principal"@es .
+
+:Subgenre rdf:type owl:Class ;
+    rdfs:subClassOf :Genre ;
+    rdfs:label "Subgenre"@en ,
+               "Subgénero"@es .
+
+###  Keyword
+:Keyword rdf:type owl:Class ;
+    rdfs:subClassOf :Attribute ;
+    rdfs:label "Keyword"@en ,
+               "Palabra Clave"@es ;
+    rdfs:comment "Descriptive keywords for the movie"@en .
+
+###  NarrativeElement
+:NarrativeElement rdf:type owl:Class ;
+    rdfs:subClassOf :Attribute ;
+    rdfs:label "Narrative Element"@en ,
+               "Elemento Narrativo"@es ;
+    rdfs:comment "Aspects of narrative structure and content"@en .
+
+:Theme rdf:type owl:Class ;
+    rdfs:subClassOf :NarrativeElement ;
+    rdfs:label "Theme"@en ,
+               "Tema"@es .
+
+:Tone rdf:type owl:Class ;
+    rdfs:subClassOf :NarrativeElement ;
+    rdfs:label "Tone"@en ,
+               "Tono"@es .
+
+:DramaticTone rdf:type owl:Class ;
+    rdfs:subClassOf :Tone ;
+    rdfs:label "Dramatic Tone"@en ,
+               "Tono Dramático"@es .
+
+:ComedyTone rdf:type owl:Class ;
+    rdfs:subClassOf :Tone ;
+    rdfs:label "Comedy Tone"@en ,
+               "Tono Cómico"@es .
+
+:SuspensefulTone rdf:type owl:Class ;
+    rdfs:subClassOf :Tone ;
+    rdfs:label "Suspenseful Tone"@en ,
+               "Tono Suspense"@es .
+
+:RomanticTone rdf:type owl:Class ;
+    rdfs:subClassOf :Tone ;
+    rdfs:label "Romantic Tone"@en ,
+               "Tono Romántico"@es .
+
+:DarkTone rdf:type owl:Class ;
+    rdfs:subClassOf :Tone ;
+    rdfs:label "Dark Tone"@en ,
+               "Tono Oscuro"@es .
+
+:PlotStructure rdf:type owl:Class ;
+    rdfs:subClassOf :NarrativeElement ;
+    rdfs:label "Plot Structure"@en ,
+               "Estructura de Trama"@es .
+
+:LinearNarrative rdf:type owl:Class ;
+    rdfs:subClassOf :PlotStructure ;
+    rdfs:label "Linear Narrative"@en ,
+               "Narrativa Lineal"@es .
+
+:NonLinearNarrative rdf:type owl:Class ;
+    rdfs:subClassOf :PlotStructure ;
+    rdfs:label "Non-Linear Narrative"@en ,
+               "Narrativa No Lineal"@es .
+
+:EpisodicNarrative rdf:type owl:Class ;
+    rdfs:subClassOf :PlotStructure ;
+    rdfs:label "Episodic Narrative"@en ,
+               "Narrativa Episódica"@es .
+
+###  CulturalContext
+:CulturalContext rdf:type owl:Class ;
+    rdfs:subClassOf :Attribute ;
+    rdfs:label "Cultural Context"@en ,
+               "Contexto Cultural"@es .
+
+:CountryOfOrigin rdf:type owl:Class ;
+    rdfs:subClassOf :CulturalContext ;
+    rdfs:label "Country of Origin"@en ,
+               "País de Origen"@es .
+
+:HistoricalPeriod rdf:type owl:Class ;
+    rdfs:subClassOf :CulturalContext ;
+    rdfs:label "Historical Period"@en ,
+               "Período Histórico"@es .
+
+:Contemporary rdf:type owl:Class ;
+    rdfs:subClassOf :HistoricalPeriod ;
+    rdfs:label "Contemporary"@en ,
+               "Contemporáneo"@es .
+
+:Historical rdf:type owl:Class ;
+    rdfs:subClassOf :HistoricalPeriod ;
+    rdfs:label "Historical"@en ,
+               "Histórico"@es .
+
+:Futuristic rdf:type owl:Class ;
+    rdfs:subClassOf :HistoricalPeriod ;
+    rdfs:label "Futuristic"@en ,
+               "Futurista"@es .
+
+:Language rdf:type owl:Class ;
+    rdfs:subClassOf :CulturalContext ;
+    rdfs:label "Language"@en ,
+               "Idioma"@es .
+
+###  AgeRatingCategory
+:AgeRatingCategory rdf:type owl:Class ;
+    rdfs:subClassOf :Attribute ;
+    rdfs:label "Age Rating Category"@en ,
+               "Categoría de Clasificación por Edad"@es .
+
+:GeneralAudience rdf:type owl:Class ;
+    rdfs:subClassOf :AgeRatingCategory ;
+    rdfs:label "General Audience"@en ,
+               "Audiencia General"@es .
+
+:ParentalGuidance rdf:type owl:Class ;
+    rdfs:subClassOf :AgeRatingCategory ;
+    rdfs:label "Parental Guidance"@en ,
+               "Orientación Parental"@es .
+
+:Teen rdf:type owl:Class ;
+    rdfs:subClassOf :AgeRatingCategory ;
+    rdfs:label "Teen"@en ,
+               "Adolescentes"@es .
+
+:Mature rdf:type owl:Class ;
+    rdfs:subClassOf :AgeRatingCategory ;
+    rdfs:label "Mature"@en ,
+               "Adultos"@es .
+
+:AdultOnly rdf:type owl:Class ;
+    rdfs:subClassOf :AgeRatingCategory ;
+    rdfs:label "Adult Only"@en ,
+               "Solo Adultos"@es .
+
+###  Rating
+:Rating rdf:type owl:Class ;
+    rdfs:subClassOf :Attribute ;
+    owl:equivalentClass schema:Rating ;
+    rdfs:label "Rating"@en ,
+               "Calificación"@es .
+
+:CriticRating rdf:type owl:Class ;
+    rdfs:subClassOf :Rating ;
+    rdfs:label "Critic Rating"@en ,
+               "Calificación de Críticos"@es .
+
+:UserRating rdf:type owl:Class ;
+    rdfs:subClassOf :Rating ;
+    rdfs:label "User Rating"@en ,
+               "Calificación de Usuarios"@es .
+
+:AggregateRating rdf:type owl:Class ;
+    rdfs:subClassOf :Rating ;
+    rdfs:label "Aggregate Rating"@en ,
+               "Calificación Agregada"@es .
+
+###  Role
+:Role rdf:type owl:Class ;
+    rdfs:subClassOf :Entity ;
+    rdfs:label "Role"@en ,
+               "Rol"@es ;
+    rdfs:comment "Intermediate relationship between Person and Movie"@en .
+
+:ActingRole rdf:type owl:Class ;
+    rdfs:subClassOf :Role ;
+    rdfs:label "Acting Role"@en ,
+               "Rol de Actuación"@es .
+
+:LeadRole rdf:type owl:Class ;
+    rdfs:subClassOf :ActingRole ;
+    rdfs:label "Lead Role"@en ,
+               "Rol Principal"@es .
+
+:SupportingRole rdf:type owl:Class ;
+    rdfs:subClassOf :ActingRole ;
+    rdfs:label "Supporting Role"@en ,
+               "Rol de Reparto"@es .
+
+:CameoRole rdf:type owl:Class ;
+    rdfs:subClassOf :ActingRole ;
+    rdfs:label "Cameo Role"@en ,
+               "Cameo"@es .
+
+:CreativeRole rdf:type owl:Class ;
+    rdfs:subClassOf :Role ;
+    rdfs:label "Creative Role"@en ,
+               "Rol Creativo"@es .
+
+:PrimaryRole rdf:type owl:Class ;
+    rdfs:subClassOf :CreativeRole ;
+    rdfs:label "Primary Role"@en ,
+               "Rol Primario"@es .
+
+:CollaborativeRole rdf:type owl:Class ;
+    rdfs:subClassOf :CreativeRole ;
+    rdfs:label "Collaborative Role"@en ,
+               "Rol Colaborativo"@es .
+
+###  ProductionCompany
+:ProductionCompany rdf:type owl:Class ;
+    rdfs:subClassOf :Entity ;
+    rdfs:label "Production Company"@en ,
+               "Compañía de Producción"@es ;
+    rdfs:comment "Studio or company that produces movies"@en .
+
+###  Certification
+:Certification rdf:type owl:Class ;
+    rdfs:subClassOf :Entity ;
+    rdfs:label "Certification"@en ,
+               "Certificación"@es ;
+    rdfs:comment "Age certification by country"@en .
+
+###  Award
+:Award rdf:type owl:Class ;
+    rdfs:subClassOf :Entity ;
+    owl:equivalentClass dbo:Award ;
+    rdfs:label "Award"@en ,
+               "Premio"@es .
+
+:FilmAward rdf:type owl:Class ;
+    rdfs:subClassOf :Award ;
+    rdfs:label "Film Award"@en ,
+               "Premio de Película"@es .
+
+:BestPicture rdf:type owl:Class ;
+    rdfs:subClassOf :FilmAward ;
+    rdfs:label "Best Picture"@en ,
+               "Mejor Película"@es .
+
+:BestForeignFilm rdf:type owl:Class ;
+    rdfs:subClassOf :FilmAward ;
+    rdfs:label "Best Foreign Film"@en ,
+               "Mejor Película Extranjera"@es .
+
+:BestDocumentary rdf:type owl:Class ;
+    rdfs:subClassOf :FilmAward ;
+    rdfs:label "Best Documentary"@en ,
+               "Mejor Documental"@es .
+
+:PersonAward rdf:type owl:Class ;
+    rdfs:subClassOf :Award ;
+    rdfs:label "Person Award"@en ,
+               "Premio Personal"@es .
+
+:BestDirector rdf:type owl:Class ;
+    rdfs:subClassOf :PersonAward ;
+    rdfs:label "Best Director"@en ,
+               "Mejor Director"@es .
+
+:BestActor rdf:type owl:Class ;
+    rdfs:subClassOf :PersonAward ;
+    rdfs:label "Best Actor"@en ,
+               "Mejor Actor"@es .
+
+:BestActress rdf:type owl:Class ;
+    rdfs:subClassOf :PersonAward ;
+    rdfs:label "Best Actress"@en ,
+               "Mejor Actriz"@es .
+
+:BestSupportingActor rdf:type owl:Class ;
+    rdfs:subClassOf :PersonAward ;
+    rdfs:label "Best Supporting Actor"@en ,
+               "Mejor Actor de Reparto"@es .
+
+:BestSupportingActress rdf:type owl:Class ;
+    rdfs:subClassOf :PersonAward ;
+    rdfs:label "Best Supporting Actress"@en ,
+               "Mejor Actriz de Reparto"@es .
+
+:BestScreenplay rdf:type owl:Class ;
+    rdfs:subClassOf :PersonAward ;
+    rdfs:label "Best Screenplay"@en ,
+               "Mejor Guion"@es .
+
+###  AwardParticipation (Clase auxiliar)
+:AwardParticipation rdf:type owl:Class ;
+    rdfs:label "Award Participation"@en ,
+               "Participación en Premio"@es ;
+    rdfs:comment "N-ary relationship between entities and awards"@en .
+
+###  MovieCluster (GraphRAG)
+:MovieCluster rdf:type owl:Class ;
+    rdfs:subClassOf :Entity ;
+    rdfs:label "Movie Cluster"@en ,
+               "Cluster de Películas"@es ;
+    rdfs:comment "Grouping of similar movies detected by clustering algorithms (Louvain, Leiden) for GraphRAG. Enables hierarchical navigation and search space reduction for LLM."@en .
+
+#################################################################
+#    Object Properties - Movie ↔ Person Relations
+#################################################################
+
+:hasDirector rdf:type owl:ObjectProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range :Director ;
+    owl:inverseOf :isDirectorOf ;
+    rdfs:label "has director"@en ,
+               "tiene director"@es .
+
+:isDirectorOf rdf:type owl:ObjectProperty ;
+    rdfs:domain :Director ;
+    rdfs:range :Movie ;
+    rdfs:label "is director of"@en ,
+               "es director de"@es .
+
+:hasActor rdf:type owl:ObjectProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range :Actor ;
+    owl:inverseOf :isActorIn ;
+    rdfs:label "has actor"@en ,
+               "tiene actor"@es .
+
+:isActorIn rdf:type owl:ObjectProperty ;
+    rdfs:domain :Actor ;
+    rdfs:range :Movie ;
+    rdfs:label "is actor in"@en ,
+               "es actor en"@es .
+
+:hasProducer rdf:type owl:ObjectProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range :Producer ;
+    rdfs:label "has producer"@en ,
+               "tiene productor"@es .
+
+:hasScreenwriter rdf:type owl:ObjectProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range :Screenwriter ;
+    rdfs:label "has screenwriter"@en ,
+               "tiene guionista"@es .
+
+:hasCinematographer rdf:type owl:ObjectProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range :Cinematographer ;
+    rdfs:label "has cinematographer"@en ,
+               "tiene director de fotografía"@es .
+
+:hasComposer rdf:type owl:ObjectProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range :Composer ;
+    rdfs:label "has composer"@en ,
+               "tiene compositor"@es .
+
+:hasEditor rdf:type owl:ObjectProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range :Editor ;
+    rdfs:label "has editor"@en ,
+               "tiene editor"@es .
+
+#################################################################
+#    Object Properties - Movie ↔ Attribute Relations
+#################################################################
+
+:hasGenre rdf:type owl:ObjectProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range :Genre ;
+    owl:inverseOf :isGenreOf ;
+    rdfs:label "has genre"@en ,
+               "tiene género"@es .
+
+:isGenreOf rdf:type owl:ObjectProperty ;
+    rdfs:domain :Genre ;
+    rdfs:range :Movie ;
+    rdfs:label "is genre of"@en ,
+               "es género de"@es .
+
+:hasMainGenre rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf :hasGenre ;
+    rdfs:domain :Movie ;
+    rdfs:range :MainGenre ;
+    rdfs:label "has main genre"@en ,
+               "tiene género principal"@es .
+
+:hasSubgenre rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf :hasGenre ;
+    rdfs:domain :Movie ;
+    rdfs:range :Subgenre ;
+    rdfs:label "has subgenre"@en ,
+               "tiene subgénero"@es .
+
+:hasKeyword rdf:type owl:ObjectProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range :Keyword ;
+    owl:inverseOf :isKeywordOf ;
+    rdfs:label "has keyword"@en ,
+               "tiene palabra clave"@es .
+
+:isKeywordOf rdf:type owl:ObjectProperty ;
+    rdfs:domain :Keyword ;
+    rdfs:range :Movie ;
+    rdfs:label "is keyword of"@en ,
+               "es palabra clave de"@es .
+
+:hasProductionCompany rdf:type owl:ObjectProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range :ProductionCompany ;
+    owl:inverseOf :producedMovie ;
+    rdfs:label "has production company"@en ,
+               "tiene compañía de producción"@es .
+
+:producedMovie rdf:type owl:ObjectProperty ;
+    rdfs:domain :ProductionCompany ;
+    rdfs:range :Movie ;
+    rdfs:label "produced movie"@en ,
+               "produjo película"@es .
+
+:hasCertification rdf:type owl:ObjectProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range :Certification ;
+    rdfs:label "has certification"@en ,
+               "tiene certificación"@es .
+
+:hasNarrativeElement rdf:type owl:ObjectProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range :NarrativeElement ;
+    rdfs:label "has narrative element"@en ,
+               "tiene elemento narrativo"@es .
+
+:hasTone rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf :hasNarrativeElement ;
+    rdfs:domain :Movie ;
+    rdfs:range :Tone ;
+    rdfs:label "has tone"@en ,
+               "tiene tono"@es .
+
+:hasTheme rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf :hasNarrativeElement ;
+    rdfs:domain :Movie ;
+    rdfs:range :Theme ;
+    rdfs:label "has theme"@en ,
+               "tiene tema"@es .
+
+:hasPlotStructure rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf :hasNarrativeElement ;
+    rdfs:domain :Movie ;
+    rdfs:range :PlotStructure ;
+    rdfs:label "has plot structure"@en ,
+               "tiene estructura de trama"@es .
+
+:hasCulturalContext rdf:type owl:ObjectProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range :CulturalContext ;
+    rdfs:label "has cultural context"@en ,
+               "tiene contexto cultural"@es .
+
+:hasCountryOfOrigin rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf :hasCulturalContext ;
+    rdfs:domain :Movie ;
+    rdfs:range :CountryOfOrigin ;
+    owl:inverseOf :isCountryOfOriginOf ;
+    rdfs:label "has country of origin"@en ,
+               "tiene país de origen"@es .
+
+:isCountryOfOriginOf rdf:type owl:ObjectProperty ;
+    rdfs:domain :CountryOfOrigin ;
+    rdfs:range :Movie ;
+    rdfs:label "is country of origin of"@en ,
+               "es país de origen de"@es .
+
+:hasHistoricalPeriod rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf :hasCulturalContext ;
+    rdfs:domain :Movie ;
+    rdfs:range :HistoricalPeriod ;
+    rdfs:label "has historical period"@en ,
+               "tiene período histórico"@es .
+
+:hasLanguage rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf :hasCulturalContext ;
+    rdfs:domain :Movie ;
+    rdfs:range :Language ;
+    owl:inverseOf :isLanguageOf ;
+    rdfs:label "has language"@en ,
+               "tiene idioma"@es .
+
+:isLanguageOf rdf:type owl:ObjectProperty ;
+    rdfs:domain :Language ;
+    rdfs:range :Movie ;
+    rdfs:label "is language of"@en ,
+               "es idioma de"@es .
+
+:hasAgeRating rdf:type owl:ObjectProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range :AgeRatingCategory ;
+    rdfs:label "has age rating"@en ,
+               "tiene clasificación por edad"@es .
+
+:hasRating rdf:type owl:ObjectProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range :Rating ;
+    rdfs:label "has rating"@en ,
+               "tiene calificación"@es .
+
+#################################################################
+#    Object Properties - Person ↔ Role Relations
+#################################################################
+
+:hasRole rdf:type owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :Role ;
+    rdfs:label "has role"@en ,
+               "tiene rol"@es .
+
+:playsRole rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf :hasRole ;
+    rdfs:domain :Actor ;
+    rdfs:range :ActingRole ;
+    rdfs:label "plays role"@en ,
+               "interpreta rol"@es .
+
+:performsCreativeRole rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf :hasRole ;
+    rdfs:domain :Person ;
+    rdfs:range :CreativeRole ;
+    rdfs:label "performs creative role"@en ,
+               "realiza rol creativo"@es .
+
+#################################################################
+#    Object Properties - Role ↔ Movie Relations
+#################################################################
+
+:inMovie rdf:type owl:ObjectProperty ;
+    rdfs:domain :Role ;
+    rdfs:range :Movie ;
+    rdfs:label "in movie"@en ,
+               "en película"@es .
+
+#################################################################
+#    Object Properties - Award Relations
+#################################################################
+
+:hasAwardParticipation rdf:type owl:ObjectProperty ;
+    rdfs:domain [ rdf:type owl:Class ;
+                  owl:unionOf ( :Movie :Person )
+                ] ;
+    rdfs:range :AwardParticipation ;
+    rdfs:label "has award participation"@en ,
+               "tiene participación en premio"@es .
+
+:hasAward rdf:type owl:ObjectProperty ;
+    rdfs:domain :AwardParticipation ;
+    rdfs:range :Award ;
+    rdfs:label "has award"@en ,
+               "tiene premio"@es .
+
+:forEntity rdf:type owl:ObjectProperty ;
+    rdfs:domain :AwardParticipation ;
+    rdfs:range [ rdf:type owl:Class ;
+                 owl:unionOf ( :Movie :Person )
+               ] ;
+    rdfs:label "for entity"@en ,
+               "para entidad"@es .
+
+:receivedAward rdf:type owl:ObjectProperty ;
+    rdfs:domain [ rdf:type owl:Class ;
+                  owl:unionOf ( :Movie :Person )
+                ] ;
+    rdfs:range :Award ;
+    rdfs:label "received award"@en ,
+               "recibió premio"@es .
+
+:nominatedFor rdf:type owl:ObjectProperty ;
+    rdfs:domain [ rdf:type owl:Class ;
+                  owl:unionOf ( :Movie :Person )
+                ] ;
+    rdfs:range :Award ;
+    rdfs:label "nominated for"@en ,
+               "nominado para"@es .
+
+#################################################################
+#    Object Properties - Movie ↔ Movie Relations
+#################################################################
+
+:isSimilarTo rdf:type owl:ObjectProperty ,
+                      owl:SymmetricProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range :Movie ;
+    rdfs:label "is similar to"@en ,
+               "es similar a"@es ;
+    rdfs:comment "Symmetric property indicating movie similarity. If A is similar to B, then B is similar to A"@en ,
+                 "Propiedad simétrica que indica similitud entre películas. Si A es similar a B, entonces B es similar a A"@es .
+
+#################################################################
+#    Object Properties - Movie ↔ MovieCluster Relations (GraphRAG)
+#################################################################
+
+:belongsToCluster rdf:type owl:ObjectProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range :MovieCluster ;
+    owl:inverseOf :containsMovie ;
+    rdfs:label "belongs to cluster"@en ,
+               "pertenece a cluster"@es ;
+    rdfs:comment "Indicates that a movie belongs to a cluster detected by community algorithms (Louvain/Leiden)"@en .
+
+:containsMovie rdf:type owl:ObjectProperty ;
+    rdfs:domain :MovieCluster ;
+    rdfs:range :Movie ;
+    rdfs:label "contains movie"@en ,
+               "contiene película"@es ;
+    rdfs:comment "Inverse of belongsToCluster. Allows querying all movies in a cluster"@en .
+
+#################################################################
+#    Object Properties - Contextual Bridge Properties
+#################################################################
+
+:suitableForMood rdf:type owl:ObjectProperty ;
+    rdfs:domain :Movie ;
+    rdfs:label "suitable for mood"@en ,
+               "adecuado para estado de ánimo"@es ;
+    rdfs:comment "Connects with context-ontology:Mood"@en .
+
+:suitableForViewingContext rdf:type owl:ObjectProperty ;
+    rdfs:domain :Movie ;
+    rdfs:label "suitable for viewing context"@en ,
+               "adecuado para contexto de visualización"@es ;
+    rdfs:comment "Connects with context-ontology:ViewingContext"@en .
+
+:recommendedForCompanionType rdf:type owl:ObjectProperty ;
+    rdfs:domain :Movie ;
+    rdfs:label "recommended for companion type"@en ,
+               "recomendado para tipo de compañía"@es ;
+    rdfs:comment "Connects with context-ontology:CompanionType"@en .
+
+#################################################################
+#    Data Properties - Movie
+#################################################################
+
+:hasTitle rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:string ;
+    rdfs:label "has title"@en ,
+               "tiene título"@es .
+
+:hasOriginalTitle rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:string ;
+    rdfs:label "has original title"@en ,
+               "tiene título original"@es .
+
+:releaseDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "release date"@en ,
+               "fecha de estreno"@es ;
+    rdfs:comment "Release date as xsd:dateTime (YYYY-MM-DDT00:00:00). xsd:date is not in the OWL 2 datatype map."@en ,
+                 "Fecha de estreno como xsd:dateTime (AAAA-MM-DDT00:00:00). xsd:date no pertenece al mapa de tipos de OWL 2."@es .
+
+:hasDuration rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:integer ;
+    rdfs:label "has duration"@en ,
+               "tiene duración"@es ;
+    rdfs:comment "Duration in minutes (xsd:duration is not in the OWL 2 datatype map)"@en ,
+                 "Duración en minutos (xsd:duration no pertenece al mapa de tipos de OWL 2)"@es .
+
+:hasPlotSummary rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:string ;
+    rdfs:label "has plot summary"@en ,
+               "tiene resumen de trama"@es ;
+    rdfs:comment "Plot summary text for RAG vector embeddings and hybrid search"@en ,
+                 "Texto del resumen de trama para embeddings vectoriales RAG y búsqueda híbrida"@es .
+
+:hasPlotEmbedding rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:string ;
+    rdfs:label "has plot embedding"@en ,
+               "tiene embedding de trama"@es ;
+    rdfs:comment "Vector embedding del resumen de trama para búsqueda semántica GraphRAG"@en ,
+                 "Vector embedding del resumen de trama para búsqueda semántica GraphRAG"@es .
+
+:hasSemanticTags rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:string ;
+    rdfs:label "has semantic tags"@en ,
+               "tiene etiquetas semánticas"@es ;
+    rdfs:comment "Etiquetas semánticas extraídas por LLM para enriquecer contexto de búsqueda GraphRAG"@en ,
+                 "Etiquetas semánticas extraídas por LLM para enriquecer contexto de búsqueda GraphRAG"@es .
+
+:hasContextualDescription rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:string ;
+    rdfs:label "has contextual description"@en ,
+               "tiene descripción contextual"@es ;
+    rdfs:comment "Descripción enriquecida combinando plot, tone, theme y keywords para LLM GraphRAG"@en ,
+                 "Descripción enriquecida combinando plot, tone, theme y keywords para LLM GraphRAG"@es .
+
+:hasSimilarityScore rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "has similarity score"@en ,
+               "tiene puntuación de similitud"@es ;
+    rdfs:comment "Score de similitud calculado para GraphRAG (0-1)"@en ,
+                 "Score de similitud calculado para GraphRAG (0-1)"@es .
+
+:similarityMethod rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:string ;
+    rdfs:label "similarity method"@en ,
+               "método de similitud"@es ;
+    rdfs:comment "Método usado para calcular similitud: cosine, jaccard, hybrid"@en ,
+                 "Método usado para calcular similitud: cosine, jaccard, hybrid"@es .
+
+:hasTagline rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:string ;
+    rdfs:label "has tagline"@en ,
+               "tiene eslogan"@es .
+
+:hasBudget rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "has budget"@en ,
+               "tiene presupuesto"@es .
+
+:hasBoxOffice rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "has box office"@en ,
+               "tiene taquilla"@es .
+
+:hasIMDbID rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:string ;
+    rdfs:label "has IMDb ID"@en ,
+               "tiene ID de IMDb"@es .
+
+:hasTMDbID rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:string ;
+    rdfs:label "has TMDb ID"@en ,
+               "tiene ID de TMDb"@es .
+
+:hasPosterUrl rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:anyURI ;
+    rdfs:label "has poster URL"@en ,
+               "tiene URL de póster"@es ;
+    rdfs:comment "URL of the movie's main poster"@en .
+
+:hasBackdropUrl rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:anyURI ;
+    rdfs:label "has backdrop URL"@en ,
+               "tiene URL de backdrop"@es ;
+    rdfs:comment "URL of the movie's backdrop image"@en .
+
+:hasPopularity rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "has popularity"@en ,
+               "tiene popularidad"@es ;
+    rdfs:comment "Popularity value on TMDb (0-100+)"@en .
+
+:hasVoteCount rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:integer ;
+    rdfs:label "has vote count"@en ,
+               "tiene cantidad de votos"@es .
+
+:runtime rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:integer ;
+    rdfs:label "runtime"@en ,
+               "duración"@es ;
+    rdfs:comment "Runtime in minutes"@en ,
+                 "Duración en minutos"@es .
+
+:hasTMDbRating rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "has TMDb rating"@en ,
+               "tiene calificación TMDb"@es ;
+    rdfs:comment "Average rating on TMDb (0-10)"@en .
+
+:hasTMDbVoteCount rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:integer ;
+    rdfs:label "has TMDb vote count"@en ,
+               "tiene cantidad de votos TMDb"@es ;
+    rdfs:comment "Total number of votes on TMDb"@en .
+
+:hasIMDbRating rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "has IMDb rating"@en ,
+               "tiene calificación IMDb"@es ;
+    rdfs:comment "Average rating on IMDb (0-10)"@en .
+
+:hasIMDbVoteCount rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:integer ;
+    rdfs:label "has IMDb vote count"@en ,
+               "tiene cantidad de votos IMDb"@es ;
+    rdfs:comment "Total number of votes on IMDb"@en .
+
+:hasAverageRating rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "has average rating"@en ,
+               "tiene calificación promedio"@es ;
+    rdfs:comment "Average rating from the MovieLens dataset (0-5)"@en .
+
+:hasRatingCount rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:integer ;
+    rdfs:label "has rating count"@en ,
+               "tiene cantidad de calificaciones"@es ;
+    rdfs:comment "Number of ratings in the MovieLens dataset"@en .
+
+:hasMetascore rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:integer ;
+    rdfs:label "has metascore"@en ,
+               "tiene metascore"@es ;
+    rdfs:comment "Metacritic Metascore (0-100)"@en .
+
+:hasOriginalLanguage rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:string ;
+    rdfs:label "has original language"@en ,
+               "tiene idioma original"@es ;
+    rdfs:comment "ISO 639-1 code of the movie's original language"@en .
+
+:hasProductionCountries rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:string ;
+    rdfs:label "has production countries"@en ,
+               "tiene países de producción"@es ;
+    rdfs:comment "Production countries separated by |"@en .
+
+:hasSpokenLanguages rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:string ;
+    rdfs:label "has spoken languages"@en ,
+               "tiene idiomas hablados"@es ;
+    rdfs:comment "Languages spoken in the movie separated by |"@en .
+
+:hasToneValue rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:string ;
+    rdfs:label "has tone value"@en ,
+               "tiene valor de tono"@es ;
+    rdfs:comment "Narrative tone as string (may contain multiple values separated by |)"@en .
+
+:hasThemeValue rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:string ;
+    rdfs:label "has theme value"@en ,
+               "tiene valor de tema"@es ;
+    rdfs:comment "Narrative theme as string (may contain multiple values separated by |)"@en .
+
+:hasPlotStructureValue rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:string ;
+    rdfs:label "has plot structure value"@en ,
+               "tiene valor de estructura de trama"@es ;
+    rdfs:comment "Plot structure: LinearNarrative, NonLinearNarrative, EpisodicNarrative"@en .
+
+:hasHistoricalPeriodValue rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:string ;
+    rdfs:label "has historical period value"@en ,
+               "tiene valor de período histórico"@es ;
+    rdfs:comment "Historical period: Historical, Contemporary, Futuristic"@en .
+
+:hasMovieTypeValue rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Movie ;
+    rdfs:range xsd:string ;
+    rdfs:label "has movie type value"@en ,
+               "tiene valor de tipo de película"@es ;
+    rdfs:comment "Inferred movie type: FeatureFilm, Documentary, ShortFilm, AnimatedFilm"@en .
+
+#################################################################
+#    Data Properties - Person
+#################################################################
+
+:hasName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string ;
+    rdfs:label "has name"@en ,
+               "tiene nombre"@es .
+
+:hasBirthDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "has birth date"@en ,
+               "tiene fecha de nacimiento"@es .
+
+:hasNationality rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string ;
+    rdfs:label "has nationality"@en ,
+               "tiene nacionalidad"@es .
+
+:hasBiography rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string ;
+    rdfs:label "has biography"@en ,
+               "tiene biografía"@es .
+
+#################################################################
+#    Data Properties - Rating
+#################################################################
+
+:ratingValue rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Rating ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "rating value"@en ,
+               "valor de calificación"@es ;
+    rdfs:comment "Rating value between 0 and 10"@en ,
+                 "Valor de calificación entre 0 y 10"@es .
+
+:ratingCount rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Rating ;
+    rdfs:range xsd:integer ;
+    rdfs:label "rating count"@en ,
+               "conteo de calificaciones"@es .
+
+:ratingSource rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Rating ;
+    rdfs:range xsd:string ;
+    rdfs:label "rating source"@en ,
+               "fuente de calificación"@es .
+
+:ratingDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Rating ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "rating date"@en ,
+               "fecha de calificación"@es .
+
+#################################################################
+#    Data Properties - Genre
+#################################################################
+
+:genreName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Genre ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "genre name"@en ,
+               "nombre de género"@es .
+
+:genreDescription rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Genre ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "genre description"@en ,
+               "descripción de género"@es .
+
+#################################################################
+#    Data Properties - Keyword
+#################################################################
+
+:keywordText rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Keyword ;
+    rdfs:range xsd:string ;
+    rdfs:label "keyword text"@en ,
+               "texto de palabra clave"@es .
+
+#################################################################
+#    Data Properties - ProductionCompany
+#################################################################
+
+:companyName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ProductionCompany ;
+    rdfs:range xsd:string ;
+    rdfs:label "company name"@en ,
+               "nombre de compañía"@es .
+
+#################################################################
+#    Data Properties - Certification
+#################################################################
+
+:certificationRating rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Certification ;
+    rdfs:range xsd:string ;
+    rdfs:label "certification rating"@en ,
+               "clasificación de certificación"@es ;
+    rdfs:comment "E.g.: G, PG, PG-13, R, NC-17"@en .
+
+:certificationCountry rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Certification ;
+    rdfs:range xsd:string ;
+    rdfs:label "certification country"@en ,
+               "país de certificación"@es ;
+    rdfs:comment "ISO country code"@en .
+
+#################################################################
+#    Data Properties - Theme
+#################################################################
+
+:themeName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Theme ;
+    rdfs:range xsd:string ;
+    rdfs:label "theme name"@en ,
+               "nombre de tema"@es .
+
+:themeDescription rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Theme ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "theme description"@en ,
+               "descripción de tema"@es .
+
+#################################################################
+#    Data Properties - Tone
+#################################################################
+
+:toneName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Tone ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "tone name"@en ,
+               "nombre de tono"@es .
+
+:toneIntensity rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Tone ;
+    rdfs:range xsd:float ;
+    rdfs:label "tone intensity"@en ,
+               "intensidad de tono"@es ;
+    rdfs:comment "Value between 0 and 1"@en .
+
+:toneDescription rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Tone ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "tone description"@en ,
+               "descripción de tono"@es .
+
+#################################################################
+#    Data Properties - CulturalContext
+#################################################################
+
+:countryName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :CountryOfOrigin ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "country name"@en ,
+               "nombre de país"@es .
+
+:countryCode rdf:type owl:DatatypeProperty ;
+    rdfs:domain :CountryOfOrigin ;
+    rdfs:range xsd:string ;
+    rdfs:label "country code"@en ,
+               "código de país"@es ;
+    rdfs:comment "ISO 3166-1 alpha-2 code"@en .
+
+:periodName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :HistoricalPeriod ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "period name"@en ,
+               "nombre de período"@es .
+
+:periodStartYear rdf:type owl:DatatypeProperty ;
+    rdfs:domain :HistoricalPeriod ;
+    rdfs:range xsd:integer ;
+    rdfs:label "period start year"@en ,
+               "año de inicio del período"@es .
+
+:periodEndYear rdf:type owl:DatatypeProperty ;
+    rdfs:domain :HistoricalPeriod ;
+    rdfs:range xsd:integer ;
+    rdfs:label "period end year"@en ,
+               "año de fin del período"@es .
+
+:languageCode rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Language ;
+    rdfs:range xsd:language ;
+    rdfs:label "language code"@en ,
+               "código de idioma"@es ;
+    rdfs:comment "ISO 639-1 language code"@en ,
+                 "Código de idioma ISO 639-1"@es .
+
+:languageName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Language ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "language name"@en ,
+               "nombre de idioma"@es .
+
+#################################################################
+#    Data Properties - AgeRating
+#################################################################
+
+:ratingCode rdf:type owl:DatatypeProperty ;
+    rdfs:domain :AgeRatingCategory ;
+    rdfs:range xsd:string ;
+    rdfs:label "rating code"@en ,
+               "código de clasificación"@es ;
+    rdfs:comment "E.g.: G, PG, PG-13, R, NC-17"@en .
+
+:ratingDescription rdf:type owl:DatatypeProperty ;
+    rdfs:domain :AgeRatingCategory ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "rating description"@en ,
+               "descripción de clasificación"@es .
+
+:minimumAge rdf:type owl:DatatypeProperty ;
+    rdfs:domain :AgeRatingCategory ;
+    rdfs:range xsd:integer ;
+    rdfs:label "minimum age"@en ,
+               "edad mínima"@es .
+
+#################################################################
+#    Data Properties - Award
+#################################################################
+
+:awardName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Award ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "award name"@en ,
+               "nombre de premio"@es .
+
+:awardingBody rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Award ;
+    rdfs:range xsd:string ;
+    rdfs:label "awarding body"@en ,
+               "organismo otorgante"@es ;
+    rdfs:comment "E.g.: Academy of Motion Picture Arts and Sciences"@en .
+
+:awardPrestige rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Award ;
+    rdfs:range xsd:float ;
+    rdfs:label "award prestige"@en ,
+               "prestigio del premio"@es ;
+    rdfs:comment "Value between 0 and 1"@en .
+
+#################################################################
+#    Data Properties - AwardParticipation
+#################################################################
+
+:awardYear rdf:type owl:DatatypeProperty ;
+    rdfs:domain :AwardParticipation ;
+    rdfs:range xsd:integer ;
+    rdfs:label "award year"@en ,
+               "año del premio"@es .
+
+:awardCategory rdf:type owl:DatatypeProperty ;
+    rdfs:domain :AwardParticipation ;
+    rdfs:range xsd:string ;
+    rdfs:label "award category"@en ,
+               "categoría del premio"@es ;
+    rdfs:comment "E.g.: Best Picture, Best Actor, Best Director"@en .
+
+:awardCeremony rdf:type owl:DatatypeProperty ;
+    rdfs:domain :AwardParticipation ;
+    rdfs:range xsd:string ;
+    rdfs:label "award ceremony"@en ,
+               "ceremonia de premios"@es ;
+    rdfs:comment "E.g.: 95th Academy Awards, 76th Golden Globes"@en .
+
+:awardResult rdf:type owl:DatatypeProperty ;
+    rdfs:domain :AwardParticipation ;
+    rdfs:range xsd:string ;
+    rdfs:label "award result"@en ,
+               "resultado del premio"@es ;
+    rdfs:comment "Values: Winner, Nominee, Shortlisted"@en .
+
+#################################################################
+#    Data Properties - Role
+#################################################################
+
+:roleName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Role ;
+    rdfs:range xsd:string ;
+    rdfs:label "role name"@en ,
+               "nombre del rol"@es .
+
+:characterName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ActingRole ;
+    rdfs:range xsd:string ;
+    rdfs:label "character name"@en ,
+               "nombre del personaje"@es .
+
+:screenTime rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ActingRole ;
+    rdfs:range xsd:integer ;
+    rdfs:label "screen time"@en ,
+               "tiempo en pantalla"@es ;
+    rdfs:comment "Screen time in minutes"@en ,
+                 "Tiempo en pantalla en minutos"@es .
+
+:isLeadRole rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ActingRole ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "is lead role"@en ,
+               "es rol principal"@es .
+
+:roleDescription rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Role ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "role description"@en ,
+               "descripción del rol"@es .
+
+#################################################################
+#    Data Properties - MovieCluster (GraphRAG)
+#################################################################
+
+:clusterID rdf:type owl:DatatypeProperty ;
+    rdfs:domain :MovieCluster ;
+    rdfs:range xsd:string ;
+    rdfs:label "cluster ID"@en ,
+               "ID de cluster"@es ;
+    rdfs:comment "Unique identifier for the cluster generated by the algorithm"@en .
+
+:clusterLabel rdf:type owl:DatatypeProperty ;
+    rdfs:domain :MovieCluster ;
+    rdfs:range xsd:string ;
+    rdfs:label "cluster label"@en ,
+               "etiqueta de cluster"@es ;
+    rdfs:comment "Short descriptive name for the cluster (e.g.: 'Epic Sci-Fi', 'Psychological Drama')"@en .
+
+:clusterDescription rdf:type owl:DatatypeProperty ;
+    rdfs:domain :MovieCluster ;
+    rdfs:range xsd:string ;
+    rdfs:label "cluster description"@en ,
+               "descripción de cluster"@es ;
+    rdfs:comment "LLM-generated description summarizing common characteristics, themes, tones, and styles of movies in the cluster"@en .
+
+:clusterSize rdf:type owl:DatatypeProperty ;
+    rdfs:domain :MovieCluster ;
+    rdfs:range xsd:integer ;
+    rdfs:label "cluster size"@en ,
+               "tamaño de cluster"@es ;
+    rdfs:comment "Number of movies belonging to the cluster"@en .
+
+:clusterCohesion rdf:type owl:DatatypeProperty ;
+    rdfs:domain :MovieCluster ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "cluster cohesion"@en ,
+               "cohesión de cluster"@es ;
+    rdfs:comment "Measure of internal cluster cohesion calculated by the clustering algorithm (0-1)"@en .
+
+:clusterCentrality rdf:type owl:DatatypeProperty ;
+    rdfs:domain :MovieCluster ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "cluster centrality"@en ,
+               "centralidad de cluster"@es ;
+    rdfs:comment "Measure of the cluster's importance in the overall graph (0-1)"@en .
+
+#################################################################
+#    Axioms and Constraints
+#################################################################
+
+#================================================================
+# CARDINALITY CONSTRAINTS
+#================================================================
+
+# A movie MUST have at least one director
+:Movie rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasDirector ;
+                         owl:minCardinality "1"^^xsd:nonNegativeInteger
+                       ] .
+
+# A movie MUST have at least one main genre
+:Movie rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasMainGenre ;
+                         owl:minCardinality "1"^^xsd:nonNegativeInteger
+                       ] .
+
+# A movie MUST have exactly one title
+:Movie rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasTitle ;
+                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                       ] .
+
+# A movie MUST have exactly one release date
+:Movie rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :releaseDate ;
+                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                       ] .
+
+# A MovieCluster MUST have at least one movie
+:MovieCluster rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                owl:onProperty :containsMovie ;
+                                owl:minCardinality "1"^^xsd:nonNegativeInteger
+                              ] .
+
+# A MovieCluster MUST have exactly one ID
+:MovieCluster rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                owl:onProperty :clusterID ;
+                                owl:cardinality "1"^^xsd:nonNegativeInteger
+                              ] .
+
+# ---- IMPORTANT: N-ARY PATTERN FOR AWARDS ----
+# A Movie or Person MAY have MULTIPLE awards via multiple AwardParticipation instances.
+# Each AwardParticipation represents ONE participation in ONE specific award.
+# Example: If "Oppenheimer" won 3 Oscars, it will have 3 AwardParticipation instances.
+
+# AwardParticipation must have exactly one award (but a movie can have many AwardParticipation instances)
+:AwardParticipation rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                      owl:onProperty :hasAward ;
+                                      owl:cardinality "1"^^xsd:nonNegativeInteger
+                                    ] .
+
+# AwardParticipation must have exactly one entity
+:AwardParticipation rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                      owl:onProperty :forEntity ;
+                                      owl:cardinality "1"^^xsd:nonNegativeInteger
+                                    ] .
+
+# AwardParticipation must have exactly one year
+:AwardParticipation rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                      owl:onProperty :awardYear ;
+                                      owl:cardinality "1"^^xsd:nonNegativeInteger
+                                    ] .
+
+# AwardParticipation must have exactly one result (Winner, Nominee, Shortlisted)
+:AwardParticipation rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                      owl:onProperty :awardResult ;
+                                      owl:cardinality "1"^^xsd:nonNegativeInteger
+                                    ] .
+
+#================================================================
+# VALUE RANGE CONSTRAINTS
+#================================================================
+
+# Runtime must be positive (greater than 0 minutes)
+:Movie rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :runtime ;
+                         owl:allValuesFrom [ rdf:type rdfs:Datatype ;
+                                           owl:onDatatype xsd:integer ;
+                                           owl:withRestrictions ( [ xsd:minInclusive "1"^^xsd:integer ]
+                                                                 [ xsd:maxInclusive "1000"^^xsd:integer ]
+                                                               )
+                                         ]
+                       ] .
+
+# Rating value must be between 0 and 10
+:Rating rdfs:subClassOf [ rdf:type owl:Restriction ;
+                          owl:onProperty :ratingValue ;
+                          owl:allValuesFrom [ rdf:type rdfs:Datatype ;
+                                             owl:onDatatype xsd:decimal ;
+                                             owl:withRestrictions ( [ xsd:minInclusive "0.0"^^xsd:decimal ]
+                                                                   [ xsd:maxInclusive "10.0"^^xsd:decimal ]
+                                                                 )
+                                           ]
+                        ] .
+
+# Popularity must be non-negative
+:Movie rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasPopularity ;
+                         owl:allValuesFrom [ rdf:type rdfs:Datatype ;
+                                           owl:onDatatype xsd:decimal ;
+                                           owl:withRestrictions ( [ xsd:minInclusive "0.0"^^xsd:decimal ] )
+                                         ]
+                       ] .
+
+# Similarity score must be between 0 and 1
+:Movie rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasSimilarityScore ;
+                         owl:allValuesFrom [ rdf:type rdfs:Datatype ;
+                                           owl:onDatatype xsd:decimal ;
+                                           owl:withRestrictions ( [ xsd:minInclusive "0.0"^^xsd:decimal ]
+                                                                 [ xsd:maxInclusive "1.0"^^xsd:decimal ]
+                                                               )
+                                         ]
+                       ] .
+
+# Cluster cohesion must be between 0 and 1
+:MovieCluster rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                owl:onProperty :clusterCohesion ;
+                                owl:allValuesFrom [ rdf:type rdfs:Datatype ;
+                                                  owl:onDatatype xsd:decimal ;
+                                                  owl:withRestrictions ( [ xsd:minInclusive "0.0"^^xsd:decimal ]
+                                                                        [ xsd:maxInclusive "1.0"^^xsd:decimal ]
+                                                                      )
+                                                ]
+                              ] .
+
+# Cluster centrality must be between 0 and 1
+:MovieCluster rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                owl:onProperty :clusterCentrality ;
+                                owl:allValuesFrom [ rdf:type rdfs:Datatype ;
+                                                  owl:onDatatype xsd:decimal ;
+                                                  owl:withRestrictions ( [ xsd:minInclusive "0.0"^^xsd:decimal ]
+                                                                        [ xsd:maxInclusive "1.0"^^xsd:decimal ]
+                                                                      )
+                                                ]
+                              ] .
+
+# Cluster size must be positive
+:MovieCluster rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                owl:onProperty :clusterSize ;
+                                owl:allValuesFrom [ rdf:type rdfs:Datatype ;
+                                                  owl:onDatatype xsd:integer ;
+                                                  owl:withRestrictions ( [ xsd:minInclusive "1"^^xsd:integer ] )
+                                                ]
+                              ] .
+
+# Minimum age must be non-negative
+:AgeRatingCategory rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                     owl:onProperty :minimumAge ;
+                                     owl:allValuesFrom [ rdf:type rdfs:Datatype ;
+                                                       owl:onDatatype xsd:integer ;
+                                                       owl:withRestrictions ( [ xsd:minInclusive "0"^^xsd:integer ]
+                                                                             [ xsd:maxInclusive "21"^^xsd:integer ]
+                                                                           )
+                                                     ]
+                                   ] .
+
+# Award prestige must be between 0 and 1
+:Award rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :awardPrestige ;
+                         owl:allValuesFrom [ rdf:type rdfs:Datatype ;
+                                           owl:onDatatype xsd:float ;
+                                           owl:withRestrictions ( [ xsd:minInclusive "0.0"^^xsd:float ]
+                                                                 [ xsd:maxInclusive "1.0"^^xsd:float ]
+                                                               )
+                                         ]
+                       ] .
+
+# Tone intensity must be between 0 and 1
+:Tone rdfs:subClassOf [ rdf:type owl:Restriction ;
+                        owl:onProperty :toneIntensity ;
+                        owl:allValuesFrom [ rdf:type rdfs:Datatype ;
+                                          owl:onDatatype xsd:float ;
+                                          owl:withRestrictions ( [ xsd:minInclusive "0.0"^^xsd:float ]
+                                                                [ xsd:maxInclusive "1.0"^^xsd:float ]
+                                                              )
+                                        ]
+                      ] .
+
+# TMDb rating must be between 0 and 10
+:Movie rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasTMDbRating ;
+                         owl:allValuesFrom [ rdf:type rdfs:Datatype ;
+                                           owl:onDatatype xsd:decimal ;
+                                           owl:withRestrictions ( [ xsd:minInclusive "0.0"^^xsd:decimal ]
+                                                                 [ xsd:maxInclusive "10.0"^^xsd:decimal ]
+                                                               )
+                                         ]
+                       ] .
+
+# IMDb rating must be between 0 and 10
+:Movie rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasIMDbRating ;
+                         owl:allValuesFrom [ rdf:type rdfs:Datatype ;
+                                           owl:onDatatype xsd:decimal ;
+                                           owl:withRestrictions ( [ xsd:minInclusive "0.0"^^xsd:decimal ]
+                                                                 [ xsd:maxInclusive "10.0"^^xsd:decimal ]
+                                                               )
+                                         ]
+                       ] .
+
+# MovieLens average rating must be between 0 and 5
+:Movie rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasAverageRating ;
+                         owl:allValuesFrom [ rdf:type rdfs:Datatype ;
+                                           owl:onDatatype xsd:decimal ;
+                                           owl:withRestrictions ( [ xsd:minInclusive "0.0"^^xsd:decimal ]
+                                                                 [ xsd:maxInclusive "5.0"^^xsd:decimal ]
+                                                               )
+                                         ]
+                       ] .
+
+# Metascore must be between 0 and 100
+:Movie rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasMetascore ;
+                         owl:allValuesFrom [ rdf:type rdfs:Datatype ;
+                                           owl:onDatatype xsd:integer ;
+                                           owl:withRestrictions ( [ xsd:minInclusive "0"^^xsd:integer ]
+                                                                 [ xsd:maxInclusive "100"^^xsd:integer ]
+                                                               )
+                                         ]
+                       ] .
+
+# Vote counts must be non-negative
+:Movie rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasVoteCount ;
+                         owl:allValuesFrom [ rdf:type rdfs:Datatype ;
+                                           owl:onDatatype xsd:integer ;
+                                           owl:withRestrictions ( [ xsd:minInclusive "0"^^xsd:integer ] )
+                                         ]
+                       ] .
+
+:Movie rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasTMDbVoteCount ;
+                         owl:allValuesFrom [ rdf:type rdfs:Datatype ;
+                                           owl:onDatatype xsd:integer ;
+                                           owl:withRestrictions ( [ xsd:minInclusive "0"^^xsd:integer ] )
+                                         ]
+                       ] .
+
+:Movie rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasIMDbVoteCount ;
+                         owl:allValuesFrom [ rdf:type rdfs:Datatype ;
+                                           owl:onDatatype xsd:integer ;
+                                           owl:withRestrictions ( [ xsd:minInclusive "0"^^xsd:integer ] )
+                                         ]
+                       ] .
+
+:Movie rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasRatingCount ;
+                         owl:allValuesFrom [ rdf:type rdfs:Datatype ;
+                                           owl:onDatatype xsd:integer ;
+                                           owl:withRestrictions ( [ xsd:minInclusive "0"^^xsd:integer ] )
+                                         ]
+                       ] .
+
+# Budget and BoxOffice must be non-negative
+:Movie rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasBudget ;
+                         owl:allValuesFrom [ rdf:type rdfs:Datatype ;
+                                           owl:onDatatype xsd:decimal ;
+                                           owl:withRestrictions ( [ xsd:minInclusive "0.0"^^xsd:decimal ] )
+                                         ]
+                       ] .
+
+:Movie rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasBoxOffice ;
+                         owl:allValuesFrom [ rdf:type rdfs:Datatype ;
+                                           owl:onDatatype xsd:decimal ;
+                                           owl:withRestrictions ( [ xsd:minInclusive "0.0"^^xsd:decimal ] )
+                                         ]
+                       ] .
+
+#================================================================
+# FUNCTIONAL PROPERTIES (UNIQUE VALUES)
+#================================================================
+
+# A movie has exactly one title
+:hasTitle rdf:type owl:FunctionalProperty .
+
+# A movie has exactly one original title
+:hasOriginalTitle rdf:type owl:FunctionalProperty .
+
+# A movie has exactly one release date
+:releaseDate rdf:type owl:FunctionalProperty .
+
+# A movie has exactly one runtime
+:runtime rdf:type owl:FunctionalProperty .
+
+# A person has exactly one name
+:hasName rdf:type owl:FunctionalProperty .
+
+# A cluster has exactly one ID
+:clusterID rdf:type owl:FunctionalProperty .
+
+# A cluster has exactly one label
+:clusterLabel rdf:type owl:FunctionalProperty .
+
+# A cluster has exactly one size
+:clusterSize rdf:type owl:FunctionalProperty .
+
+# External IDs are functional (a movie has at most one ID per source)
+:hasIMDbID rdf:type owl:FunctionalProperty .
+:hasTMDbID rdf:type owl:FunctionalProperty .
+:hasPosterUrl rdf:type owl:FunctionalProperty .
+:hasBackdropUrl rdf:type owl:FunctionalProperty .
+
+# Financial values are functional
+:hasBudget rdf:type owl:FunctionalProperty .
+:hasBoxOffice rdf:type owl:FunctionalProperty .
+
+# Aggregate metrics are functional (single value per movie)
+:hasPopularity rdf:type owl:FunctionalProperty .
+:hasVoteCount rdf:type owl:FunctionalProperty .
+:hasAverageRating rdf:type owl:FunctionalProperty .
+:hasRatingCount rdf:type owl:FunctionalProperty .
+:hasTMDbRating rdf:type owl:FunctionalProperty .
+:hasTMDbVoteCount rdf:type owl:FunctionalProperty .
+:hasIMDbRating rdf:type owl:FunctionalProperty .
+:hasIMDbVoteCount rdf:type owl:FunctionalProperty .
+:hasMetascore rdf:type owl:FunctionalProperty .
+:hasOriginalLanguage rdf:type owl:FunctionalProperty .
+
+# Entity identifier attributes are functional
+# genreName is functional: exactly one canonical (English, untagged) name per genre,
+# matching the ABox (movies_data.ttl). Translations are rdfs:label with language tags.
+:genreName rdf:type owl:FunctionalProperty .
+:companyName rdf:type owl:FunctionalProperty .
+
+#================================================================
+# DISJOINT CLASSES (MUTUALLY EXCLUSIVE)
+#================================================================
+
+# Movie types are disjoint
+:FeatureFilm owl:disjointWith :Documentary ,
+                               :ShortFilm ,
+                               :AnimatedFilm .
+
+:Documentary owl:disjointWith :ShortFilm ,
+                               :AnimatedFilm .
+
+:ShortFilm owl:disjointWith :AnimatedFilm .
+
+# Award types are disjoint
+:FilmAward owl:disjointWith :PersonAward .
+
+# Tones are mutually disjoint
+:DramaticTone owl:disjointWith :ComedyTone ,
+                                :SuspensefulTone ,
+                                :RomanticTone ,
+                                :DarkTone .
+
+:ComedyTone owl:disjointWith :SuspensefulTone ,
+                              :RomanticTone ,
+                              :DarkTone .
+
+:SuspensefulTone owl:disjointWith :RomanticTone ,
+                                   :DarkTone .
+
+:RomanticTone owl:disjointWith :DarkTone .
+
+# Creative and acting roles are different types
+:ActingRole owl:disjointWith :CreativeRole .
+
+# MainGenre and Subgenre are disjoint
+:MainGenre owl:disjointWith :Subgenre .
+
+# Historical periods are disjoint
+:Contemporary owl:disjointWith :Historical ,
+                                :Futuristic .
+
+:Historical owl:disjointWith :Futuristic .
+
+# Age categories are disjoint
+:GeneralAudience owl:disjointWith :ParentalGuidance ,
+                                   :Teen ,
+                                   :Mature ,
+                                   :AdultOnly .
+
+:ParentalGuidance owl:disjointWith :Teen ,
+                                    :Mature ,
+                                    :AdultOnly .
+
+:Teen owl:disjointWith :Mature ,
+                        :AdultOnly .
+
+:Mature owl:disjointWith :AdultOnly .
+
+# Main ontology classes are mutually disjoint (AllDisjointClasses)
+[] rdf:type owl:AllDisjointClasses ;
+   owl:members ( :Movie :Person :Attribute :Role
+                 :ProductionCompany :Certification :Award
+                 :AwardParticipation :MovieCluster ) .
+
+# Person subclasses are mutually disjoint
+[] rdf:type owl:AllDisjointClasses ;
+   owl:members ( :Director :Actor :Producer :Screenwriter
+                 :Cinematographer :Composer :Editor ) .
+
+# Rating subclasses are mutually disjoint
+[] rdf:type owl:AllDisjointClasses ;
+   owl:members ( :CriticRating :UserRating :AggregateRating ) .
+
+# NarrativeElement subclasses are mutually disjoint
+[] rdf:type owl:AllDisjointClasses ;
+   owl:members ( :Theme :Tone :PlotStructure ) .
+
+#================================================================
+# TRANSITIVE PROPERTIES (For inference)
+#================================================================
+
+# If A is similar to B, and B is similar to C, then A is similar to C
+# (Commented out because it may generate too many inferences in GraphRAG)
+# :isSimilarTo rdf:type owl:TransitiveProperty .
+
+#================================================================
+# COMPLEX SEMANTIC CONSTRAINTS
+#================================================================
+
+# A Director must have directed at least one movie
+:Director rdfs:subClassOf [ rdf:type owl:Restriction ;
+                            owl:onProperty :isDirectorOf ;
+                            owl:minCardinality "1"^^xsd:nonNegativeInteger
+                          ] .
+
+# An Actor must have acted in at least one movie
+:Actor rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :isActorIn ;
+                         owl:minCardinality "1"^^xsd:nonNegativeInteger
+                       ] .
+
+# A ProductionCompany must have produced at least one movie
+:ProductionCompany rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                     owl:onProperty :producedMovie ;
+                                     owl:minCardinality "1"^^xsd:nonNegativeInteger
+                                   ] .
+
+# A Genre must be associated with at least one movie
+:Genre rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :isGenreOf ;
+                         owl:minCardinality "1"^^xsd:nonNegativeInteger
+                       ] .
+
+# A person MUST have exactly one name
+:Person rdfs:subClassOf [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasName ;
+                          owl:cardinality "1"^^xsd:nonNegativeInteger
+                        ] .
+
+# A genre MUST have exactly one name
+:Genre rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :genreName ;
+                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                       ] .
+
+# A company MUST have exactly one name
+:ProductionCompany rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                     owl:onProperty :companyName ;
+                                     owl:cardinality "1"^^xsd:nonNegativeInteger
+                                   ] .
+
+# A movie can have at most one runtime
+:Movie rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :runtime ;
+                         owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                       ] .
+
+#================================================================
+# GRAPHRAG CONSTRAINTS
+#================================================================
+
+# A movie with plotSummary should have hasContextualDescription
+# (To ensure RAG has enriched context)
+:Movie rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasPlotSummary ;
+                         owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                       ] .
+
+:Movie rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasContextualDescription ;
+                         owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                       ] .
+
+# A movie can belong to multiple clusters (multi-level hierarchy)
+# But should belong to at least one cluster for efficient GraphRAG
+# (Commented out to allow movies without a cluster during initial construction)
+# :Movie rdfs:subClassOf [ rdf:type owl:Restriction ;
+#                          owl:onProperty :belongsToCluster ;
+#                          owl:minCardinality "1"^^xsd:nonNegativeInteger
+#                        ] .
+
+#################################################################
+#    Example Instances (Optional - for testing)
+#################################################################
+
+# Genre examples
+:Action rdf:type :MainGenre ;
+    :genreName "Action" ;
+    rdfs:label "Action"@en ,
+               "Acción"@es ;
+    :genreDescription "High-energy films featuring physical stunts and chases"@en .
+
+:Drama rdf:type :MainGenre ;
+    :genreName "Drama" ;
+    rdfs:label "Drama"@en ,
+               "Drama"@es ;
+    :genreDescription "Character-driven stories with emotional depth"@en .
+
+:Comedy rdf:type :MainGenre ;
+    :genreName "Comedy" ;
+    rdfs:label "Comedy"@en ,
+               "Comedia"@es ;
+    :genreDescription "Films designed to provoke laughter"@en .
+
+:SciFi rdf:type :MainGenre ;
+    :genreName "Science Fiction" ;
+    rdfs:label "Science Fiction"@en ,
+               "Ciencia Ficción"@es ;
+    :genreDescription "Speculative fiction based on scientific concepts"@en .
+
+:Horror rdf:type :MainGenre ;
+    :genreName "Horror" ;
+    rdfs:label "Horror"@en ,
+               "Terror"@es ;
+    :genreDescription "Films designed to frighten and invoke fear"@en .
+
+# Tone examples
+:DramaticToneInstance rdf:type :DramaticTone ;
+    :toneName "Dramatic"@en ,
+               "Dramático"@es ;
+    :toneIntensity "0.8"^^xsd:float .
+
+:ComedyToneInstance rdf:type :ComedyTone ;
+    :toneName "Comedy"@en ,
+               "Cómico"@es ;
+    :toneIntensity "0.7"^^xsd:float .
+
+# Age rating examples
+:PG rdf:type :ParentalGuidance ;
+    :ratingCode "PG" ;
+    :ratingDescription "Parental Guidance Suggested"@en ;
+    :minimumAge "0"^^xsd:integer .
+
+:PG13 rdf:type :Teen ;
+    :ratingCode "PG-13" ;
+    :ratingDescription "Parents Strongly Cautioned"@en ;
+    :minimumAge "13"^^xsd:integer .
+
+:R rdf:type :Mature ;
+    :ratingCode "R" ;
+    :ratingDescription "Restricted"@en ;
+    :minimumAge "17"^^xsd:integer .
+
+# Award examples
+:Oscar_BestPicture rdf:type :BestPicture ;
+    :awardName "Academy Award for Best Picture"@en ;
+    :awardingBody "Academy of Motion Picture Arts and Sciences" ;
+    :awardPrestige "1.0"^^xsd:float .
+
+:Oscar_BestDirector rdf:type :BestDirector ;
+    :awardName "Academy Award for Best Director"@en ;
+    :awardingBody "Academy of Motion Picture Arts and Sciences" ;
+    :awardPrestige "0.95"^^xsd:float .
+
+# Country examples
+:USA rdf:type :CountryOfOrigin ;
+    :countryName "United States"@en ,
+                 "Estados Unidos"@es ;
+    :countryCode "US" .
+
+:UK rdf:type :CountryOfOrigin ;
+    :countryName "United Kingdom"@en ,
+                 "Reino Unido"@es ;
+    :countryCode "GB" .
+
+:France rdf:type :CountryOfOrigin ;
+    :countryName "France"@en ,
+                 "Francia"@es ;
+    :countryCode "FR" .
+
+# Language examples
+:English rdf:type :Language ;
+    :languageName "English"@en ,
+                  "Inglés"@es ;
+    :languageCode "en" .
+
+:Spanish rdf:type :Language ;
+    :languageName "Spanish"@en ,
+                  "Español"@es ;
+    :languageCode "es" .
+
+:French rdf:type :Language ;
+    :languageName "French"@en ,
+                  "Francés"@es ;
+    :languageCode "fr" .
+
+# Historical period examples
+:ModernEra rdf:type :Contemporary ;
+    :periodName "Modern Era"@en ,
+                "Era Moderna"@es ;
+    :periodStartYear "2000"^^xsd:integer .
+
+:GoldenAgeOfHollywood rdf:type :Historical ;
+    :periodName "Golden Age of Hollywood"@en ;
+    :periodStartYear "1930"^^xsd:integer ;
+    :periodEndYear "1960"^^xsd:integer .
+
+#################################################################
+#    Anotaciones Adicionales
+#################################################################
+
+<http://www.semanticweb.org/movierecommendation/ontologies/2025/movie-ontology>
+    rdfs:comment """
+    Cinematographic domain ontology designed for contextualized recommendation systems.
+
+    Key features:
+    - Multidimensional modeling of cinematographic content
+    - Integration with Linked Open Data vocabularies (Schema.org, DBpedia, FOAF)
+    - Support for narrative, cultural, and technical elements
+    - Bridge properties for integration with context-ontology.ttl
+    - Extensibility through ontological design patterns
+
+    Author: Luis Fernando Hernández Solís
+    Institution: Universidad del Valle - Escuela de Ingeniería de Sistemas y Computación
+    Year: 2026
+
+    """@en .
+
+

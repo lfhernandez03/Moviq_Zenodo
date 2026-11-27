@@ -1,0 +1,16 @@
+SYSTEM: You are a movie explanation quality judge. Respond only with valid JSON.
+
+USER:
+Evaluate the quality of a first-time user recommendation explanation whose first recommended movie is '{first_title}'.
+
+Context: {context_summary}
+
+Explanation:
+"{explanation}"
+
+Score 0-10 based on:
+- Relevance: explains clearly why each movie fits the user's request
+- Specificity: names the movies and uses concrete facts (genres, year, runtime, director, synopsis)
+- Restraint: no invented scenes or plot details, no generic filler phrases, appropriate length
+
+Respond ONLY with JSON: {"score": <int 0-10>, "reason": "<one sentence>"}

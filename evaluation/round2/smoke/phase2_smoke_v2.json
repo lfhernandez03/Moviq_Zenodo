@@ -1,0 +1,1307 @@
+{
+  "run": "phase2_smoke",
+  "timestamp": "2026-11-24T15:29:55.498630+00:00",
+  "git_commit": "d5c8863e62d2acab1dd20b505bdf82b029559e47",
+  "git_dirty": true,
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "low",
+  "seed": 42,
+  "temperatures": {
+    "extraction": 0.1,
+    "narrative": 0.2,
+    "judge": 0.1
+  },
+  "strict": true,
+  "results": [
+    {
+      "query": "An animated movie to watch with young children",
+      "user_id": "__round2_smoke_1e7006017f",
+      "valid": true,
+      "response": {
+        "query": "An animated movie to watch with young children",
+        "isColdStart": true,
+        "contextExtracted": {
+          "mood": null,
+          "companion": "family",
+          "has_children": true,
+          "children_age_hint": "young",
+          "energy": null,
+          "genres": [
+            "Animation",
+            "Family"
+          ],
+          "runtime_max": null,
+          "exclusions": [],
+          "confidence": 0.9,
+          "time_of_day": "afternoon",
+          "time_of_day_query": null,
+          "year_range": null,
+          "extraction_source": "llm"
+        },
+        "kidFilterApplied": true,
+        "strategyUsed": "ontology_companion_only+genre_filter",
+        "strategyAttempts": [
+          {
+            "name": "ontology_companion_only",
+            "rows": 40,
+            "uniqueMovies": 27,
+            "error": null
+          },
+          {
+            "name": "genre_filter",
+            "rows": 40,
+            "uniqueMovies": 27,
+            "error": null
+          }
+        ],
+        "rdfGenerated": "",
+        "sparqlQuery": "PREFIX movie: <http://www.semanticweb.org/movierecommendation/ontologies/2025/movie-ontology#>\nPREFIX bridge: <http://www.semanticweb.org/movierecommendation/ontologies/2025/bridge-ontology#>\nPREFIX schema1: <http://schema.org/>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\n\nSELECT DISTINCT ?movie ?title ?genreName ?runtime ?rating ?posterUrl\n                ?releaseDate ?compatibilityScore ?moodMatchScore ?socialMatchScore\n                ?energyMatchScore ?timeMatchScore ?kidFriendly\nWHERE {\n  ?movie rdf:type movie:FeatureFilm ;\n         movie:hasTitle ?title .\n  ?movie movie:hasMainGenre/movie:genreName ?genreName .\n  OPTIONAL { ?movie movie:runtime ?runtime }\n  OPTIONAL { ?movie movie:hasRating ?rating }\n  OPTIONAL { ?movie schema1:image ?posterUrl }\n  OPTIONAL { ?movie movie:releaseDate ?releaseDate }\n  OPTIONAL { ?movie bridge:compatibilityScore ?compatibilityScore }\n  OPTIONAL { ?movie bridge:moodMatchScore ?moodMatchScore }\n  OPTIONAL { ?movie bridge:socialMatchScore ?socialMatchScore }\n  OPTIONAL { ?movie bridge:energyMatchScore ?energyMatchScore }\n  OPTIONAL { ?movie bridge:timeMatchScore ?timeMatchScore }\n  OPTIONAL { ?movie bridge:isKidFriendly ?kidFriendly }\n  ?movie bridge:compatibleCompanion \"family_with_kids\" .\n  FILTER(?genreName IN (\"Animation\", \"Children\"))\n  ?movie bridge:isKidFriendly true .\n}\nORDER BY DESC(?compatibilityScore) DESC(?rating)\nLIMIT 40",
+        "moviesFound": 40,
+        "poolSize": 27,
+        "contextPoolStats": {
+          "pool_size": 27,
+          "dimensions_present": [
+            "companion"
+          ],
+          "n_c_below_1": 0,
+          "n_c_zero": 0,
+          "unmatched_by_dimension": {}
+        },
+        "mmrLambda": 0.45,
+        "moviesWithScores": [
+          {
+            "title": "WALL·E",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 97,
+            "genreName": "Animation",
+            "releaseDate": "2008",
+            "averageRating": 4.0576925,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 1.0,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": true,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_60069_WALLE",
+            "genres": [
+              "Adventure",
+              "Animation",
+              "Children",
+              "Romance",
+              "Sci-Fi"
+            ],
+            "directors": [
+              "Andrew Stanton"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "voteCount": 104,
+            "ratingBayes": 4.019260148283994,
+            "contextScore": 1.0,
+            "contextMatched": [
+              "companion"
+            ],
+            "contextPresent": [
+              "companion"
+            ],
+            "score": 0.8411556088970397,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.803852,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.5,
+              "novelty": 0.5,
+              "rating_raw": 0.811538,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          },
+          {
+            "title": "Paddington",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 95,
+            "genreName": "Children",
+            "releaseDate": "2014",
+            "averageRating": 4.0,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 1.0,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": true,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_117887_Paddington",
+            "genres": [
+              "Children",
+              "Comedy"
+            ],
+            "directors": [
+              "Paul King"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "voteCount": 4,
+            "ratingBayes": 3.679759717317277,
+            "contextScore": 1.0,
+            "contextMatched": [
+              "companion"
+            ],
+            "contextPresent": [
+              "companion"
+            ],
+            "score": 0.8374522497057033,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.735952,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.666667,
+              "novelty": 0.5,
+              "rating_raw": 0.8,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          },
+          {
+            "title": "It's a Wonderful Life",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 129,
+            "genreName": "Children",
+            "releaseDate": "1946",
+            "averageRating": 4.034483,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 1.0,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": true,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_953_Its_a_Wonderful_Life",
+            "genres": [
+              "Children",
+              "Drama",
+              "Fantasy",
+              "Romance"
+            ],
+            "directors": [
+              "Frank Capra"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "voteCount": 58,
+            "ratingBayes": 3.9720777364819284,
+            "contextScore": 1.0,
+            "contextMatched": [
+              "companion"
+            ],
+            "contextPresent": [
+              "companion"
+            ],
+            "score": 0.7883246641889157,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.794416,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.0,
+              "novelty": 0.5,
+              "rating_raw": 0.806897,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          },
+          {
+            "title": "Spirited Away (Sen to Chihiro no kamikakushi)",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 122,
+            "genreName": "Animation",
+            "releaseDate": "2001",
+            "averageRating": 4.1551723,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 0.75,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": true,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_5618_Spirited_Away_Sen_to_Chihiro_no_kamikakushi",
+            "genres": [
+              "Adventure",
+              "Animation",
+              "Fantasy"
+            ],
+            "directors": [
+              "Hayao Miyazaki"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "voteCount": 87,
+            "ratingBayes": 4.101653754819025,
+            "contextScore": 1.0,
+            "contextMatched": [
+              "companion"
+            ],
+            "contextPresent": [
+              "companion"
+            ],
+            "score": 0.826654780844697,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.820331,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.305556,
+              "novelty": 0.5,
+              "rating_raw": 0.831034,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          },
+          {
+            "title": "Fantastic Mr. Fox",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 87,
+            "genreName": "Animation",
+            "releaseDate": "2009",
+            "averageRating": 4.0833335,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 1.0,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": true,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_72226_Fantastic_Mr_Fox",
+            "genres": [
+              "Adventure",
+              "Animation",
+              "Children",
+              "Comedy",
+              "Crime"
+            ],
+            "directors": [
+              "Wes Anderson"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "voteCount": 18,
+            "ratingBayes": 3.9098892156848972,
+            "contextScore": 1.0,
+            "contextMatched": [
+              "companion"
+            ],
+            "contextPresent": [
+              "companion"
+            ],
+            "score": 0.8373711307188716,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.781978,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.527778,
+              "novelty": 0.5,
+              "rating_raw": 0.816667,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          }
+        ],
+        "explanation": "**WALL·E** is a 2008 adventure‑animation film directed by Andrew Stanton that is marked as kid‑friendly, making it perfect for a family viewing with young children. Its blend of adventure, sci‑fi and gentle romance offers an engaging story while staying accessible to kids. **Spirited Away (Sen to Chihiro no kamikakushi)**, a 2001 animation directed by Hayao Miyazaki, adds a fantasy adventure flavor, introducing imaginative worlds that capture children’s curiosity. The film’s magical setting and adventure genre provide a different tone from the more futuristic feel of WALL·E. **Fantastic Mr. Fox** (2009), directed by Wes Anderson, combines adventure, animation and comedy, delivering a light‑hearted, witty tale that appeals to both kids and adults. Together these three movies cover a variety of genres—adventure, sci‑fi, fantasy, and comedy—while all being animated and suitable for young children, giving your family a diverse and enjoyable viewing experience.",
+        "narrativeQuality": {
+          "source": "llm",
+          "judgeScore": 0.9,
+          "judgeStatus": "ok",
+          "approved": true,
+          "staticIssues": [],
+          "regenerations": []
+        },
+        "narrativeVerification": {
+          "supported": true,
+          "unsupportedClaims": [],
+          "titlesMentioned": [
+            "WALL·E",
+            "Spirited Away (Sen to Chihiro no kamikakushi)",
+            "Fantastic Mr. Fox"
+          ],
+          "nSentences": 6,
+          "reverified": true
+        },
+        "llm": {
+          "model": "openai/gpt-oss-120b",
+          "seed": 42,
+          "reasoningEffort": "low",
+          "temperatures": {
+            "extraction": 0.1,
+            "narrative": 0.2,
+            "judge": 0.1
+          },
+          "calls": 3,
+          "failedCalls": 0,
+          "callLog": [
+            {
+              "stage": "extraction",
+              "model": "openai/gpt-oss-120b",
+              "temperature": 0.1,
+              "seed": 42,
+              "reasoning_effort": "low",
+              "max_tokens": 1324,
+              "ok": true,
+              "latency_ms": 1113,
+              "error": null,
+              "finish_reason": "stop",
+              "prompt_tokens": 1431,
+              "completion_tokens": 151
+            },
+            {
+              "stage": "narrative",
+              "model": "openai/gpt-oss-120b",
+              "temperature": 0.2,
+              "seed": 42,
+              "reasoning_effort": "low",
+              "max_tokens": 1724,
+              "ok": true,
+              "latency_ms": 1137,
+              "error": null,
+              "finish_reason": "stop",
+              "prompt_tokens": 1161,
+              "completion_tokens": 285
+            },
+            {
+              "stage": "judge",
+              "model": "openai/gpt-oss-120b",
+              "temperature": 0.1,
+              "seed": 42,
+              "reasoning_effort": "low",
+              "max_tokens": 1124,
+              "ok": true,
+              "latency_ms": 557,
+              "error": null,
+              "finish_reason": "stop",
+              "prompt_tokens": 449,
+              "completion_tokens": 66
+            }
+          ]
+        },
+        "executionTimeMs": 3611,
+        "timingsMs": {
+          "extraction": 1155,
+          "profile": 38,
+          "sparql": 349,
+          "scoring": 202,
+          "metrics": 0,
+          "narrative": 1708,
+          "verification": 156,
+          "total": 3611
+        },
+        "metrics": {
+          "ild": 0.6,
+          "graphDiversityScore": 0.0,
+          "semanticPrecision": 1.0,
+          "coldStartThreshold": 5,
+          "movieCount": 5,
+          "novelty": 0.5,
+          "ontoRecall": 0.18518518518518517
+        },
+        "narrativeVerification_initial": {
+          "supported": false,
+          "unsupportedClaims": [
+            {
+              "type": "year_mismatch",
+              "claim": "2009",
+              "sentence": "Fox** (2009), directed by Wes Anderson, combines adventure, animation and comedy, delivering a light-hearted, witty tale that appeals to both kids and adults."
+            },
+            {
+              "type": "director_mismatch",
+              "claim": "Wes Anderson",
+              "sentence": "Fox** (2009), directed by Wes Anderson, combines adventure, animation and comedy, delivering a light-hearted, witty tale that appeals to both kids and adults."
+            }
+          ],
+          "titlesMentioned": [
+            "WALL·E",
+            "Spirited Away (Sen to Chihiro no kamikakushi)",
+            "Fantastic Mr. Fox"
+          ],
+          "nSentences": 7
+        }
+      }
+    },
+    {
+      "query": "A historical drama from the 90s, something deep",
+      "user_id": "__round2_smoke_50b8a3113e",
+      "valid": true,
+      "response": {
+        "query": "A historical drama from the 90s, something deep",
+        "isColdStart": true,
+        "contextExtracted": {
+          "mood": "sad",
+          "companion": null,
+          "has_children": false,
+          "children_age_hint": null,
+          "energy": null,
+          "genres": [
+            "Drama"
+          ],
+          "runtime_max": null,
+          "exclusions": [],
+          "confidence": 0.9,
+          "time_of_day": "afternoon",
+          "time_of_day_query": null,
+          "year_range": [
+            1990,
+            1999
+          ],
+          "extraction_source": "llm"
+        },
+        "kidFilterApplied": false,
+        "strategyUsed": "ontology_mood_only",
+        "strategyAttempts": [
+          {
+            "name": "ontology_mood_only",
+            "rows": 40,
+            "uniqueMovies": 40,
+            "error": null
+          }
+        ],
+        "rdfGenerated": "",
+        "sparqlQuery": "PREFIX movie: <http://www.semanticweb.org/movierecommendation/ontologies/2025/movie-ontology#>\nPREFIX bridge: <http://www.semanticweb.org/movierecommendation/ontologies/2025/bridge-ontology#>\nPREFIX schema1: <http://schema.org/>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\n\nSELECT DISTINCT ?movie ?title ?genreName ?runtime ?rating ?posterUrl\n                ?releaseDate ?compatibilityScore ?moodMatchScore ?socialMatchScore\n                ?energyMatchScore ?timeMatchScore ?kidFriendly\nWHERE {\n  ?movie rdf:type movie:FeatureFilm ;\n         movie:hasTitle ?title .\n  ?movie movie:hasMainGenre/movie:genreName ?genreName .\n  OPTIONAL { ?movie movie:runtime ?runtime }\n  OPTIONAL { ?movie movie:hasRating ?rating }\n  OPTIONAL { ?movie schema1:image ?posterUrl }\n  OPTIONAL { ?movie movie:releaseDate ?releaseDate }\n  OPTIONAL { ?movie bridge:compatibilityScore ?compatibilityScore }\n  OPTIONAL { ?movie bridge:moodMatchScore ?moodMatchScore }\n  OPTIONAL { ?movie bridge:socialMatchScore ?socialMatchScore }\n  OPTIONAL { ?movie bridge:energyMatchScore ?energyMatchScore }\n  OPTIONAL { ?movie bridge:timeMatchScore ?timeMatchScore }\n  OPTIONAL { ?movie bridge:isKidFriendly ?kidFriendly }\n  ?movie bridge:compatibleMood \"sad\" .\n  FILTER(?genreName IN (\"Drama\"))\n  FILTER(BOUND(?releaseDate) && YEAR(?releaseDate) >= 1990 && YEAR(?releaseDate) <= 1999)\n}\nORDER BY DESC(?compatibilityScore) DESC(?rating)\nLIMIT 40",
+        "moviesFound": 40,
+        "poolSize": 40,
+        "contextPoolStats": {
+          "pool_size": 40,
+          "dimensions_present": [
+            "mood"
+          ],
+          "n_c_below_1": 0,
+          "n_c_zero": 0,
+          "unmatched_by_dimension": {}
+        },
+        "mmrLambda": 0.45,
+        "moviesWithScores": [
+          {
+            "title": "Fight Club",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 139,
+            "genreName": "Drama",
+            "releaseDate": "1999",
+            "averageRating": 4.272936,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 0.75,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": false,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_2959_Fight_Club",
+            "genres": [
+              "Action",
+              "Crime",
+              "Drama",
+              "Thriller"
+            ],
+            "directors": [
+              "David Fincher"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "voteCount": 218,
+            "ratingBayes": 4.246270639857554,
+            "contextScore": 1.0,
+            "contextMatched": [
+              "mood"
+            ],
+            "contextPresent": [
+              "mood"
+            ],
+            "score": 0.8297762383914532,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.849254,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.25,
+              "novelty": 0.5,
+              "rating_raw": 0.854587,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          },
+          {
+            "title": "Arizona Dream",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 142,
+            "genreName": "Drama",
+            "releaseDate": "1993",
+            "averageRating": 4.25,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 1.0,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": false,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_8254_Arizona_Dream",
+            "genres": [
+              "Comedy",
+              "Drama",
+              "Fantasy",
+              "Romance"
+            ],
+            "directors": [
+              "Emir Kusturica"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "voteCount": 6,
+            "ratingBayes": 3.832651186271952,
+            "contextScore": 1.0,
+            "contextMatched": [
+              "mood"
+            ],
+            "contextPresent": [
+              "mood"
+            ],
+            "score": 0.7882924045096504,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.76653,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.083333,
+              "novelty": 0.5,
+              "rating_raw": 0.85,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          },
+          {
+            "title": "Schindler's List",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 195,
+            "genreName": "Drama",
+            "releaseDate": "1993",
+            "averageRating": 4.225,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 0.75,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": false,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_527_Schindlers_List",
+            "genres": [
+              "Drama",
+              "War"
+            ],
+            "directors": [
+              "Steven Spielberg"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "voteCount": 220,
+            "ratingBayes": 4.200250511437751,
+            "contextScore": 1.0,
+            "contextMatched": [
+              "mood"
+            ],
+            "contextPresent": [
+              "mood"
+            ],
+            "score": 0.8103483640195984,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.84005,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.083333,
+              "novelty": 0.5,
+              "rating_raw": 0.845,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          },
+          {
+            "title": "Neon Genesis Evangelion: The End of Evangelion (Shin seiki Evangelion Gekijô-ban: Air/Magokoro wo, kimi ni)",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 90,
+            "genreName": "Drama",
+            "releaseDate": "1997",
+            "averageRating": 4.3,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 1.0,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": false,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_27156_Neon_Genesis_Evangelion_The_End_of_Evangelion_Shin_seiki_Evangelion_Gekij%C3%B4-ban_AirMagokoro_wo_kimi_ni",
+            "genres": [
+              "Action",
+              "Animation",
+              "Drama",
+              "Fantasy",
+              "Sci-Fi"
+            ],
+            "directors": [
+              "Hideaki Anno"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "voteCount": 5,
+            "ratingBayes": 3.8197782006005636,
+            "contextScore": 1.0,
+            "contextMatched": [
+              "mood"
+            ],
+            "contextPresent": [
+              "mood"
+            ],
+            "score": 0.7986311364804782,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.763956,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.194444,
+              "novelty": 0.5,
+              "rating_raw": 0.86,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          },
+          {
+            "title": "Lamerica",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 120,
+            "genreName": "Drama",
+            "releaseDate": "1994",
+            "averageRating": 5.0,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 1.0,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": false,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_53_Lamerica",
+            "genres": [
+              "Adventure",
+              "Drama"
+            ],
+            "directors": [
+              "Gianni Amelio"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "voteCount": 2,
+            "ratingBayes": 3.8157116607807327,
+            "contextScore": 1.0,
+            "contextMatched": [
+              "mood"
+            ],
+            "contextPresent": [
+              "mood"
+            ],
+            "score": 0.7900538107579551,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.763142,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.111111,
+              "novelty": 0.5,
+              "rating_raw": 1.0,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          }
+        ],
+        "explanation": "**Schindler's List** is a 1993 drama set during World War II, making it a true historical drama from the 1990s. Its deep, somber tone matches the requested sad mood, and the film’s focus on the moral complexities of Oskar Schindler’s actions provides the profound, thought‑provoking experience you’re looking for. Directed by Steven Spielberg, the movie runs 195 minutes, giving ample time to explore its weighty themes. While the other titles in the database cover a wide range of genres—from action‑thriller (**Fight Club**) to fantasy‑drama (**Arizona Dream**) and sci‑fi animation (**Neon Genesis Evangelion: The End of Evangelion**)—**Schindler's List** is the only one that fulfills the specific criteria of a historical drama from the 1990s with a deep, sad atmosphere.",
+        "narrativeQuality": {
+          "source": "llm",
+          "judgeScore": 0.8,
+          "judgeStatus": "ok",
+          "approved": true,
+          "staticIssues": [],
+          "regenerations": []
+        },
+        "narrativeVerification": {
+          "supported": true,
+          "unsupportedClaims": [],
+          "titlesMentioned": [
+            "Fight Club",
+            "Arizona Dream",
+            "Schindler's List",
+            "Neon Genesis Evangelion: The End of Evangelion (Shin seiki Evangelion Gekijô-ban: Air/Magokoro wo, kimi ni)"
+          ],
+          "nSentences": 4,
+          "reverified": true
+        },
+        "llm": {
+          "model": "openai/gpt-oss-120b",
+          "seed": 42,
+          "reasoningEffort": "low",
+          "temperatures": {
+            "extraction": 0.1,
+            "narrative": 0.2,
+            "judge": 0.1
+          },
+          "calls": 3,
+          "failedCalls": 0,
+          "callLog": [
+            {
+              "stage": "extraction",
+              "model": "openai/gpt-oss-120b",
+              "temperature": 0.1,
+              "seed": 42,
+              "reasoning_effort": "low",
+              "max_tokens": 1324,
+              "ok": true,
+              "latency_ms": 949,
+              "error": null,
+              "finish_reason": "stop",
+              "prompt_tokens": 1434,
+              "completion_tokens": 151
+            },
+            {
+              "stage": "narrative",
+              "model": "openai/gpt-oss-120b",
+              "temperature": 0.2,
+              "seed": 42,
+              "reasoning_effort": "low",
+              "max_tokens": 1724,
+              "ok": true,
+              "latency_ms": 1138,
+              "error": null,
+              "finish_reason": "stop",
+              "prompt_tokens": 1020,
+              "completion_tokens": 327
+            },
+            {
+              "stage": "judge",
+              "model": "openai/gpt-oss-120b",
+              "temperature": 0.1,
+              "seed": 42,
+              "reasoning_effort": "low",
+              "max_tokens": 1124,
+              "ok": true,
+              "latency_ms": 1047,
+              "error": null,
+              "finish_reason": "stop",
+              "prompt_tokens": 426,
+              "completion_tokens": 96
+            }
+          ]
+        },
+        "executionTimeMs": 3385,
+        "timingsMs": {
+          "extraction": 953,
+          "profile": 27,
+          "sparql": 112,
+          "scoring": 77,
+          "metrics": 0,
+          "narrative": 2197,
+          "verification": 17,
+          "total": 3385
+        },
+        "metrics": {
+          "ild": 0.0,
+          "graphDiversityScore": 0.0,
+          "semanticPrecision": 1.0,
+          "coldStartThreshold": 5,
+          "movieCount": 5,
+          "novelty": 0.5,
+          "ontoRecall": 0.125
+        },
+        "narrativeVerification_initial": {
+          "supported": true,
+          "unsupportedClaims": [],
+          "titlesMentioned": [
+            "Fight Club",
+            "Arizona Dream",
+            "Schindler's List",
+            "Neon Genesis Evangelion: The End of Evangelion (Shin seiki Evangelion Gekijô-ban: Air/Magokoro wo, kimi ni)"
+          ],
+          "nSentences": 4
+        }
+      }
+    },
+    {
+      "query": "A suspense thriller to watch alone late at night",
+      "user_id": "__round2_smoke_cd68db2546",
+      "valid": true,
+      "response": {
+        "query": "A suspense thriller to watch alone late at night",
+        "isColdStart": true,
+        "contextExtracted": {
+          "mood": "nervous",
+          "companion": "alone",
+          "has_children": false,
+          "children_age_hint": null,
+          "energy": null,
+          "genres": [
+            "Thriller"
+          ],
+          "runtime_max": null,
+          "exclusions": [],
+          "confidence": 0.9,
+          "time_of_day": "afternoon",
+          "time_of_day_query": "night",
+          "year_range": null,
+          "extraction_source": "llm"
+        },
+        "kidFilterApplied": false,
+        "strategyUsed": "ontology_full+ontology_mood_companion",
+        "strategyAttempts": [
+          {
+            "name": "ontology_full",
+            "rows": 30,
+            "uniqueMovies": 30,
+            "error": null
+          },
+          {
+            "name": "ontology_mood_companion",
+            "rows": 40,
+            "uniqueMovies": 40,
+            "error": null
+          }
+        ],
+        "rdfGenerated": "",
+        "sparqlQuery": "PREFIX movie: <http://www.semanticweb.org/movierecommendation/ontologies/2025/movie-ontology#>\nPREFIX bridge: <http://www.semanticweb.org/movierecommendation/ontologies/2025/bridge-ontology#>\nPREFIX schema1: <http://schema.org/>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\n\nSELECT DISTINCT ?movie ?title ?genreName ?runtime ?rating ?posterUrl\n                ?releaseDate ?compatibilityScore ?moodMatchScore ?socialMatchScore\n                ?energyMatchScore ?timeMatchScore ?kidFriendly\nWHERE {\n  ?movie rdf:type movie:FeatureFilm ;\n         movie:hasTitle ?title .\n  ?movie movie:hasMainGenre/movie:genreName ?genreName .\n  OPTIONAL { ?movie movie:runtime ?runtime }\n  OPTIONAL { ?movie movie:hasRating ?rating }\n  OPTIONAL { ?movie schema1:image ?posterUrl }\n  OPTIONAL { ?movie movie:releaseDate ?releaseDate }\n  OPTIONAL { ?movie bridge:compatibilityScore ?compatibilityScore }\n  OPTIONAL { ?movie bridge:moodMatchScore ?moodMatchScore }\n  OPTIONAL { ?movie bridge:socialMatchScore ?socialMatchScore }\n  OPTIONAL { ?movie bridge:energyMatchScore ?energyMatchScore }\n  OPTIONAL { ?movie bridge:timeMatchScore ?timeMatchScore }\n  OPTIONAL { ?movie bridge:isKidFriendly ?kidFriendly }\n  ?movie bridge:compatibleMood \"nervous\" .\n  ?movie bridge:compatibleCompanion \"alone\" .\n  FILTER(?genreName IN (\"Thriller\"))\n}\nORDER BY DESC(?compatibilityScore) DESC(?rating)\nLIMIT 30",
+        "moviesFound": 40,
+        "poolSize": 40,
+        "contextPoolStats": {
+          "pool_size": 40,
+          "dimensions_present": [
+            "mood",
+            "companion",
+            "time"
+          ],
+          "n_c_below_1": 0,
+          "n_c_zero": 0,
+          "unmatched_by_dimension": {}
+        },
+        "mmrLambda": 0.45,
+        "moviesWithScores": [
+          {
+            "title": "Cabin in the Woods, The",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 95,
+            "genreName": "Thriller",
+            "releaseDate": "2012",
+            "averageRating": 4.0227275,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 1.0,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": false,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_93840_Cabin_in_the_Woods_The",
+            "genres": [
+              "Comedy",
+              "Horror",
+              "Sci-Fi",
+              "Thriller"
+            ],
+            "directors": [
+              "Drew Goddard"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "voteCount": 22,
+            "ratingBayes": 3.8885707202602444,
+            "contextScore": 1.0,
+            "contextMatched": [
+              "mood",
+              "companion",
+              "time"
+            ],
+            "contextPresent": [
+              "mood",
+              "companion",
+              "time"
+            ],
+            "score": 0.8444253543267257,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.777714,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.611111,
+              "novelty": 0.5,
+              "rating_raw": 0.804546,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          },
+          {
+            "title": "Audition (Ôdishon)",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 115,
+            "genreName": "Thriller",
+            "releaseDate": "2000",
+            "averageRating": 3.75,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 1.0,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": false,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_27317_Audition_%C3%94dishon",
+            "genres": [
+              "Drama",
+              "Horror",
+              "Mystery",
+              "Romance",
+              "Thriller"
+            ],
+            "directors": [
+              "Takashi Miike"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "voteCount": 6,
+            "ratingBayes": 3.6183654719862375,
+            "contextScore": 1.0,
+            "contextMatched": [
+              "mood",
+              "companion",
+              "time"
+            ],
+            "contextPresent": [
+              "mood",
+              "companion",
+              "time"
+            ],
+            "score": 0.794879706096952,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.723673,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.277778,
+              "novelty": 0.5,
+              "rating_raw": 0.75,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          },
+          {
+            "title": "Silence of the Lambs, The",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 118,
+            "genreName": "Thriller",
+            "releaseDate": "1991",
+            "averageRating": 4.16129,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 0.75,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": false,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_593_Silence_of_the_Lambs_The",
+            "genres": [
+              "Crime",
+              "Horror",
+              "Thriller"
+            ],
+            "directors": [
+              "Jonathan Demme"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "voteCount": 279,
+            "ratingBayes": 4.1434042738948,
+            "contextScore": 1.0,
+            "contextMatched": [
+              "mood",
+              "companion",
+              "time"
+            ],
+            "contextPresent": [
+              "mood",
+              "companion",
+              "time"
+            ],
+            "score": 0.8013820342114657,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.828681,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.027778,
+              "novelty": 0.5,
+              "rating_raw": 0.832258,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          },
+          {
+            "title": "Sweeney Todd: The Demon Barber of Fleet Street",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 117,
+            "genreName": "Thriller",
+            "releaseDate": "2007",
+            "averageRating": 3.7166667,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 1.0,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": false,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_56757_Sweeney_Todd_The_Demon_Barber_of_Fleet_Street",
+            "genres": [
+              "Drama",
+              "Horror",
+              "Musical",
+              "Thriller"
+            ],
+            "directors": [
+              "Tim Burton"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "voteCount": 30,
+            "ratingBayes": 3.6751873054686137,
+            "contextScore": 1.0,
+            "contextMatched": [
+              "mood",
+              "companion",
+              "time"
+            ],
+            "contextPresent": [
+              "mood",
+              "companion",
+              "time"
+            ],
+            "score": 0.817733460550339,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.735037,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.472222,
+              "novelty": 0.5,
+              "rating_raw": 0.743333,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          },
+          {
+            "title": "Perfect Blue",
+            "posterUrl": "[omitted: TMDb content]",
+            "runtime": 81,
+            "genreName": "Thriller",
+            "releaseDate": "1998",
+            "averageRating": 4.2,
+            "compatibilityScore": 0.9,
+            "moodMatchScore": 0.9,
+            "socialMatchScore": 0.9,
+            "energyMatchScore": 0.9,
+            "timeMatchScore": 1.0,
+            "semanticScores": {
+              "overallCompatibility": 0.9
+            },
+            "kidFriendly": false,
+            "serendipityScore": 0.0,
+            "description": null,
+            "uri": "http://www.semanticweb.org/movierecommendation/data/movie/movie_2810_Perfect_Blue",
+            "genres": [
+              "Animation",
+              "Horror",
+              "Mystery",
+              "Thriller"
+            ],
+            "directors": [
+              "Satoshi Kon"
+            ],
+            "plotSummary": "[omitted: TMDb content]",
+            "voteCount": 5,
+            "ratingBayes": 3.781316662139025,
+            "contextScore": 1.0,
+            "contextMatched": [
+              "mood",
+              "companion",
+              "time"
+            ],
+            "contextPresent": [
+              "mood",
+              "companion",
+              "time"
+            ],
+            "score": 0.7991012219505637,
+            "scoreBranch": "C_semantic",
+            "scoreComponents": {
+              "rating": 0.756263,
+              "semantic": 1.0,
+              "genre_match": 1.0,
+              "freshness": 0.222222,
+              "novelty": 0.5,
+              "rating_raw": 0.84,
+              "affinity": 0.0,
+              "serendipity": 0.0
+            }
+          }
+        ],
+        "explanation": "All five films match the requested mood, companion, and time‑of‑day, making them ideal for a nervous, solo viewing late at night. **The Cabin in the Woods** (2012, 95 min) blends comedy, horror, sci‑fi and thriller, offering a genre‑mix that keeps the tension unpredictable. **Audition (Ôdishon)** (2000, 115 min) combines drama, horror, mystery, romance and thriller, providing a slow‑burn suspense that escalates into shocking terror. **The Silence of the Lambs** (1991, 118 min) is a crime‑horror thriller that delivers psychological dread through its iconic investigative plot. **Sweeney Todd: The Demon Barber of Fleet Street** (2007, 117 min) mixes drama, horror, musical and thriller elements, adding a darkly theatrical flavor to the night‑time tension. Finally, **Perfect Blue** (1998, 81 min) offers animation, horror, mystery and thriller, creating a surreal, mind‑bending experience that heightens nervous anticipation. Together these selections cover a wide variety of genres while all staying firmly within the thriller category you asked for.",
+        "narrativeQuality": {
+          "source": "llm",
+          "judgeScore": 0.8,
+          "judgeStatus": "ok",
+          "approved": true,
+          "staticIssues": [],
+          "regenerations": []
+        },
+        "narrativeVerification": {
+          "supported": true,
+          "unsupportedClaims": [],
+          "titlesMentioned": [
+            "Cabin in the Woods, The",
+            "Audition (Ôdishon)",
+            "Silence of the Lambs, The",
+            "Sweeney Todd: The Demon Barber of Fleet Street",
+            "Perfect Blue"
+          ],
+          "nSentences": 7,
+          "reverified": true
+        },
+        "llm": {
+          "model": "openai/gpt-oss-120b",
+          "seed": 42,
+          "reasoningEffort": "low",
+          "temperatures": {
+            "extraction": 0.1,
+            "narrative": 0.2,
+            "judge": 0.1
+          },
+          "calls": 3,
+          "failedCalls": 0,
+          "callLog": [
+            {
+              "stage": "extraction",
+              "model": "openai/gpt-oss-120b",
+              "temperature": 0.1,
+              "seed": 42,
+              "reasoning_effort": "low",
+              "max_tokens": 1324,
+              "ok": true,
+              "latency_ms": 995,
+              "error": null,
+              "finish_reason": "stop",
+              "prompt_tokens": 1432,
+              "completion_tokens": 182
+            },
+            {
+              "stage": "narrative",
+              "model": "openai/gpt-oss-120b",
+              "temperature": 0.2,
+              "seed": 42,
+              "reasoning_effort": "low",
+              "max_tokens": 1724,
+              "ok": true,
+              "latency_ms": 9878,
+              "error": null,
+              "finish_reason": "stop",
+              "prompt_tokens": 1186,
+              "completion_tokens": 287
+            },
+            {
+              "stage": "judge",
+              "model": "openai/gpt-oss-120b",
+              "temperature": 0.1,
+              "seed": 42,
+              "reasoning_effort": "low",
+              "max_tokens": 1124,
+              "ok": true,
+              "latency_ms": 3905,
+              "error": null,
+              "finish_reason": "stop",
+              "prompt_tokens": 497,
+              "completion_tokens": 71
+            }
+          ]
+        },
+        "executionTimeMs": 15065,
+        "timingsMs": {
+          "extraction": 1000,
+          "profile": 27,
+          "sparql": 119,
+          "scoring": 95,
+          "metrics": 0,
+          "narrative": 13793,
+          "verification": 27,
+          "total": 15065
+        },
+        "metrics": {
+          "ild": 0.0,
+          "graphDiversityScore": 0.0,
+          "semanticPrecision": 1.0,
+          "coldStartThreshold": 5,
+          "movieCount": 5,
+          "novelty": 0.5,
+          "ontoRecall": 0.125
+        },
+        "narrativeVerification_initial": {
+          "supported": true,
+          "unsupportedClaims": [],
+          "titlesMentioned": [
+            "Cabin in the Woods, The",
+            "Audition (Ôdishon)",
+            "Silence of the Lambs, The",
+            "Sweeney Todd: The Demon Barber of Fleet Street",
+            "Perfect Blue"
+          ],
+          "nSentences": 7
+        }
+      }
+    }
+  ]
+}

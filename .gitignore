@@ -1,0 +1,62 @@
+# ── Secrets ────────────────────────────────────────────────────────────────
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+
+# ── Third-party data that is not redistributed (see DATA_LICENSES.md) ─────
+# MovieLens: download with movie-graph-rag-ontologies/data/scripts/etl/download_movielens.py
+**/dataset/raw/*.csv
+**/dataset/raw/README.txt
+**/dataset/processed/
+ml-latest-small*/
+ml-latest-small*.zip
+# TMDb / OMDb responses and ETL intermediates
+**/*_enriched*.csv
+**/nlp_inference_summary.csv
+**/movies_data_full*.ttl
+
+# ── Fuseki / TDB2 databases and backups ───────────────────────────────────
+**/databases/
+**/tdb2/
+**/tdb/
+*.nq
+*.nq.gz
+*.trig.gz
+
+# ── Personal data: raw questionnaire exports (only data/usability/*.csv is published) ─
+*.xlsx
+*.xls
+
+# ── Local test reports (may contain test accounts) ────────────────────────
+movie-graph-rag-backend-fastapi/scripts/reports/
+
+# ── Python ────────────────────────────────────────────────────────────────
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ── Node / Next.js ────────────────────────────────────────────────────────
+node_modules/
+.next/
+dist/
+build/
+
+# ── Logs (evaluation logs under evaluation/ are results and are kept) ──────
+*.log
+!evaluation/**/*.log
+
+# ── Editors and OS ────────────────────────────────────────────────────────
+.obsidian/
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
+*~

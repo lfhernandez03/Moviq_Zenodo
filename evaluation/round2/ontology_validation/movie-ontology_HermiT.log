@@ -1,0 +1,2 @@
+$ robot reason --reasoner HermiT --input base/movie-ontology.ttl --dump-unsatisfiable ../../../evaluation/round2/ontology_validation/movie-ontology_unsat.txt --output ../../../evaluation/round2/ontology_validation/movie-ontology_reasoned.ttl
+exit=0

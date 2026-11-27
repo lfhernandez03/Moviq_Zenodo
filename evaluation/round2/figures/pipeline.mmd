@@ -1,0 +1,84 @@
+flowchart TD
+%% MOVIQ pipeline as implemented on branch fix/article-round2 (commit d8e1c84).
+%% Base for redrawing Figure 1. Source references:
+%%   Stage 1  app/adapters/llm/groq_recommendation_llm_adapter.py:56-108, app/core/conversation_context.py:91-113,
+%%            app/core/ontology_query_builder.py:13-83
+%%   Stage 2  app/core/query_strategy.py:238-402, app/core/ontology_query_builder.py:244-287,
+%%            app/application/use_cases/recommendation/recommendation_use_case.py:46-101, 266-275
+%%   Stage 3  app/core/scorer.py:185-359, 435-516; app/core/context_compatibility.py:41-65
+%%   Stage 4  app/core/scorer.py:366-407, 555-558
+%%   Stage 5  app/adapters/llm/groq_recommendation_llm_adapter.py:139-152, 664-690, 807-864;
+%%            app/adapters/llm/explanation_evaluator.py:34; app/core/narrative_verifier.py:233-357
+    Q(["User query (English)"]) --> S1LLM
+
+    subgraph S1["Stage 1 · Context extraction"]
+        S1LLM["LLM extraction<br/>gpt-oss-120b · T = 0.1 · JSON"]
+        S1OUT["mood (13-value enum) · companion (alone / partner / friends / family)<br/>has_children · energy* · time_of_day* · genres<br/>exclusions · runtime_max · year_range<br/><i>* only when stated explicitly</i>"]
+        S1MAP["Map to bridge vocabulary<br/>anxious → nervous · neutral → no signal<br/>family + children → family_with_kids<br/>+ regex child-age hint (kid filter)"]
+        S1LLM --> S1OUT --> S1MAP
+    end
+
+    S1MAP --> HARD
+
+    subgraph S2["Stage 2 · Graph retrieval (SPARQL)"]
+        HARD["Hard constraints, added to EVERY strategy<br/>FeatureFilm only (ShortFilm only if requested)<br/>isKidFriendly = true (children) · runtime ≤ max<br/>year in range · excluded genres / titles"]
+        CASC["Strategy cascade<br/>1 ontology_full (mood + companion + energy + genres)<br/>2 ontology_mood_companion<br/>3 ontology_mood_only<br/>(community_profile / community_adjacent: only with user clusters)<br/>4 ontology_companion_only<br/>5 genre_filter<br/>6 centrality_ranking<br/>7 broad"]
+        COLD{"Cold-start user?"}
+        WARM["Accept the first strategy<br/>with ≥ 5 distinct movies"]
+        AGG["Aggregate strategies until ≥ 40 distinct movies<br/>(centrality_ranking / broad only as fallback)"]
+        NOSIG["No mood, companion or genre:<br/>4 seeded genres × LIMIT 15, aggregated"]
+        HARD --> CASC --> COLD
+        COLD -- "no" --> WARM
+        COLD -- "yes" --> AGG
+        COLD -. "yes, no signal" .-> NOSIG
+    end
+
+    KG[("Apache Jena Fuseki 5.1.0 · TDB2<br/>default graph · no inference<br/>movie + context + bridge ontologies<br/>5,000 movies · 700,562 triples")]
+    KG <--> CASC
+
+    WARM --> POOL
+    AGG --> POOL
+    NOSIG --> POOL
+    POOL["Candidate pool + graph attributes"] --> CQ
+
+    subgraph S3["Stage 3 · Scoring"]
+        CQ["Contextual compatibility C(m,q)<br/>= matched / present query dimensions<br/>Bayesian rating (v·R + m·C)/(v + m) · freshness · novelty"]
+        BR{"Branch"}
+        BA["A graph RAG<br/>(user cluster affinity &gt; 0)"]
+        BB["B serendipity<br/>(betweenness-based score &gt; 0)"]
+        BC["C semantic"]
+        BD["D fallback<br/>(no context dimension)"]
+        CQ --> BR
+        BR --> BA
+        BR --> BB
+        BR --> BC
+        BR --> BD
+    end
+
+    BA --> MMR
+    BB --> MMR
+    BC --> MMR
+    BD --> MMR
+
+    subgraph S4["Stage 4 · Diversification"]
+        MMR["MMR, k = 5<br/>1st = highest score; then argmax λ·s(c) − (1 − λ)·max sim(c, j)<br/>sim = Jaccard over full genre sets"]
+    end
+
+    MMR --> SHEET
+
+    subgraph S5["Stage 5 · Grounded explanation"]
+        SHEET["Fact sheet per movie<br/>title · year · runtime · genres · director<br/>kid-friendly · synopsis (≤ 1,200 chars) · matched context"]
+        GEN["LLM narrative<br/>T = 0.2 · use only fact sheets"]
+        STAT{"Static checks pass?"}
+        REG1["Regenerate once"]
+        JUDGE{"LLM judge · T = 0.1<br/>score ≥ 0.6?"}
+        REG2["Regenerate once<br/>(not re-judged)"]
+        VER["Faithfulness verifier (deterministic, vs graph)<br/>titles · years · runtimes · directors"]
+        SHEET --> GEN --> STAT
+        STAT -- "no" --> REG1 --> JUDGE
+        STAT -- "yes" --> JUDGE
+        JUDGE -- "no" --> REG2 --> VER
+        JUDGE -- "yes" --> VER
+    end
+
+    VER --> OUT(["Top-5 + narrative + verification result"])

@@ -1,0 +1,25 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+SPDX-License-Identifier: CC-BY-4.0
+
+Copyright (c) 2026 Luis Fernando Hernández Solís and Joshua David Triana Madrid
+
+The following parts of this repository are licensed under the Creative Commons
+Attribution 4.0 International License:
+
+- the ontologies (TBox): movie-graph-rag-ontologies/data/ontologies/base/*.ttl,
+  movie-graph-rag-ontologies/data/ontologies/bridge/* and the notes in ONTOLOGIAS/;
+- the prompts: evaluation/round2/prompts/;
+- movie-graph-rag-ontologies/data/ontologies/instances/bridge_data.ttl and
+  movie-graph-rag-ontologies/data/ontologies/instances/network_metrics.nt;
+- the evaluation results: evaluation/round2/ (except the code, which is MIT);
+- the anonymised usability responses: data/usability/.
+
+Third-party data are excluded: movies_data.ttl (MovieLens and TMDb terms) and
+any MovieLens or TMDb content; see DATA_LICENSES.md.
+
+You are free to share and adapt this material for any purpose, provided you
+give appropriate credit, provide a link to the license and indicate if changes
+were made.
+
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+Human-readable summary: https://creativecommons.org/licenses/by/4.0/

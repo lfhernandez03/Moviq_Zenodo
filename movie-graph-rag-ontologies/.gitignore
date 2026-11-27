@@ -1,0 +1,6 @@
+.env*
+# MovieLens files are downloaded with data/scripts/etl/download_movielens.py, never committed
+data/dataset/raw/*.csv
+data/dataset/raw/README.txt
+data/dataset/processed/
+!.env.example

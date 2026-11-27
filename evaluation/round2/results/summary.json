@@ -1,0 +1,531 @@
+{
+  "systems": {
+    "moviq": {
+      "n": 30,
+      "ild": {
+        "mean": 0.756484126984127,
+        "sd": 0.08048195156586015
+      },
+      "novelty": {
+        "mean": 5.489810078213905,
+        "sd": 1.0987565032914184
+      },
+      "compliance": {
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "compliance_hard": {
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "compliance_not_hard": {
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "coverage_default": 0.00864669213754273,
+      "coverage_total": 0.0086,
+      "distinct_movies": 43
+    },
+    "popularity": {
+      "n": 30,
+      "ild": {
+        "mean": 0.7218452380952382,
+        "sd": 0.12348184640277768
+      },
+      "novelty": {
+        "mean": 1.252310932623458,
+        "sd": 0.3647143428061785
+      },
+      "compliance": {
+        "mean": 0.562962962962963,
+        "sd": 0.28842829817977844
+      },
+      "compliance_hard": {
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "compliance_not_hard": {
+        "mean": 0.562962962962963,
+        "sd": 0.28842829817977844
+      },
+      "coverage_default": 0.0022119445003016287,
+      "coverage_total": 0.0022,
+      "distinct_movies": 11
+    },
+    "content_no_ontology": {
+      "n": 30,
+      "ild": {
+        "mean": 0.5972619047619048,
+        "sd": 0.08532151503202137
+      },
+      "novelty": {
+        "mean": 2.2665550726382846,
+        "sd": 0.8166221488366573
+      },
+      "compliance": {
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "compliance_hard": {
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "compliance_not_hard": {
+        "mean": null,
+        "sd": null
+      },
+      "coverage_default": 0.007239091091896239,
+      "coverage_total": 0.0072,
+      "distinct_movies": 36
+    },
+    "llm_only": {
+      "n": 30,
+      "ild": {
+        "mean": 0.546952380952381,
+        "sd": 0.18051828061558278
+      },
+      "novelty": {
+        "mean": 3.557395828154763,
+        "sd": 0.6378561927810542
+      },
+      "compliance": {
+        "mean": 0.8320987654320988,
+        "sd": 0.3156165423991969
+      },
+      "compliance_hard": {
+        "mean": null,
+        "sd": null
+      },
+      "compliance_not_hard": {
+        "mean": 0.9098765432098765,
+        "sd": 0.1642946110343898
+      },
+      "coverage_default": 0.008847778001206515,
+      "coverage_total": 0.0088,
+      "distinct_movies": 44
+    }
+  },
+  "lambda": {
+    "0.3": {
+      "ild": 0.7912843915343916,
+      "novelty": 5.676853377856643,
+      "lists_different": 25
+    },
+    "0.5": {
+      "ild": 0.7717724867724868,
+      "novelty": 5.422525003417876,
+      "lists_different": 13
+    },
+    "0.7": {
+      "ild": 0.756484126984127,
+      "novelty": 5.489810078213905,
+      "lists_different": 0
+    },
+    "0.9": {
+      "ild": 0.7057103174603175,
+      "novelty": 5.350748050029054,
+      "lists_different": 26
+    }
+  },
+  "comparison": {
+    "popularity:ild": {
+      "moviq": 0.756484126984127,
+      "baseline": 0.7218452380952382,
+      "win": 5,
+      "tie": 0,
+      "loss": 5
+    },
+    "popularity:novelty": {
+      "moviq": 5.489810078213905,
+      "baseline": 1.252310932623458,
+      "win": 10,
+      "tie": 0,
+      "loss": 0
+    },
+    "popularity:compliance": {
+      "moviq": 1.0,
+      "baseline": 0.562962962962963,
+      "win": 7,
+      "tie": 2,
+      "loss": 0
+    },
+    "content_no_ontology:ild": {
+      "moviq": 0.756484126984127,
+      "baseline": 0.5972619047619048,
+      "win": 10,
+      "tie": 0,
+      "loss": 0
+    },
+    "content_no_ontology:novelty": {
+      "moviq": 5.489810078213905,
+      "baseline": 2.2665550726382846,
+      "win": 10,
+      "tie": 0,
+      "loss": 0
+    },
+    "content_no_ontology:compliance": {
+      "moviq": 1.0,
+      "baseline": 1.0,
+      "win": 0,
+      "tie": 9,
+      "loss": 0
+    },
+    "llm_only:ild": {
+      "moviq": 0.756484126984127,
+      "baseline": 0.546952380952381,
+      "win": 9,
+      "tie": 0,
+      "loss": 1
+    },
+    "llm_only:novelty": {
+      "moviq": 5.489810078213905,
+      "baseline": 3.557395828154763,
+      "win": 10,
+      "tie": 0,
+      "loss": 0
+    },
+    "llm_only:compliance": {
+      "moviq": 1.0,
+      "baseline": 0.8320987654320988,
+      "win": 4,
+      "tie": 5,
+      "loss": 0
+    }
+  },
+  "variability": {
+    "same_top5_set": 7,
+    "same_top5_order": 7,
+    "same_context": 6,
+    "mean_overlap": 0.8933333333333333
+  },
+  "moviq_scenarios": {
+    "Q1": {
+      "pools": [
+        40,
+        40,
+        40
+      ],
+      "c_below_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fidelity": 1,
+      "regenerations": [
+        0,
+        0,
+        0
+      ],
+      "judge": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "Q2": {
+      "pools": [
+        45,
+        45,
+        45
+      ],
+      "c_below_1": [
+        0.37777777777777777,
+        0.37777777777777777,
+        0.37777777777777777
+      ],
+      "fidelity": 1,
+      "regenerations": [
+        0,
+        0,
+        0
+      ],
+      "judge": [
+        0.9,
+        0.9,
+        0.8
+      ]
+    },
+    "Q3": {
+      "pools": [
+        54,
+        54,
+        40
+      ],
+      "c_below_1": [
+        0.48148148148148145,
+        0.48148148148148145,
+        0.0
+      ],
+      "fidelity": 1,
+      "regenerations": [
+        2,
+        2,
+        1
+      ],
+      "judge": [
+        0.3,
+        0.4,
+        0.5
+      ]
+    },
+    "Q4": {
+      "pools": [
+        40,
+        40,
+        40
+      ],
+      "c_below_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fidelity": 1,
+      "regenerations": [
+        1,
+        1,
+        1
+      ],
+      "judge": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "Q5": {
+      "pools": [
+        27,
+        27,
+        27
+      ],
+      "c_below_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fidelity": 1,
+      "regenerations": [
+        0,
+        0,
+        0
+      ],
+      "judge": [
+        0.6,
+        0.9,
+        0.9
+      ]
+    },
+    "Q6": {
+      "pools": [
+        40,
+        40,
+        40
+      ],
+      "c_below_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fidelity": 1,
+      "regenerations": [
+        2,
+        2,
+        2
+      ],
+      "judge": [
+        0.2,
+        0.2,
+        0.2
+      ]
+    },
+    "Q7": {
+      "pools": [
+        40,
+        40,
+        40
+      ],
+      "c_below_1": [
+        null,
+        null,
+        0.0
+      ],
+      "fidelity": 1,
+      "regenerations": [
+        0,
+        0,
+        0
+      ],
+      "judge": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "Q8": {
+      "pools": [
+        40,
+        40,
+        40
+      ],
+      "c_below_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fidelity": 1,
+      "regenerations": [
+        0,
+        0,
+        0
+      ],
+      "judge": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "Q9": {
+      "pools": [
+        45,
+        45,
+        45
+      ],
+      "c_below_1": [
+        null,
+        null,
+        null
+      ],
+      "fidelity": 1,
+      "regenerations": [
+        0,
+        1,
+        0
+      ],
+      "judge": [
+        0.9,
+        0.8,
+        0.9
+      ]
+    },
+    "Q10": {
+      "pools": [
+        29,
+        29,
+        40
+      ],
+      "c_below_1": [
+        0.13793103448275862,
+        0.13793103448275862,
+        0.075
+      ],
+      "fidelity": 1,
+      "regenerations": [
+        0,
+        0,
+        0
+      ],
+      "judge": [
+        0.9,
+        0.9,
+        0.8
+      ]
+    }
+  },
+  "latency_run": {
+    "extraction": [
+      873,
+      905,
+      921,
+      949,
+      962,
+      993,
+      1046,
+      1152,
+      1286,
+      1295
+    ],
+    "profile": [
+      6,
+      7,
+      7,
+      11,
+      12,
+      16,
+      18,
+      21,
+      25,
+      38
+    ],
+    "sparql": [
+      23,
+      72,
+      77,
+      79,
+      288,
+      293,
+      322,
+      333,
+      430,
+      571
+    ],
+    "scoring": [
+      35,
+      55,
+      58,
+      68,
+      76,
+      80,
+      81,
+      81,
+      121,
+      325
+    ],
+    "metrics": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "narrative": [
+      1513,
+      1657,
+      1810,
+      1874,
+      2028,
+      2033,
+      2043,
+      4195,
+      4247,
+      5424
+    ],
+    "verification": [
+      19,
+      21,
+      24,
+      24,
+      27,
+      28,
+      28,
+      28,
+      146,
+      349
+    ],
+    "total": [
+      2977,
+      3200,
+      3298,
+      3365,
+      3550,
+      3772,
+      3785,
+      5373,
+      5475,
+      6759
+    ]
+  }
+}

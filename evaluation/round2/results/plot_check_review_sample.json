@@ -1,0 +1,242 @@
+[
+ {
+  "scenario": "Q2",
+  "repetition": 1,
+  "id": 1,
+  "sentence": "**The Brothers Bloom** is a perfect pick for a romantic comedy night with your partner because it blends romance and comedy within a playful adventure story, matching both the romantic mood and the companion dimension you asked for.",
+  "has_plot_claim": true,
+  "label": "supported",
+  "justification": "The synopsis describes a swindling adventure involving an heiress, supporting the 'playful adventure' and romance/comedy blend.",
+  "about": [
+   "The Brothers Bloom"
+  ]
+ },
+ {
+  "scenario": "Q4",
+  "repetition": 1,
+  "id": 5,
+  "sentence": "**The Prestige** (2006, 130 min, Drama, Mystery, Sci-Fi, Thriller) adds excitement and sci-fi intrigue while emphasizing mystery and drama, illustrating the genre's capacity for intellectual twists.",
+  "has_plot_claim": true,
+  "label": "supported",
+  "justification": "Synopsis describes an obsession with a rival's trick and life changes, supporting claims of mystery, drama, and intrigue.",
+  "about": [
+   "The Prestige"
+  ]
+ },
+ {
+  "scenario": "Q6",
+  "repetition": 2,
+  "id": 5,
+  "sentence": "At 120 minutes, the film delves into the harsh realities of immigration and exploitation, delivering a thoughtful, somber narrative that fits the \"deep\" tone you seek.",
+  "has_plot_claim": true,
+  "label": "supported",
+  "justification": "Synopsis mentions 'drama of immigration' and businessmen making money 'at the expense of immigrants' (exploitation).",
+  "about": [
+   "Lamerica"
+  ]
+ },
+ {
+  "scenario": "Q6",
+  "repetition": 3,
+  "id": 2,
+  "sentence": "Its setting during World War II provides the historical backdrop you're looking for, while the intense, tragic storyline delivers the deep, sad mood you described.",
+  "has_plot_claim": true,
+  "label": "not_in_synopsis",
+  "justification": "Synopsis mentions Nazi invasion and Jewish workers but does not explicitly state 'World War II' or 'tragic' tone.",
+  "about": [
+   "Schindler's List"
+  ]
+ },
+ {
+  "scenario": "Q7",
+  "repetition": 3,
+  "id": 6,
+  "sentence": "Finally, **The Ice Harvest** (2005, 88 min) mixes Action, Comedy, Crime, and Thriller, offering a fast-paced, entertaining story that also fits the under-90-minute constraint.",
+  "has_plot_claim": true,
+  "label": "supported",
+  "justification": "Tone 'fast-paced, entertaining' is directly implied by the Action and Comedy genres listed.",
+  "about": [
+   "The Ice Harvest"
+  ]
+ },
+ {
+  "scenario": "Q1",
+  "repetition": 3,
+  "id": 5,
+  "sentence": "**Tekkonkinkreet** (2006, 103 min) mixes Action, Adventure, Animation, Crime and Fantasy, providing a visually striking, kinetic adventure.",
+  "has_plot_claim": true,
+  "label": "supported",
+  "justification": "Synopsis mentions orphans getting into trouble and facing gangsters/aliens, supporting a kinetic adventure tone.",
+  "about": [
+   "Tekkonkinkreet (Tekkon kinkurîto)"
+  ]
+ },
+ {
+  "scenario": "Q3",
+  "repetition": 2,
+  "id": 2,
+  "sentence": "**It Follows** (2015, 100 min, directed by David Robert Mitchell) is pure Horror with a lingering sense of dread that feels both disturbing and psychologically tense.",
+  "has_plot_claim": true,
+  "label": "supported",
+  "justification": "The sense of dread and psychological tension are supported by the synopsis mentioning 'visions and nightmares' and being 'watched'.",
+  "about": [
+   "It Follows"
+  ]
+ },
+ {
+  "scenario": "Q7",
+  "repetition": 2,
+  "id": 5,
+  "sentence": "**Exit Through the Gift Shop** (88 min) is a comedy documentary, giving a playful, real-world look at street art while staying brief.",
+  "has_plot_claim": true,
+  "label": "supported",
+  "justification": "Synopsis describes a man entering the world of urban art (street art) and genres are Comedy/Documentary.",
+  "about": [
+   "Exit Through the Gift Shop"
+  ]
+ },
+ {
+  "scenario": "Q7",
+  "repetition": 3,
+  "id": 3,
+  "sentence": "**Fantastic Mr. Fox** (2009, 87 min) is a Comedy-rich Adventure-Animation that is also kid-friendly, giving you a playful experience in a concise format.",
+  "has_plot_claim": true,
+  "label": "supported",
+  "justification": "Tone 'playful' is directly implied by the Comedy and Children genres listed in reference data.",
+  "about": [
+   "Fantastic Mr. Fox"
+  ]
+ },
+ {
+  "scenario": "Q7",
+  "repetition": 1,
+  "id": 6,
+  "sentence": "Finally, **South Park: Imaginationland** (67 min) mixes animation, comedy, and fantasy, delivering the series' signature satirical humor in a compact package.",
+  "has_plot_claim": true,
+  "label": "supported",
+  "justification": "Genres are Animation, Comedy, Fantasy. Synopsis mentions goblins and a bet, consistent with satirical humor typical of the genre/series context implied.",
+  "about": [
+   "South Park: Imaginationland"
+  ]
+ },
+ {
+  "scenario": "Q5",
+  "repetition": 3,
+  "id": 2,
+  "sentence": "Its blend of adventure, sci-fi and gentle romance offers an engaging story while staying accessible to kids.",
+  "has_plot_claim": true,
+  "label": "supported",
+  "justification": "Genres match reference; 'engaging story' and 'accessible to kids' are directly implied by the synopsis and Children genre.",
+  "about": [
+   "WALL·E"
+  ]
+ },
+ {
+  "scenario": "Q9",
+  "repetition": 3,
+  "id": 4,
+  "sentence": "**3-Iron (Bin-jip)** (2004, 95 min) brings Drama and Romance under the direction of Kim Ki-duk, giving you an introspective, quietly poetic film.",
+  "has_plot_claim": true,
+  "label": "supported",
+  "justification": "Introspective/poetic tone is implied by the synopsis's description of spectral life, silent acceptance, and invisible bonds.",
+  "about": [
+   "3-Iron (Bin-jip)"
+  ]
+ },
+ {
+  "scenario": "Q7",
+  "repetition": 2,
+  "id": 2,
+  "sentence": "**What We Do in the Shadows** (86 min) blends comedy with horror, offering a humorous take on vampire life that keeps the tone light and entertaining.",
+  "has_plot_claim": true,
+  "label": "supported",
+  "justification": "Synopsis describes vampires adapting to modern life (vampire life) and genres are Comedy/Horror, supporting the tone.",
+  "about": [
+   "What We Do in the Shadows"
+  ]
+ },
+ {
+  "scenario": "Q7",
+  "repetition": 1,
+  "id": 5,
+  "sentence": "**Exit Through the Gift Shop** (88 min) is a comedy documentary, giving a witty, real-world perspective on street art in a brief format.",
+  "has_plot_claim": true,
+  "label": "supported",
+  "justification": "Synopsis describes a Frenchman entering the world of urban art (street art) and genres are Comedy/Documentary, implying witty perspective.",
+  "about": [
+   "Exit Through the Gift Shop"
+  ]
+ },
+ {
+  "scenario": "Q10",
+  "repetition": 2,
+  "id": 6,
+  "sentence": "Its clever heist plot and whimsical style give a different flavor of adventure that still appeals to younger viewers.",
+  "has_plot_claim": true,
+  "label": "not_in_synopsis",
+  "justification": "Synopsis mentions stealing chickens but does not describe the plot as a 'heist' or the style as 'whimsical'.",
+  "about": [
+   "Fantastic Mr. Fox"
+  ]
+ },
+ {
+  "scenario": "Q9",
+  "repetition": 2,
+  "id": 2,
+  "sentence": "**Toy Story 3** (2010, 100 min) brings adventure, animation, comedy and fantasy together, providing a heartfelt yet fun ride that stands out from typical live-action fare.",
+  "has_plot_claim": true,
+  "label": "supported",
+  "justification": "Genres match reference; 'heartfelt yet fun' aligns with synopsis mentioning 'exciting and fun adventures' and emotional stakes.",
+  "about": [
+   "Toy Story 3"
+  ]
+ },
+ {
+  "scenario": "Q9",
+  "repetition": 3,
+  "id": 3,
+  "sentence": "**The Conjuring** (2013, 112 min) is a Horror Thriller from James Wan, delivering a tense, supernatural thriller for a completely different mood.",
+  "has_plot_claim": true,
+  "label": "supported",
+  "justification": "Tense/supernatural tone is supported by the synopsis describing supernatural encounters and a terrified family facing an evil being.",
+  "about": [
+   "The Conjuring"
+  ]
+ },
+ {
+  "scenario": "Q9",
+  "repetition": 3,
+  "id": 2,
+  "sentence": "**Toy Story 3** (2010, 100 min) offers Adventure, Animation, Children, Comedy and Fantasy, providing a heartfelt, family-friendly story directed by Lee Unkrich.",
+  "has_plot_claim": true,
+  "label": "supported",
+  "justification": "Heartfelt/family-friendly tone is directly implied by the synopsis's focus on toys worrying about their future and fun adventures.",
+  "about": [
+   "Toy Story 3"
+  ]
+ },
+ {
+  "scenario": "Q6",
+  "repetition": 2,
+  "id": 2,
+  "sentence": "Its 195-minute runtime allows the story to explore the tragic and complex moral landscape in great detail, and director Steven Spielberg's reputation for serious, immersive storytelling reinforces its depth.",
+  "has_plot_claim": true,
+  "label": "not_in_synopsis",
+  "justification": "Claims about 'tragic and complex moral landscape' and director's reputation are not stated in the synopsis.",
+  "about": [
+   "Schindler's List"
+  ]
+ },
+ {
+  "scenario": "Q9",
+  "repetition": 2,
+  "id": 5,
+  "sentence": "**Dead Snow (Død snø)** (2009, 92 min) mixes action, adventure, comedy and horror, offering a wild, genre-blending zombie-Nazis spectacle.",
+  "has_plot_claim": true,
+  "label": "supported",
+  "justification": "Synopsis explicitly mentions 'zombie Nazis' and 'unleashed hormones' (comedy/action), supporting the 'wild' and 'genre-blending' description.",
+  "about": [
+   "Dead Snow (Død snø)"
+  ]
+ }
+]

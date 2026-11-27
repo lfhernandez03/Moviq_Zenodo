@@ -1,0 +1,154 @@
+metric	metric_value	metric_type
+abox_axiom_count	0	single_value
+abox_axiom_count_incl	121	single_value
+annotation_property_count	3	single_value
+annotation_property_count_incl	3	single_value
+axiom_count	162	single_value
+axiom_count_incl	1665	single_value
+axiom_type_count	AnnotationAssertion 72	map_value
+axiom_type_count	DataPropertyDomain 12	map_value
+axiom_type_count	DataPropertyRange 12	map_value
+axiom_type_count	Declaration 24	map_value
+axiom_type_count	FunctionalDataProperty 6	map_value
+axiom_type_count	InverseObjectProperties 6	map_value
+axiom_type_count	ObjectPropertyDomain 12	map_value
+axiom_type_count	ObjectPropertyRange 12	map_value
+axiom_type_count	SubClassOf 6	map_value
+axiom_type_count_incl	AnnotationAssertion 661	map_value
+axiom_type_count_incl	ClassAssertion 29	map_value
+axiom_type_count_incl	DataPropertyAssertion 84	map_value
+axiom_type_count_incl	DataPropertyDomain 113	map_value
+axiom_type_count_incl	DataPropertyRange 113	map_value
+axiom_type_count_incl	Declaration 268	map_value
+axiom_type_count_incl	DisjointClasses 37	map_value
+axiom_type_count_incl	EquivalentClasses 13	map_value
+axiom_type_count_incl	FunctionalDataProperty 43	map_value
+axiom_type_count_incl	FunctionalObjectProperty 1	map_value
+axiom_type_count_incl	InverseObjectProperties 18	map_value
+axiom_type_count_incl	ObjectPropertyAssertion 8	map_value
+axiom_type_count_incl	ObjectPropertyDomain 65	map_value
+axiom_type_count_incl	ObjectPropertyRange 62	map_value
+axiom_type_count_incl	SubClassOf 139	map_value
+axiom_type_count_incl	SubObjectPropertyOf 10	map_value
+axiom_type_count_incl	SymmetricObjectProperty 1	map_value
+axiom_types	AnnotationAssertion	list_value
+axiom_types	DataPropertyDomain	list_value
+axiom_types	DataPropertyRange	list_value
+axiom_types	Declaration	list_value
+axiom_types	FunctionalDataProperty	list_value
+axiom_types	InverseObjectProperties	list_value
+axiom_types	ObjectPropertyDomain	list_value
+axiom_types	ObjectPropertyRange	list_value
+axiom_types	SubClassOf	list_value
+axiom_types_incl	AnnotationAssertion	list_value
+axiom_types_incl	ClassAssertion	list_value
+axiom_types_incl	DataPropertyAssertion	list_value
+axiom_types_incl	DataPropertyDomain	list_value
+axiom_types_incl	DataPropertyRange	list_value
+axiom_types_incl	Declaration	list_value
+axiom_types_incl	DisjointClasses	list_value
+axiom_types_incl	EquivalentClasses	list_value
+axiom_types_incl	FunctionalDataProperty	list_value
+axiom_types_incl	FunctionalObjectProperty	list_value
+axiom_types_incl	InverseObjectProperties	list_value
+axiom_types_incl	ObjectPropertyAssertion	list_value
+axiom_types_incl	ObjectPropertyDomain	list_value
+axiom_types_incl	ObjectPropertyRange	list_value
+axiom_types_incl	SubClassOf	list_value
+axiom_types_incl	SubObjectPropertyOf	list_value
+axiom_types_incl	SymmetricObjectProperty	list_value
+class_count	6	single_value
+class_count_incl	91	single_value
+class_expression_count	Class 42	map_value
+class_expression_count	DataAllValuesFrom 6	map_value
+class_expression_count_incl	Class 706	map_value
+class_expression_count_incl	DataAllValuesFrom 30	map_value
+class_expression_count_incl	DataExactCardinality 13	map_value
+class_expression_count_incl	DataMaxCardinality 9	map_value
+class_expression_count_incl	ObjectAllValuesFrom 4	map_value
+class_expression_count_incl	ObjectExactCardinality 2	map_value
+class_expression_count_incl	ObjectMaxCardinality 4	map_value
+class_expression_count_incl	ObjectMinCardinality 7	map_value
+class_expression_count_incl	ObjectUnionOf 4	map_value
+constructs	D	list_value
+constructs	F	list_value
+constructs	ROLE_DOMAIN_RANGE	list_value
+constructs	ROLE_INVERSE	list_value
+constructs_incl	CONCEPT_COMPLEX_NEGATION	list_value
+constructs_incl	CONCEPT_UNION	list_value
+constructs_incl	D	list_value
+constructs_incl	N	list_value
+constructs_incl	ROLE_DOMAIN_RANGE	list_value
+constructs_incl	ROLE_HIERARCHY	list_value
+constructs_incl	ROLE_INVERSE	list_value
+constructs_incl	UNIVERSAL_RESTRICTION	list_value
+curie_map	foaf http://xmlns.com/foaf/0.1/	map_value
+curie_map	owl http://www.w3.org/2002/07/owl#	map_value
+curie_map	rdf http://www.w3.org/1999/02/22-rdf-syntax-ns#	map_value
+curie_map	rdfs http://www.w3.org/2000/01/rdf-schema#	map_value
+curie_map	schema http://schema.org/	map_value
+curie_map	xsd http://www.w3.org/2001/XMLSchema#	map_value
+dataproperty_count	12	single_value
+dataproperty_count_incl	113	single_value
+datatypes_count	4	single_value
+datatypes_count_incl	10	single_value
+dt_builtin_count	4	single_value
+dt_builtin_count_incl	10	single_value
+dt_notbuiltin_count	0	single_value
+dt_notbuiltin_count_incl	0	single_value
+expressivity	RRESTRIF(D)	single_value
+expressivity_incl	RRESTRCUUNIVRESTRHIN(D)	single_value
+individual_count	0	single_value
+individual_count_incl	29	single_value
+logical_axiom_count	66	single_value
+logical_axiom_count_incl	736	single_value
+namespace_axiom_count	prefix_unknown 138	map_value
+namespace_axiom_count	rdfs 72	map_value
+namespace_axiom_count	xsd 18	map_value
+namespace_axiom_count_incl	foaf 2	map_value
+namespace_axiom_count_incl	owl 13	map_value
+namespace_axiom_count_incl	prefix_unknown 1601	map_value
+namespace_axiom_count_incl	rdf 29	map_value
+namespace_axiom_count_incl	rdfs 694	map_value
+namespace_axiom_count_incl	schema 12	map_value
+namespace_axiom_count_incl	xsd 187	map_value
+namespace_entity_count	foaf 1	map_value
+namespace_entity_count	owl 2	map_value
+namespace_entity_count	prefix_unknown 290	map_value
+namespace_entity_count	rdf 1	map_value
+namespace_entity_count	rdfs 3	map_value
+namespace_entity_count	schema 6	map_value
+namespace_entity_count	xsd 8	map_value
+namespace_entity_count_incl	foaf 1	map_value
+namespace_entity_count_incl	owl 2	map_value
+namespace_entity_count_incl	prefix_unknown 290	map_value
+namespace_entity_count_incl	rdf 1	map_value
+namespace_entity_count_incl	rdfs 3	map_value
+namespace_entity_count_incl	schema 6	map_value
+namespace_entity_count_incl	xsd 8	map_value
+obj_property_count	12	single_value
+obj_property_count_incl	65	single_value
+ontology_anno_count	7	single_value
+ontology_iri	http://www.semanticweb.org/movierecommendation/ontologies/2025/bridge-ontology	single_value
+ontology_version_iri	no.iri	single_value
+owl2	true	single_value
+owl2_dl	true	single_value
+owl2_el	false	single_value
+owl2_ql	false	single_value
+owl2_rl	false	single_value
+rbox_axiom_count	6	single_value
+rbox_axiom_count_incl	29	single_value
+rdfs	false	single_value
+rule_count	0	single_value
+rule_count_incl	0	single_value
+signature_entity_count	311	single_value
+signature_entity_count_incl	311	single_value
+syntax	Turtle	single_value
+tbox_axiom_count	60	single_value
+tbox_axiom_count_incl	586	single_value
+tboxrbox_axiom_count	66	single_value
+tboxrbox_axiom_count_incl	615	single_value
+valid_imports	http://www.semanticweb.org/movierecommendation/ontologies/2025/context-ontology	list_value
+valid_imports	http://www.semanticweb.org/movierecommendation/ontologies/2025/movie-ontology	list_value
+valid_imports_incl	http://www.semanticweb.org/movierecommendation/ontologies/2025/context-ontology	list_value
+valid_imports_incl	http://www.semanticweb.org/movierecommendation/ontologies/2025/movie-ontology	list_value

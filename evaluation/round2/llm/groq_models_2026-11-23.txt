@@ -1,0 +1,12 @@
+HTTP 200
+qwen/qwen3.8-27b                                        owner=Alibaba Cloud  ctx=131072   active=True max_out=16384
+canopylabs/orpheus-arabic-saudi                         owner=Canopy Labs    ctx=4000     active=True max_out=50000
+canopylabs/orpheus-v1-english                           owner=Canopy Labs    ctx=4000     active=True max_out=50000
+meta-llama/llama-prompt-guard-2-22m                     owner=Meta           ctx=512      active=True max_out=512
+meta-llama/llama-prompt-guard-2-86m                     owner=Meta           ctx=512      active=True max_out=512
+openai/gpt-oss-120b                                     owner=OpenAI         ctx=131072   active=True max_out=65536
+openai/gpt-oss-20b                                      owner=OpenAI         ctx=131072   active=True max_out=65536
+openai/gpt-oss-safeguard-20b                            owner=OpenAI         ctx=131072   active=True max_out=65536
+whisper-large-v3                                        owner=OpenAI         ctx=448      active=True max_out=448
+whisper-large-v3-turbo                                  owner=OpenAI         ctx=448      active=True max_out=448
+allam-2-7b                                              owner=SDAIA          ctx=4096     active=True max_out=4096

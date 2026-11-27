@@ -1,0 +1,31 @@
+{
+  "title": "MOVIQ: recomendación cinematográfica contextual con ontologías, GraphRAG y LLM (código, ontologías y resultados de evaluación)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "language": "spa",
+  "description": "<p>Código, ontologías OWL 2 DL, grafo de instancias reducido, resultados crudos de la evaluación y respuestas anonimizadas del cuestionario de usabilidad de MOVIQ, un sistema de recomendación cinematográfica contextual que combina ontologías, recuperación sobre grafos de conocimiento (GraphRAG) y modelos de lenguaje. Material del artículo enviado a la revista <em>Investigación e Innovación en Ingenierías</em>.</p><p>Los datos de MovieLens y el contenido textual de TMDb no se distribuyen; ver README.md y DATA_LICENSES.md. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>",
+  "creators": [
+    {
+      "name": "Hernández Solís, Luis Fernando",
+      "affiliation": "Universidad del Valle, Cali, Colombia",
+      "orcid": "0009-0003-1040-5247"
+    },
+    {
+      "name": "Triana Madrid, Joshua David",
+      "affiliation": "Universidad del Valle, Cali, Colombia",
+      "orcid": "0000-0002-3558-4056"
+    }
+  ],
+  "keywords": [
+    "recommender systems",
+    "GraphRAG",
+    "OWL ontologies",
+    "knowledge graph",
+    "SPARQL",
+    "large language models",
+    "explainable recommendation",
+    "context-aware recommendation"
+  ],
+  "license": "MIT",
+  "notes": "Licencias: MIT para el código; CC BY 4.0 para las ontologías, los prompts, bridge_data.ttl, network_metrics.nt, los resultados y las respuestas anonimizadas (LICENSES/CC-BY-4.0.txt). movies_data.ttl queda fuera de ambas licencias (términos de MovieLens y TMDb; uso no comercial). Cite MovieLens: Harper, F. M., & Konstan, J. A. (2015). The MovieLens Datasets: History and Context. ACM TiiS 5(4), 19:1-19:19. https://doi.org/10.1145/2827872. [PENDIENTE: título y DOI del artículo; añadir como related_identifier con relation 'isSupplementTo' cuando exista.]"
+}
