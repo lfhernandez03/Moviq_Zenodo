@@ -1,11 +1,13 @@
 # MOVIQ: recomendación cinematográfica contextual con ontologías, GraphRAG y LLM
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24688641.svg)](https://doi.org/10.5281/zenodo.24688641)
+
 Código, ontologías, datos derivados y resultados de evaluación de **MOVIQ**, material del artículo:
 
 > Hernández Solís, L. F., y Triana Madrid, J. D. [PENDIENTE: título del artículo]. *Investigación e Innovación en Ingenierías*. [PENDIENTE: volumen, páginas y DOI].
 
 - **Autores:** Luis Fernando Hernández Solís ([ORCID 0009-0003-1040-5247](https://orcid.org/0009-0003-1040-5247)) y Joshua David Triana Madrid ([ORCID 0000-0002-3558-4056](https://orcid.org/0000-0002-3558-4056)), Universidad del Valle, Cali, Colombia.
-- **Repositorio:** [URL del repositorio nuevo]. **Archivo en Zenodo:** [PENDIENTE: DOI de Zenodo].
+- **Repositorio:** <https://github.com/lfhernandez03/Moviq_Zenodo>. **Archivo en Zenodo:** [10.5281/zenodo.24688641](https://doi.org/10.5281/zenodo.24688641) (todas las versiones; la versión 1.0.0, usada en el artículo, es [10.5281/zenodo.24688642](https://doi.org/10.5281/zenodo.24688642)).
 - **Cómo citar este material:** ver `CITATION.cff`.
 
 **Qué hace.** MOVIQ recibe una petición en lenguaje natural (*"Psychological horror, something disturbing and tense"*) y devuelve 5 películas con una explicación anclada en el grafo de conocimiento. El proceso tiene cinco etapas:

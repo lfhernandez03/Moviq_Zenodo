@@ -12,9 +12,9 @@ authors:
     given-names: "Joshua David"
     orcid: "https://orcid.org/0000-0002-3558-4056"
     affiliation: "Universidad del Valle, Cali, Colombia"
-# repository-code: "[URL del repositorio nuevo]"
-# doi: "[PENDIENTE: DOI de Zenodo]"
-# date-released: "[PENDIENTE]"
+repository-code: "https://github.com/lfhernandez03/Moviq_Zenodo"
+doi: "10.5281/zenodo.24688641"
+date-released: "2026-11-30"
 license:
   - MIT
   - CC-BY-4.0
